@@ -76,6 +76,7 @@ for sym, cfg in ACTIFS.items():
 import urllib.request
 import urllib.error
 
+IG_URL_FIXE = "https://ig.com"
 ig_tokens = {"cst": "", "xst": ""}
 prices_lock = threading.Lock()
 last_prices_call_ms = 0
@@ -90,14 +91,13 @@ def login_ig():
         ajouter_log("⚠️ Identifiants IG manquants dans Render.")
         return False
 
-    url = f"{IG_API_BASE}/session"
+    url = IG_URL_FIXE + "/session"
     payload = json.dumps({"identifier": u, "password": p}).encode("utf-8")
     req = urllib.request.Request(url, data=payload, method="POST")
     req.add_header("X-IG-API-KEY", k)
     req.add_header("Version", "2")
     req.add_header("Content-Type", "application/json; charset=UTF-8")
     req.add_header("Accept", "application/json")
-    req.add_header("User-Agent", "Java/17.0.2")
 
     try:
         with urllib.request.urlopen(req, timeout=10) as resp:
@@ -106,8 +106,8 @@ def login_ig():
             ajouter_log("🔑 Connexion IG Group REST établie (OK).")
             return True
     except urllib.error.HTTPError as e:
-        err_body = e.read().decode("utf-8", errors="ignore")[:120]
-        ajouter_log(f"❌ Erreur Login IG HTTP {e.code} : {err_body}")
+        err_body = e.read().decode("utf-8", errors="ignore")[:220]
+        ajouter_log(f"❌ Login IG HTTP {e.code} sur {url} : {err_body}")
     except Exception as e:
         ajouter_log(f"❌ Exception Login IG : {e}")
     return False
@@ -124,7 +124,7 @@ def wait_ig_rate_limit(delai_ms=10000):
 def fetch_ig_candles(epic, resolution, count=120):
     wait_ig_rate_limit(10000)
     k = IG_API_KEY.strip().strip('"').strip("'")
-    url = f"{IG_API_BASE}/prices/{epic}?resolution={resolution}&max={count}&pageSize={count}&pageNumber=1"
+    url = f"{IG_URL_FIXE}/prices/{epic}?resolution={resolution}&max={count}&pageSize={count}&pageNumber=1"
 
     def _do_get():
         req = urllib.request.Request(url, method="GET")
@@ -133,7 +133,6 @@ def fetch_ig_candles(epic, resolution, count=120):
         req.add_header("X-SECURITY-TOKEN", ig_tokens["xst"])
         req.add_header("Version", "3")
         req.add_header("Accept", "application/json")
-        req.add_header("User-Agent", "Java/17.0.2")
         with urllib.request.urlopen(req, timeout=10) as resp:
             return json.loads(resp.read().decode("utf-8"))
 
@@ -144,7 +143,7 @@ def fetch_ig_candles(epic, resolution, count=120):
             if e.code in (401, 403) and login_ig():
                 data = _do_get()
             else:
-                err_body = e.read().decode("utf-8", errors="ignore")[:120]
+                err_body = e.read().decode("utf-8", errors="ignore")[:220]
                 ajouter_log(f"⚠️ IG /prices {epic} ({resolution}) HTTP {e.code} : {err_body}")
                 return None
 
@@ -177,6 +176,7 @@ def fetch_ig_candles(epic, resolution, count=120):
     except Exception as e:
         ajouter_log(f"❌ Exception IG /prices {epic} : {e}")
         return None
+
 
 
 
