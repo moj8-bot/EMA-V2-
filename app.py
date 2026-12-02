@@ -71,7 +71,7 @@ for sym, cfg in ACTIFS.items():
 
 
 # ==============================================================================
-# 3. SESSION IG REST (LECTURE SEULE) & QUOTA ANTI-BURST
+# 3. SESSION IG REST (LECTURE SEULE) & TEMPORISATION ANTI-BURST (10s)
 # ==============================================================================
 ig_tokens = {"cst": "", "xst": ""}
 prices_lock = threading.Lock()
@@ -80,66 +80,81 @@ last_prices_call_ms = 0
 def login_ig():
     global ig_tokens
     if not IG_API_KEY or not IG_USERNAME or not IG_PASSWORD:
-        print("[IG WARN] Identifiants IG manquants dans les variables Render.")
+        ajouter_log("⚠️ Identifiants IG manquants dans Render.")
         return False
     headers = {
         "X-IG-API-KEY": IG_API_KEY, "Version": "2",
         "Content-Type": "application/json", "Accept": "application/json"
     }
     payload = {"identifier": IG_USERNAME, "password": IG_PASSWORD}
-    r = requests.post(f"{IG_API_BASE}/session", headers=headers, json=payload, timeout=10)
-    if r.status_code in (200, 201):
-        ig_tokens["cst"] = r.headers.get("CST", "")
-        ig_tokens["xst"] = r.headers.get("X-SECURITY-TOKEN", "")
-        print("[IG OK] Session REST lecture seule établie.")
-        return True
-    print(f"[IG ERROR] Login HTTP {r.status_code} : {r.text}")
+    try:
+        r = requests.post(f"{IG_API_BASE}/session", headers=headers, json=payload, timeout=10)
+        if r.status_code in (200, 201):
+            ig_tokens["cst"] = r.headers.get("CST", "")
+            ig_tokens["xst"] = r.headers.get("X-SECURITY-TOKEN", "")
+            ajouter_log("🔑 Connexion IG Group REST établie.")
+            return True
+        ajouter_log(f"❌ Erreur Login IG HTTP {r.status_code} : {r.text[:140]}")
+    except Exception as e:
+        ajouter_log(f"❌ Exception Login IG : {e}")
     return False
 
-def wait_ig_rate_limit():
+def wait_ig_rate_limit(delai_ms=10000):
     global last_prices_call_ms
     with prices_lock:
         now_ms = int(time.time() * 1000)
         elapsed = now_ms - last_prices_call_ms
-        if last_prices_call_ms > 0 and elapsed < 5000:
-            time.sleep((5000 - elapsed) / 1000.0)
+        if last_prices_call_ms > 0 and elapsed < delai_ms:
+            time.sleep((delai_ms - elapsed) / 1000.0)
         last_prices_call_ms = int(time.time() * 1000)
 
 def fetch_ig_candles(epic, resolution, count=120):
-    wait_ig_rate_limit()
+    wait_ig_rate_limit(10000)
     headers = {
         "X-IG-API-KEY": IG_API_KEY, "CST": ig_tokens["cst"],
         "X-SECURITY-TOKEN": ig_tokens["xst"], "Version": "3"
     }
     url = f"{IG_API_BASE}/prices/{epic}?resolution={resolution}&max={count}&pageSize={count}&pageNumber=1"
-    r = requests.get(url, headers=headers, timeout=10)
-    if r.status_code == 401 and login_ig():
-        headers["CST"] = ig_tokens["cst"]
-        headers["X-SECURITY-TOKEN"] = ig_tokens["xst"]
+    try:
         r = requests.get(url, headers=headers, timeout=10)
-    if r.status_code != 200:
+        if r.status_code == 401 and login_ig():
+            headers["CST"] = ig_tokens["cst"]
+            headers["X-SECURITY-TOKEN"] = ig_tokens["xst"]
+            r = requests.get(url, headers=headers, timeout=10)
+
+        if r.status_code != 200:
+            ajouter_log(f"⚠️ IG /prices {epic} ({resolution}) HTTP {r.status_code} : {r.text[:140]}")
+            return None
+
+        prices = r.json().get("prices", [])
+        rows = []
+        for p in prices:
+            cp, hp, lp = p.get("closePrice", {}), p.get("highPrice", {}), p.get("lowPrice", {})
+            if cp.get("bid") is None or cp.get("ask") is None:
+                continue
+            ts_str = p.get("snapshotTimeUTC") or p.get("snapshotTime", "")
+            ts = pd.to_datetime(ts_str.replace("/", "-"), utc=True, errors="coerce")
+            if pd.isna(ts):
+                continue
+            rows.append({
+                "timestamp": ts,
+                "high": (hp["bid"] + hp["ask"]) / 2.0,
+                "low": (lp["bid"] + lp["ask"]) / 2.0,
+                "close": (cp["bid"] + cp["ask"]) / 2.0,
+                "spread": cp["ask"] - cp["bid"],
+                "bid": cp["bid"], "ask": cp["ask"],
+            })
+        if not rows:
+            ajouter_log(f"⚠️ IG /prices {epic} ({resolution}) : 0 bougie valide reçue.")
+            return None
+
+        df = pd.DataFrame(rows).sort_values("timestamp").reset_index(drop=True)
+        if count >= 60:
+            ajouter_log(f"✅ IG {epic} ({resolution}) : {len(df)} bougies | Prix={df.iloc[-1]['close']:.5f}")
+        return df
+    except Exception as e:
+        ajouter_log(f"❌ Exception IG /prices {epic} : {e}")
         return None
-    prices = r.json().get("prices", [])
-    rows = []
-    for p in prices:
-        cp, hp, lp = p.get("closePrice", {}), p.get("highPrice", {}), p.get("lowPrice", {})
-        if cp.get("bid") is None or cp.get("ask") is None:
-            continue
-        ts_str = p.get("snapshotTimeUTC") or p.get("snapshotTime", "")
-        ts = pd.to_datetime(ts_str.replace("/", "-"), utc=True, errors="coerce")
-        if pd.isna(ts):
-            continue
-        rows.append({
-            "timestamp": ts,
-            "high": (hp["bid"] + hp["ask"]) / 2.0,
-            "low": (lp["bid"] + lp["ask"]) / 2.0,
-            "close": (cp["bid"] + cp["ask"]) / 2.0,
-            "spread": cp["ask"] - cp["bid"],
-            "bid": cp["bid"], "ask": cp["ask"],
-        })
-    if not rows:
-        return None
-    return pd.DataFrame(rows).sort_values("timestamp").reset_index(drop=True)
 
 
 # ==============================================================================
@@ -350,7 +365,7 @@ def verifier_sl_tp_en_cours(sym, row_prix):
 def boucle_bot():
     restaurer_github()
     login_ig()
-    ajouter_log("🟢 Démarrage Simulateur IG Group + Machine Learning (5 actifs)")
+    ajouter_log("🟢 Démarrage Simulateur IG Group + Machine Learning (tempo 10s)")
 
     for sym, cfg in ACTIFS.items():
         for tf in TIMEFRAMES:
@@ -375,22 +390,23 @@ def boucle_bot():
                         continue
                     last_ts = dernier_ts_traite[sym].get(tf["id"])
                     if tf["id"] == "EMA1H" or (now_utc - last_ts) >= timedelta(hours=tf["hours"] + 1):
-                        df_new = fetch_ig_candles(cfg["epic"], tf["res"], count=120)
-                        if df_new is not None and len(df_new) >= 60:
-                            df_new = calculer_indicateurs_df(df_new)
-                            caches_bougies[sym][tf["id"]] = df_new
-                            verifier_sl_tp_en_cours(sym, df_new.iloc[-1])
+                        df_recent = fetch_ig_candles(cfg["epic"], tf["res"], count=3)
+                        if df_recent is not None and len(df_recent) >= 2:
+                            df_comb = pd.concat([df_old, df_recent]).drop_duplicates(subset=["timestamp"], keep="last").sort_values("timestamp").tail(120).reset_index(drop=True)
+                            df_comb = calculer_indicateurs_df(df_comb)
+                            caches_bougies[sym][tf["id"]] = df_comb
+                            verifier_sl_tp_en_cours(sym, df_comb.iloc[-1])
 
-                            ts_cloture = df_new.iloc[-2]["timestamp"]
+                            ts_cloture = df_comb.iloc[-2]["timestamp"]
                             if ts_cloture > last_ts:
                                 dernier_ts_traite[sym][tf["id"]] = ts_cloture
                                 sig, proba = evaluer_signal_ml(
-                                    sym, tf, df_new,
+                                    sym, tf, df_comb,
                                     caches_bougies[sym].get("EMA4H"),
                                     caches_bougies[sym].get("EMA1D")
                                 )
                                 if sig:
-                                    traiter_execution_simulee(sym, tf["id"], sig, proba, df_new.iloc[-1], cfg["max_spread"])
+                                    traiter_execution_simulee(sym, tf["id"], sig, proba, df_comb.iloc[-1], cfg["max_spread"])
 
             threading.Thread(target=sauvegarder_github, daemon=True).start()
         except Exception as e:
@@ -481,5 +497,4 @@ if __name__ == "__main__":
     t.start()
     port = int(os.getenv("PORT", 10000))
     app.run(host="0.0.0.0", port=port)
-
-
+    
