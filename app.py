@@ -7,6 +7,7 @@ import urllib.request
 import urllib.error
 import numpy as np
 import pandas as pd
+import yfinance as yf
 from datetime import datetime, timezone
 from flask import Flask, render_template_string
 
@@ -35,31 +36,31 @@ RISQUE_PAR_TRADE = 0.015  # 1.5% de risque dynamique par trade
 # ==============================================================================
 ACTIFS = {
     "OR": {
-        "nom": "Or (XAU/USD)", "epic": "CS.D.CFEGOLD.CFE.IP",
+        "nom": "Or (XAU/USD)", "epic": "CS.D.CFEGOLD.CFE.IP", "yf": "GC=F",
         "fenetre": 60, "z_seuil": 1.8, "pente_cg_max": 0.35, "pente_ema_min": 0.35,
         "mult_sl": 1.6, "rr": 3.0, "h_deb": 6, "h_fin": 20,
         "rayon_min": 2.8, "sl_min": 3.0, "rayon_mult": None, "sl_mult_min": None
     },
     "DAX": {
-        "nom": "DAX 40", "epic": "IX.D.DAX.IFMM.IP",
+        "nom": "DAX 40", "epic": "IX.D.DAX.IFMM.IP", "yf": "^GDAXI",
         "fenetre": 60, "z_seuil": 1.8, "pente_cg_max": 0.40, "pente_ema_min": 0.25,
         "mult_sl": 2.2, "rr": 2.0, "h_deb": 7, "h_fin": 19,
         "rayon_min": None, "sl_min": None, "rayon_mult": 6.0, "sl_mult_min": 7.0
     },
     "NASDAQ": {
-        "nom": "Nasdaq 100", "epic": "IX.D.NASDAQ.IEN.IP",
+        "nom": "Nasdaq 100", "epic": "IX.D.NASDAQ.IEN.IP", "yf": "^NDX",
         "fenetre": 60, "z_seuil": 2.1, "pente_cg_max": 0.38, "pente_ema_min": 0.15,
         "mult_sl": 1.8, "rr": 2.5, "h_deb": 8, "h_fin": 20,
         "rayon_min": None, "sl_min": None, "rayon_mult": 4.0, "sl_mult_min": 5.0
     },
     "SP500": {
-        "nom": "S&P 500", "epic": "IX.D.SPTRD.IFE.IP",
+        "nom": "S&P 500", "epic": "IX.D.SPTRD.IFE.IP", "yf": "^GSPC",
         "fenetre": 60, "z_seuil": 1.5, "pente_cg_max": 0.38, "pente_ema_min": 0.15,
         "mult_sl": 1.8, "rr": 3.0, "h_deb": 8, "h_fin": 20,
         "rayon_min": None, "sl_min": None, "rayon_mult": 4.5, "sl_mult_min": 5.5
     },
     "NIKKEI": {
-        "nom": "Nikkei 225", "epic": "IX.D.NIKKEI.IFM.IP",
+        "nom": "Nikkei 225", "epic": "IX.D.NIKKEI.IFM.IP", "yf": "^N225",
         "fenetre": 60, "z_seuil": 1.5, "pente_cg_max": 0.38, "pente_ema_min": 0.35,
         "mult_sl": 2.2, "rr": 3.0, "h_deb": 0, "h_fin": 14,
         "rayon_min": None, "sl_min": None, "rayon_mult": 4.5, "sl_mult_min": 5.5
@@ -68,11 +69,11 @@ ACTIFS = {
 
 
 # ==============================================================================
-# 3. SESSION IG REST (LECTURE SEULE) + ANTI-BURST + RETRY HTTP 500
+# 3. SESSION IG REST (QUOTA ZERO VIA /markets) + INIT HISTORIQUE H1
 # ==============================================================================
 ig_tokens = {"cst": "", "xst": ""}
 prices_lock = threading.Lock()
-last_prices_call_ms = 0
+last_call_ms = 0
 
 def login_ig():
     global ig_tokens
@@ -99,82 +100,91 @@ def login_ig():
             ajouter_log("🔑 Connexion IG Group REST établie (OK).")
             return True
     except urllib.error.HTTPError as e:
-        err_body = e.read().decode("utf-8", errors="ignore")[:160]
+        err_body = e.read().decode("utf-8", errors="ignore")[:140]
         ajouter_log(f"❌ Login IG HTTP {e.code} : {err_body}")
     except Exception as e:
         ajouter_log(f"❌ Exception Login IG : {e}")
     return False
 
-def wait_ig_rate_limit(delai_ms=10000):
-    global last_prices_call_ms
+def wait_ig_rate_limit(delai_ms=1500):
+    global last_call_ms
     with prices_lock:
         now_ms = int(time.time() * 1000)
-        elapsed = now_ms - last_prices_call_ms
-        if last_prices_call_ms > 0 and elapsed < delai_ms:
+        elapsed = now_ms - last_call_ms
+        if last_call_ms > 0 and elapsed < delai_ms:
             time.sleep((delai_ms - elapsed) / 1000.0)
-        last_prices_call_ms = int(time.time() * 1000)
+        last_call_ms = int(time.time() * 1000)
 
-def fetch_ig_h1_candles(epic, count=250):
+def fetch_ig_snapshot(epic):
+    """Lit le vrai prix Bid/Ask en direct via /markets/{epic} (illimité, 0 quota IG)."""
+    wait_ig_rate_limit(1500)
     k = IG_API_KEY.strip().strip('"').strip("'")
-    url = f"{IG_URL_BASE}/prices/{epic}?resolution=HOUR&max={count}&pageSize={count}&pageNumber=1"
+    url = f"{IG_URL_BASE}/markets/{epic}"
 
-    def _do_get():
+    def _get_snap():
         req = urllib.request.Request(url, method="GET")
         req.add_header("X-IG-API-KEY", k)
         req.add_header("CST", ig_tokens["cst"])
         req.add_header("X-SECURITY-TOKEN", ig_tokens["xst"])
         req.add_header("Version", "3")
         req.add_header("Accept", "application/json")
-        with urllib.request.urlopen(req, timeout=12) as resp:
+        with urllib.request.urlopen(req, timeout=10) as resp:
             return json.loads(resp.read().decode("utf-8"))
 
-    # Jusqu'à 2 tentatives pour absorber les micro-coupures HTTP 500 d'IG Démo
-    for tentative in range(1, 3):
-        wait_ig_rate_limit(10000 if count > 10 else 5000)
+    try:
         try:
-            data = _do_get()
-            prices = data.get("prices", [])
-            rows = []
-            for p in prices:
-                op, hp, lp, cp = p.get("openPrice", {}), p.get("highPrice", {}), p.get("lowPrice", {}), p.get("closePrice", {})
-                if cp.get("bid") is None or cp.get("ask") is None:
-                    continue
-                ts_str = p.get("snapshotTimeUTC") or p.get("snapshotTime", "")
-                ts = pd.to_datetime(ts_str.replace("/", "-"), utc=True, errors="coerce")
-                if pd.isna(ts):
-                    continue
-                rows.append({
-                    "timestamp": ts,
-                    "bid_open": op.get("bid", cp["bid"]), "ask_open": op.get("ask", cp["ask"]),
-                    "bid_high": hp.get("bid", cp["bid"]), "ask_high": hp.get("ask", cp["ask"]),
-                    "bid_low":  lp.get("bid", cp["bid"]), "ask_low":  lp.get("ask", cp["ask"]),
-                    "bid_close": cp["bid"], "ask_close": cp["ask"],
-                    "spread": cp["ask"] - cp["bid"]
-                })
-            if not rows:
-                return None
-            df = pd.DataFrame(rows).sort_values("timestamp").reset_index(drop=True)
-            if count >= 200:
-                ajouter_log(f"✅ IG {epic} (H1) : {len(df)} bougies | Prix={df.iloc[-1]['bid_close']:.2f} | Spread={df['spread'].median():.2f}")
-            return df
-
+            data = _get_snap()
         except urllib.error.HTTPError as e:
-            if e.code in (401, 403) and login_ig():
-                continue
-            if e.code in (500, 502, 503, 504) and tentative == 1:
-                time.sleep(3)
-                continue
-            if count >= 200:
-                err_body = e.read().decode("utf-8", errors="ignore")[:120]
-                ajouter_log(f"⚠️ IG /prices {epic} HTTP {e.code} : {err_body}")
+            if e.code == 401 and login_ig():
+                data = _get_snap()
+            else:
+                return None
+        snap = data.get("snapshot", {})
+        bid = snap.get("bid")
+        ask = snap.get("offer")
+        if bid is None or ask is None:
             return None
-        except Exception as e:
-            if tentative == 1:
-                time.sleep(3)
-                continue
-            ajouter_log(f"❌ Exception IG {epic} : {e}")
+        return float(bid), float(ask)
+    except Exception:
+        return None
+
+def initialiser_historique_h1(sym, cfg):
+    """Initialise 250 bougies H1 sans consommer de quota IG, puis cale sur le prix IG réel."""
+    snap = fetch_ig_snapshot(cfg["epic"])
+    sp_reel = (snap[1] - snap[0]) if snap else 1.0
+
+    try:
+        df = yf.download(cfg["yf"], period="60d", interval="1h", progress=False)
+        if df is None or len(df) < 215:
+            ajouter_log(f"⚠️ {cfg['nom']} : Historique insuffisant ({0 if df is None else len(df)} bougies)")
             return None
-    return None
+        if isinstance(df.columns, pd.MultiIndex):
+            df.columns = df.columns.get_level_values(0)
+        df = df.reset_index()
+        ts_col = "Datetime" if "Datetime" in df.columns else "Date"
+        df["timestamp"] = pd.to_datetime(df[ts_col], utc=True)
+
+        rows = []
+        demi = sp_reel / 2.0
+        for _, r in df.iterrows():
+            o, h, l, c = float(r["Open"]), float(r["High"]), float(r["Low"]), float(r["Close"])
+            rows.append({
+                "timestamp": r["timestamp"],
+                "bid_open": o - demi, "ask_open": o + demi,
+                "bid_high": h - demi, "ask_high": h + demi,
+                "bid_low":  l - demi, "ask_low":  l + demi,
+                "bid_close": c - demi, "ask_close": c + demi,
+                "spread": sp_reel
+            })
+        res = pd.DataFrame(rows).sort_values("timestamp").tail(250).reset_index(drop=True)
+        if snap:
+            now_h = pd.Timestamp.now(tz="UTC").floor("1h")
+            res.loc[res.index[-1], ["timestamp", "bid_close", "ask_close", "spread"]] = [now_h, snap[0], snap[1], sp_reel]
+            ajouter_log(f"✅ {cfg['nom']} : 250 bougies H1 prêtes | Prix IG={snap[0]:.2f} | Spread={sp_reel:.2f}")
+        return res
+    except Exception as e:
+        ajouter_log(f"❌ Erreur init {cfg['nom']} : {e}")
+        return None
 
 
 # ==============================================================================
@@ -254,7 +264,7 @@ lock_etat = threading.Lock()
 etat = {
     "capital": CAPITAL_VIRTUEL, "gain_total": 0.0,
     "wins": 0, "losses": 0,
-    "positions_ouvertes": {},  # Verrou strict : max 1 trade par actif
+    "positions_ouvertes": {},
     "actifs": {
         sym: {"nom": cfg["nom"], "gain": 0.0, "w": 0, "l": 0, "dernier_prix": 0.0, "spread": 0.0}
         for sym, cfg in ACTIFS.items()
@@ -315,8 +325,34 @@ def restaurer_github():
 
 
 # ==============================================================================
-# 6. EXÉCUTION SIMULÉE, CONTRÔLE SL/TP (MÈCHES) & FERMETURE WEEK-END
+# 6. MISE À JOUR DES BOUGIES H1 EN DIRECT, EXÉCUTION SL/TP & WEEK-END
 # ==============================================================================
+def mettre_a_jour_bougie_h1(df, bid, ask, now_utc):
+    now_h = pd.Timestamp(now_utc).floor("1h")
+    sp = ask - bid
+    last_ts = df.iloc[-1]["timestamp"]
+
+    if now_h > last_ts:
+        nouvelle = pd.DataFrame([{
+            "timestamp": now_h,
+            "bid_open": bid, "ask_open": ask,
+            "bid_high": bid, "ask_high": ask,
+            "bid_low":  bid, "ask_low":  ask,
+            "bid_close": bid, "ask_close": ask,
+            "spread": sp
+        }])
+        df = pd.concat([df, nouvelle], ignore_index=True).tail(260).reset_index(drop=True)
+    else:
+        idx = df.index[-1]
+        df.at[idx, "bid_high"]  = max(df.at[idx, "bid_high"], bid)
+        df.at[idx, "ask_high"]  = max(df.at[idx, "ask_high"], ask)
+        df.at[idx, "bid_low"]   = min(df.at[idx, "bid_low"], bid)
+        df.at[idx, "ask_low"]   = min(df.at[idx, "ask_low"], ask)
+        df.at[idx, "bid_close"] = bid
+        df.at[idx, "ask_close"] = ask
+        df.at[idx, "spread"]    = sp
+    return df
+
 def verifier_sl_tp_et_weekend(sym, row_cur, now_utc):
     with lock_etat:
         etat["actifs"][sym]["dernier_prix"] = round((row_cur["bid_close"] + row_cur["ask_close"]) / 2.0, 2)
@@ -331,7 +367,6 @@ def verifier_sl_tp_et_weekend(sym, row_cur, now_utc):
         pnl_cloture = None
         motif = ""
 
-        # 1. Contrôle des mèches réelles Bid/Ask de la bougie en cours
         if direction == "BUY":
             if row_cur["bid_low"] <= sl:
                 pnl_cloture, motif = -pos["risque_eur"], "🛑 SL TOUCHÉ"
@@ -343,7 +378,6 @@ def verifier_sl_tp_et_weekend(sym, row_cur, now_utc):
             elif row_cur["ask_low"] <= tp:
                 pnl_cloture, motif = pos["risque_eur"] * pos["rr"], "🎯 TP TOUCHÉ"
 
-        # 2. Fermeture obligatoire avant le week-end (Vendredi >= 21h UTC)
         if pnl_cloture is None and now_utc.weekday() == 4 and now_utc.hour >= 21:
             prix_s = row_cur["bid_close"] if direction == "BUY" else row_cur["ask_close"]
             diff = (prix_s - pos["entry"]) if direction == "BUY" else (pos["entry"] - prix_s)
@@ -363,9 +397,9 @@ def verifier_sl_tp_et_weekend(sym, row_cur, now_utc):
                 etat["actifs"][sym]["l"] += 1
             ajouter_log(f"[{sym}] {motif} {direction} ({pnl_cloture:+.2f} €) | Capital={etat['capital']:,.2f} €")
 
+
 def ouvrir_trade_simule(sym, sig_info, row_cur):
     with lock_etat:
-        # Verrou strict : 1 seul trade ouvert par actif à la fois
         if sym in etat["positions_ouvertes"]:
             return
         direction = sig_info["direction"]
@@ -387,18 +421,18 @@ def ouvrir_trade_simule(sym, sig_info, row_cur):
 def boucle_bot():
     restaurer_github()
     login_ig()
-    ajouter_log("🟢 Démarrage Moteur Gravité Inertielle H1/M5 (5 Champions IG Group)")
+    ajouter_log("🟢 Démarrage Moteur Gravité Inertielle H1/M5 (Quota IG = 0)")
 
     for sym, cfg in ACTIFS.items():
-        df = fetch_ig_h1_candles(cfg["epic"], count=250)
+        df = initialiser_historique_h1(sym, cfg)
         if df is not None and len(df) >= 215:
             caches_h1[sym] = df
             dernier_ts_h1[sym] = df.iloc[-2]["timestamp"]
             with lock_etat:
                 etat["actifs"][sym]["dernier_prix"] = round((df.iloc[-1]["bid_close"] + df.iloc[-1]["ask_close"]) / 2.0, 2)
-                etat["actifs"][sym]["spread"] = round(df["spread"].median(), 2)
+                etat["actifs"][sym]["spread"] = round(df.iloc[-1]["spread"], 2)
 
-    ajouter_log("📊 Préchargement des 5 actifs H1 terminé. Surveillance active.")
+    ajouter_log("📊 Préchargement des 5 actifs terminé. Surveillance IG live active.")
     sauvegarder_github()
 
     while True:
@@ -407,15 +441,15 @@ def boucle_bot():
             for sym, cfg in ACTIFS.items():
                 df_old = caches_h1.get(sym)
                 if df_old is None:
-                    df_init = fetch_ig_h1_candles(cfg["epic"], count=250)
+                    df_init = initialiser_historique_h1(sym, cfg)
                     if df_init is not None and len(df_init) >= 215:
                         caches_h1[sym] = df_init
                         dernier_ts_h1[sym] = df_init.iloc[-2]["timestamp"]
                     continue
 
-                df_rec = fetch_ig_h1_candles(cfg["epic"], count=3)
-                if df_rec is not None and len(df_rec) >= 2:
-                    df_comb = pd.concat([df_old, df_rec]).drop_duplicates(subset=["timestamp"], keep="last").sort_values("timestamp").tail(260).reset_index(drop=True)
+                snap = fetch_ig_snapshot(cfg["epic"])
+                if snap is not None:
+                    df_comb = mettre_a_jour_bougie_h1(df_old, snap[0], snap[1], now_utc)
                     caches_h1[sym] = df_comb
                     verifier_sl_tp_et_weekend(sym, df_comb.iloc[-1], now_utc)
 
@@ -429,7 +463,7 @@ def boucle_bot():
             threading.Thread(target=sauvegarder_github, daemon=True).start()
         except Exception as e:
             ajouter_log(f"⚠️ Erreur boucle : {e}")
-        time.sleep(300)
+        time.sleep(120)
 
 # ==============================================================================
 # 7. INTERFACE WEB DARK MODE (RENDER)
@@ -525,5 +559,4 @@ if __name__ == "__main__":
     t.start()
     port = int(os.getenv("PORT", 10000))
     app.run(host="0.0.0.0", port=port)
-
-
+    
