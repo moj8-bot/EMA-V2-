@@ -6,4 +6,4 @@ joblib
 lightgbm==4.5.0
 scikit-learn==1.6.1
 gunicorn
-
+yfinance
