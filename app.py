@@ -71,30 +71,43 @@ for sym, cfg in ACTIFS.items():
 
 
 # ==============================================================================
-# 3. SESSION IG REST (LECTURE SEULE) & TEMPORISATION ANTI-BURST (10s)
+# 3. SESSION IG REST (IDENTIQUE AU CODE JAVA HttpURLConnection)
 # ==============================================================================
+import urllib.request
+import urllib.error
+
 ig_tokens = {"cst": "", "xst": ""}
 prices_lock = threading.Lock()
 last_prices_call_ms = 0
 
 def login_ig():
     global ig_tokens
-    if not IG_API_KEY or not IG_USERNAME or not IG_PASSWORD:
+    k = IG_API_KEY.strip().strip('"').strip("'")
+    u = IG_USERNAME.strip().strip('"').strip("'")
+    p = IG_PASSWORD.strip().strip('"').strip("'")
+
+    if not k or not u or not p:
         ajouter_log("⚠️ Identifiants IG manquants dans Render.")
         return False
-    headers = {
-        "X-IG-API-KEY": IG_API_KEY, "Version": "2",
-        "Content-Type": "application/json", "Accept": "application/json"
-    }
-    payload = {"identifier": IG_USERNAME, "password": IG_PASSWORD}
+
+    url = f"{IG_API_BASE}/session"
+    payload = json.dumps({"identifier": u, "password": p}).encode("utf-8")
+    req = urllib.request.Request(url, data=payload, method="POST")
+    req.add_header("X-IG-API-KEY", k)
+    req.add_header("Version", "2")
+    req.add_header("Content-Type", "application/json; charset=UTF-8")
+    req.add_header("Accept", "application/json")
+    req.add_header("User-Agent", "Java/17.0.2")
+
     try:
-        r = requests.post(f"{IG_API_BASE}/session", headers=headers, json=payload, timeout=10)
-        if r.status_code in (200, 201):
-            ig_tokens["cst"] = r.headers.get("CST", "")
-            ig_tokens["xst"] = r.headers.get("X-SECURITY-TOKEN", "")
-            ajouter_log("🔑 Connexion IG Group REST établie.")
+        with urllib.request.urlopen(req, timeout=10) as resp:
+            ig_tokens["cst"] = resp.headers.get("CST", "")
+            ig_tokens["xst"] = resp.headers.get("X-SECURITY-TOKEN", "")
+            ajouter_log("🔑 Connexion IG Group REST établie (OK).")
             return True
-        ajouter_log(f"❌ Erreur Login IG HTTP {r.status_code} : {r.text[:140]}")
+    except urllib.error.HTTPError as e:
+        err_body = e.read().decode("utf-8", errors="ignore")[:120]
+        ajouter_log(f"❌ Erreur Login IG HTTP {e.code} : {err_body}")
     except Exception as e:
         ajouter_log(f"❌ Exception Login IG : {e}")
     return False
@@ -110,23 +123,32 @@ def wait_ig_rate_limit(delai_ms=10000):
 
 def fetch_ig_candles(epic, resolution, count=120):
     wait_ig_rate_limit(10000)
-    headers = {
-        "X-IG-API-KEY": IG_API_KEY, "CST": ig_tokens["cst"],
-        "X-SECURITY-TOKEN": ig_tokens["xst"], "Version": "3"
-    }
+    k = IG_API_KEY.strip().strip('"').strip("'")
     url = f"{IG_API_BASE}/prices/{epic}?resolution={resolution}&max={count}&pageSize={count}&pageNumber=1"
+
+    def _do_get():
+        req = urllib.request.Request(url, method="GET")
+        req.add_header("X-IG-API-KEY", k)
+        req.add_header("CST", ig_tokens["cst"])
+        req.add_header("X-SECURITY-TOKEN", ig_tokens["xst"])
+        req.add_header("Version", "3")
+        req.add_header("Accept", "application/json")
+        req.add_header("User-Agent", "Java/17.0.2")
+        with urllib.request.urlopen(req, timeout=10) as resp:
+            return json.loads(resp.read().decode("utf-8"))
+
     try:
-        r = requests.get(url, headers=headers, timeout=10)
-        if r.status_code == 401 and login_ig():
-            headers["CST"] = ig_tokens["cst"]
-            headers["X-SECURITY-TOKEN"] = ig_tokens["xst"]
-            r = requests.get(url, headers=headers, timeout=10)
+        try:
+            data = _do_get()
+        except urllib.error.HTTPError as e:
+            if e.code in (401, 403) and login_ig():
+                data = _do_get()
+            else:
+                err_body = e.read().decode("utf-8", errors="ignore")[:120]
+                ajouter_log(f"⚠️ IG /prices {epic} ({resolution}) HTTP {e.code} : {err_body}")
+                return None
 
-        if r.status_code != 200:
-            ajouter_log(f"⚠️ IG /prices {epic} ({resolution}) HTTP {r.status_code} : {r.text[:140]}")
-            return None
-
-        prices = r.json().get("prices", [])
+        prices = data.get("prices", [])
         rows = []
         for p in prices:
             cp, hp, lp = p.get("closePrice", {}), p.get("highPrice", {}), p.get("lowPrice", {})
@@ -145,7 +167,7 @@ def fetch_ig_candles(epic, resolution, count=120):
                 "bid": cp["bid"], "ask": cp["ask"],
             })
         if not rows:
-            ajouter_log(f"⚠️ IG /prices {epic} ({resolution}) : 0 bougie valide reçue.")
+            ajouter_log(f"⚠️ IG /prices {epic} ({resolution}) : 0 bougie valide.")
             return None
 
         df = pd.DataFrame(rows).sort_values("timestamp").reset_index(drop=True)
@@ -155,6 +177,7 @@ def fetch_ig_candles(epic, resolution, count=120):
     except Exception as e:
         ajouter_log(f"❌ Exception IG /prices {epic} : {e}")
         return None
+
 
 
 # ==============================================================================
