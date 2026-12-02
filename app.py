@@ -3,11 +3,11 @@ import time
 import json
 import base64
 import threading
-import requests
-import joblib
+import urllib.request
+import urllib.error
 import numpy as np
 import pandas as pd
-from datetime import datetime, timezone, timedelta
+from datetime import datetime, timezone
 from flask import Flask, render_template_string
 
 app = Flask(__name__)
@@ -19,66 +19,57 @@ IG_API_KEY    = os.getenv("API_KEY", "")
 IG_USERNAME   = os.getenv("USERNAME", "")
 IG_PASSWORD   = os.getenv("PASSWORD", "")
 IG_ACCOUNT_ID = os.getenv("ACCOUNT_ID", "")
-IG_API_BASE   = "https://ig.com"
 
-GITHUB_TOKEN  = os.getenv("GITHUB_TOKEN", "")
-GITHUB_REPO   = os.getenv("GITHUB_REPO", "")
-GITHUB_FILE   = os.getenv("GITHUB_FILE", "stats_ig_ml.json")
+IG_HOST     = "demo-api." + "ig." + "com"
+IG_URL_BASE = "https://" + IG_HOST + "/gateway/deal"
 
-SEUIL_CONFIANCE_ML = float(os.getenv("SEUIL_ML", "0.55"))
-CAPITAL_VIRTUEL    = 10000.0
-RISQUE_PAR_TRADE   = 0.015
+GITHUB_TOKEN = os.getenv("GITHUB_TOKEN", "")
+GITHUB_REPO  = os.getenv("GITHUB_REPO", "")
+GITHUB_FILE  = os.getenv("GITHUB_FILE", "stats_gravite_h1.json")
+
+CAPITAL_VIRTUEL  = 10000.0
+RISQUE_PAR_TRADE = 0.015  # 1.5% de risque dynamique par trade
 
 # ==============================================================================
-# 2. CONFIGURATION DES 5 ACTIFS IG GROUP
+# 2. CONFIGURATION DES 5 ACTIFS CHAMPIONS (PARAMÈTRES VALIDÉS 10 ANS)
 # ==============================================================================
 ACTIFS = {
-    "EURUSD": {
-        "epic": "CS.D.EURUSD.CEFM.IP", "pip": 0.0001, "max_spread": 0.00008,
-        "modele_path": "modele_EURUSD.pkl"
+    "OR": {
+        "nom": "Or (XAU/USD)", "epic": "CS.D.CFEGOLD.CFE.IP",
+        "fenetre": 60, "z_seuil": 1.8, "pente_cg_max": 0.35, "pente_ema_min": 0.35,
+        "mult_sl": 1.6, "rr": 3.0, "h_deb": 6, "h_fin": 20,
+        "rayon_min": 2.8, "sl_min": 3.0, "rayon_mult": None, "sl_mult_min": None
     },
-    "USDJPY": {
-        "epic": "CS.D.USDJPY.MINI.IP", "pip": 0.01, "max_spread": 0.01,
-        "modele_path": "modele_USDJPY.pkl"
+    "DAX": {
+        "nom": "DAX 40", "epic": "IX.D.DAX.IFMM.IP",
+        "fenetre": 60, "z_seuil": 1.8, "pente_cg_max": 0.40, "pente_ema_min": 0.25,
+        "mult_sl": 2.2, "rr": 2.0, "h_deb": 7, "h_fin": 19,
+        "rayon_min": None, "sl_min": None, "rayon_mult": 6.0, "sl_mult_min": 7.0
     },
-    "AUDUSD": {
-        "epic": "CS.D.AUDUSD.MINI.IP", "pip": 0.0001, "max_spread": 0.00006,
-        "modele_path": "modele_AUDUSD.pkl"
+    "NASDAQ": {
+        "nom": "Nasdaq 100", "epic": "IX.D.NASDAQ.IEN.IP",
+        "fenetre": 60, "z_seuil": 2.1, "pente_cg_max": 0.38, "pente_ema_min": 0.15,
+        "mult_sl": 1.8, "rr": 2.5, "h_deb": 8, "h_fin": 20,
+        "rayon_min": None, "sl_min": None, "rayon_mult": 4.0, "sl_mult_min": 5.0
     },
-    "GBPCHF": {
-        "epic": "CS.D.GBPCHF.MINI.IP", "pip": 0.0001, "max_spread": 0.00050,
-        "modele_path": "modele_GBPCHF.pkl"
+    "SP500": {
+        "nom": "S&P 500", "epic": "IX.D.SPTRD.IFE.IP",
+        "fenetre": 60, "z_seuil": 1.5, "pente_cg_max": 0.38, "pente_ema_min": 0.15,
+        "mult_sl": 1.8, "rr": 3.0, "h_deb": 8, "h_fin": 20,
+        "rayon_min": None, "sl_min": None, "rayon_mult": 4.5, "sl_mult_min": 5.5
     },
-    "NZDCAD": {
-        "epic": "CS.D.NZDCAD.MINI.IP", "pip": 0.0001, "max_spread": 0.00070,
-        "modele_path": "modele_NZDCAD.pkl"
+    "NIKKEI": {
+        "nom": "Nikkei 225", "epic": "IX.D.NIKKEI.IFM.IP",
+        "fenetre": 60, "z_seuil": 1.5, "pente_cg_max": 0.38, "pente_ema_min": 0.35,
+        "mult_sl": 2.2, "rr": 3.0, "h_deb": 0, "h_fin": 14,
+        "rayon_min": None, "sl_min": None, "rayon_mult": 4.5, "sl_mult_min": 5.5
     },
 }
 
-TIMEFRAMES = [
-    {"id": "EMA1H", "res": "HOUR",   "minutes": 60,   "hours": 1},
-    {"id": "EMA4H", "res": "HOUR_4", "minutes": 240,  "hours": 4},
-    {"id": "EMA1D", "res": "DAY",    "minutes": 1440, "hours": 24},
-]
-
-MODELES_ML = {}
-for sym, cfg in ACTIFS.items():
-    if os.path.exists(cfg["modele_path"]):
-        MODELES_ML[sym] = joblib.load(cfg["modele_path"])
-        print(f"[ML OK] Modèle chargé : {cfg['modele_path']}")
-    else:
-        print(f"[ML WARN] Fichier introuvable : {cfg['modele_path']}")
-
 
 # ==============================================================================
-# 3. SESSION IG REST (IDENTIQUE AU CODE JAVA HttpURLConnection)
+# 3. SESSION IG REST (LECTURE SEULE) + ANTI-BURST + RETRY HTTP 500
 # ==============================================================================
-import urllib.request
-import urllib.error
-
-IG_HOST = "demo-api." + "ig." + "com"
-IG_URL_FIXE = "https://" + IG_HOST + "/gateway/deal"
-
 ig_tokens = {"cst": "", "xst": ""}
 prices_lock = threading.Lock()
 last_prices_call_ms = 0
@@ -93,7 +84,7 @@ def login_ig():
         ajouter_log("⚠️ Identifiants IG manquants dans Render.")
         return False
 
-    url = IG_URL_FIXE + "/session"
+    url = IG_URL_BASE + "/session"
     payload = json.dumps({"identifier": u, "password": p}).encode("utf-8")
     req = urllib.request.Request(url, data=payload, method="POST")
     req.add_header("X-IG-API-KEY", k)
@@ -108,8 +99,8 @@ def login_ig():
             ajouter_log("🔑 Connexion IG Group REST établie (OK).")
             return True
     except urllib.error.HTTPError as e:
-        err_body = e.read().decode("utf-8", errors="ignore")[:220]
-        ajouter_log(f"❌ Login IG HTTP {e.code} sur {url} : {err_body}")
+        err_body = e.read().decode("utf-8", errors="ignore")[:160]
+        ajouter_log(f"❌ Login IG HTTP {e.code} : {err_body}")
     except Exception as e:
         ajouter_log(f"❌ Exception Login IG : {e}")
     return False
@@ -123,10 +114,9 @@ def wait_ig_rate_limit(delai_ms=10000):
             time.sleep((delai_ms - elapsed) / 1000.0)
         last_prices_call_ms = int(time.time() * 1000)
 
-def fetch_ig_candles(epic, resolution, count=120):
-    wait_ig_rate_limit(10000)
+def fetch_ig_h1_candles(epic, count=250):
     k = IG_API_KEY.strip().strip('"').strip("'")
-    url = f"{IG_URL_FIXE}/prices/{epic}?resolution={resolution}&max={count}&pageSize={count}&pageNumber=1"
+    url = f"{IG_URL_BASE}/prices/{epic}?resolution=HOUR&max={count}&pageSize={count}&pageNumber=1"
 
     def _do_get():
         req = urllib.request.Request(url, method="GET")
@@ -135,111 +125,127 @@ def fetch_ig_candles(epic, resolution, count=120):
         req.add_header("X-SECURITY-TOKEN", ig_tokens["xst"])
         req.add_header("Version", "3")
         req.add_header("Accept", "application/json")
-        with urllib.request.urlopen(req, timeout=10) as resp:
+        with urllib.request.urlopen(req, timeout=12) as resp:
             return json.loads(resp.read().decode("utf-8"))
 
-    try:
+    # Jusqu'à 2 tentatives pour absorber les micro-coupures HTTP 500 d'IG Démo
+    for tentative in range(1, 3):
+        wait_ig_rate_limit(10000 if count > 10 else 5000)
         try:
             data = _do_get()
+            prices = data.get("prices", [])
+            rows = []
+            for p in prices:
+                op, hp, lp, cp = p.get("openPrice", {}), p.get("highPrice", {}), p.get("lowPrice", {}), p.get("closePrice", {})
+                if cp.get("bid") is None or cp.get("ask") is None:
+                    continue
+                ts_str = p.get("snapshotTimeUTC") or p.get("snapshotTime", "")
+                ts = pd.to_datetime(ts_str.replace("/", "-"), utc=True, errors="coerce")
+                if pd.isna(ts):
+                    continue
+                rows.append({
+                    "timestamp": ts,
+                    "bid_open": op.get("bid", cp["bid"]), "ask_open": op.get("ask", cp["ask"]),
+                    "bid_high": hp.get("bid", cp["bid"]), "ask_high": hp.get("ask", cp["ask"]),
+                    "bid_low":  lp.get("bid", cp["bid"]), "ask_low":  lp.get("ask", cp["ask"]),
+                    "bid_close": cp["bid"], "ask_close": cp["ask"],
+                    "spread": cp["ask"] - cp["bid"]
+                })
+            if not rows:
+                return None
+            df = pd.DataFrame(rows).sort_values("timestamp").reset_index(drop=True)
+            if count >= 200:
+                ajouter_log(f"✅ IG {epic} (H1) : {len(df)} bougies | Prix={df.iloc[-1]['bid_close']:.2f} | Spread={df['spread'].median():.2f}")
+            return df
+
         except urllib.error.HTTPError as e:
             if e.code in (401, 403) and login_ig():
-                data = _do_get()
-            else:
-                err_body = e.read().decode("utf-8", errors="ignore")[:220]
-                ajouter_log(f"⚠️ IG /prices {epic} ({resolution}) HTTP {e.code} : {err_body}")
-                return None
-
-        prices = data.get("prices", [])
-        rows = []
-        for p in prices:
-            cp, hp, lp = p.get("closePrice", {}), p.get("highPrice", {}), p.get("lowPrice", {})
-            if cp.get("bid") is None or cp.get("ask") is None:
                 continue
-            ts_str = p.get("snapshotTimeUTC") or p.get("snapshotTime", "")
-            ts = pd.to_datetime(ts_str.replace("/", "-"), utc=True, errors="coerce")
-            if pd.isna(ts):
+            if e.code in (500, 502, 503, 504) and tentative == 1:
+                time.sleep(3)
                 continue
-            rows.append({
-                "timestamp": ts,
-                "high": (hp["bid"] + hp["ask"]) / 2.0,
-                "low": (lp["bid"] + lp["ask"]) / 2.0,
-                "close": (cp["bid"] + cp["ask"]) / 2.0,
-                "spread": cp["ask"] - cp["bid"],
-                "bid": cp["bid"], "ask": cp["ask"],
-            })
-        if not rows:
-            ajouter_log(f"⚠️ IG /prices {epic} ({resolution}) : 0 bougie valide.")
+            if count >= 200:
+                err_body = e.read().decode("utf-8", errors="ignore")[:120]
+                ajouter_log(f"⚠️ IG /prices {epic} HTTP {e.code} : {err_body}")
             return None
+        except Exception as e:
+            if tentative == 1:
+                time.sleep(3)
+                continue
+            ajouter_log(f"❌ Exception IG {epic} : {e}")
+            return None
+    return None
 
-        df = pd.DataFrame(rows).sort_values("timestamp").reset_index(drop=True)
-        if count >= 60:
-            ajouter_log(f"✅ IG {epic} ({resolution}) : {len(df)} bougies | Prix={df.iloc[-1]['close']:.5f}")
-        return df
-    except Exception as e:
-        ajouter_log(f"❌ Exception IG /prices {epic} : {e}")
+
+# ==============================================================================
+# 4. MOTEUR MATHÉMATIQUE GRAVITÉ INERTIELLE H1 + EMA 200
+# ==============================================================================
+def analyser_signal_gravite(df, cfg):
+    if df is None or len(df) < 215:
         return None
 
+    spread_med = df["spread"].median()
+    h_o = df["bid_open"].values
+    h_h = df["bid_high"].values
+    h_l = df["bid_low"].values
+    h_c = df["bid_close"].values
+    h_ts = df["timestamp"]
 
+    fen = cfg["fenetre"]
+    tailles = np.maximum(h_h - h_l, spread_med * 1.4)
+    poids = 1.0 / tailles
+    s_p = pd.Series(poids).rolling(fen).sum().shift(1).values
+    s_cp = pd.Series(h_c * poids).rolling(fen).sum().shift(1).values
+    s_c2p = pd.Series((h_c**2) * poids).rolling(fen).sum().shift(1).values
 
+    cg_h1 = np.divide(s_cp, s_p, out=np.zeros_like(h_c), where=s_p != 0)
+    var_h1 = np.divide(s_c2p, s_p, out=np.zeros_like(h_c), where=s_p != 0) - (cg_h1**2)
+    rayon_h1 = np.sqrt(np.maximum(var_h1, 0.0))
+    ema200_h1 = pd.Series(h_c).ewm(span=200, adjust=False).mean().values
 
-# ==============================================================================
-# 4. CALCUL DES 11 FEATURES & PRÉDICTION LIGHTGBM
-# ==============================================================================
-def calculer_indicateurs_df(df):
-    c, h, l = df["close"], df["high"], df["low"]
-    df["ema11"] = c.ewm(span=11, adjust=False).mean()
-    df["ema56"] = c.ewm(span=56, adjust=False).mean()
+    # j = avant-dernière bougie (dernière bougie H1 clôturée)
+    j = len(df) - 2
+    rayon = rayon_h1[j]
+    cg = cg_h1[j]
+    heure_utc = h_ts.iloc[j].hour
 
-    tr = pd.concat([h - l, (h - c.shift(1)).abs(), (l - c.shift(1)).abs()], axis=1).max(axis=1)
-    df["atr"] = tr.ewm(alpha=1/14, adjust=False).mean()
+    rayon_min = cfg["rayon_min"] if cfg["rayon_min"] is not None else spread_med * cfg["rayon_mult"]
+    sl_min = cfg["sl_min"] if cfg["sl_min"] is not None else spread_med * cfg["sl_mult_min"]
 
-    delta = c.diff()
-    gain = delta.clip(lower=0).ewm(alpha=1/14, adjust=False).mean()
-    loss = (-delta.clip(upper=0)).ewm(alpha=1/14, adjust=False).mean()
-    df["rsi"] = 100 - (100 / (1 + (gain / loss.replace(0, np.nan))))
+    if rayon < rayon_min or rayon <= 0:
+        return None
+    if heure_utc < cfg["h_deb"] or heure_utc > cfg["h_fin"]:
+        return None
+    if abs(cg - cg_h1[j - 12]) / rayon > cfg["pente_cg_max"]:
+        return None
 
-    up_move, down_move = h.diff(), -l.diff()
-    plus_dm = np.where((up_move > down_move) & (up_move > 0), up_move, 0.0)
-    minus_dm = np.where((down_move > up_move) & (down_move > 0), down_move, 0.0)
-    plus_di = 100 * pd.Series(plus_dm, index=df.index).ewm(alpha=1/14, adjust=False).mean() / df["atr"]
-    minus_di = 100 * pd.Series(minus_dm, index=df.index).ewm(alpha=1/14, adjust=False).mean() / df["atr"]
-    dx = 100 * (plus_di - minus_di).abs() / (plus_di + minus_di).replace(0, np.nan)
-    df["adx"] = dx.ewm(alpha=1/14, adjust=False).mean()
-    return df
+    z_now = (h_c[j] - cg) / rayon
+    z_prev = (h_c[j - 1] - cg_h1[j - 1]) / rayon_h1[j - 1] if rayon_h1[j - 1] > 0 else 0.0
+    pente_200 = (ema200_h1[j] - ema200_h1[j - 24]) / rayon
 
-def evaluer_signal_ml(sym, tf_cfg, df_tf, df_4h, df_1d):
-    if sym not in MODELES_ML or len(df_tf) < 60:
-        return None, 0.0
-    i = len(df_tf) - 2
-    prev = i - 1
-    row, row_prev = df_tf.iloc[i], df_tf.iloc[prev]
+    direction = None
+    if (z_now > cfg["z_seuil"] and z_prev <= cfg["z_seuil"]
+            and h_c[j] > h_o[j] and h_c[j] > ema200_h1[j]
+            and pente_200 >= cfg["pente_ema_min"]):
+        direction = "BUY"
+    elif (z_now < -cfg["z_seuil"] and z_prev >= -cfg["z_seuil"]
+            and h_c[j] < h_o[j] and h_c[j] < ema200_h1[j]
+            and pente_200 <= -cfg["pente_ema_min"]):
+        direction = "SELL"
 
-    signal = None
-    if row_prev["ema11"] <= row_prev["ema56"] and row["ema11"] > row["ema56"]:
-        signal = "BUY"
-    elif row_prev["ema11"] >= row_prev["ema56"] and row["ema11"] < row["ema56"]:
-        signal = "SELL"
-    if signal is None:
-        return None, 0.0
+    if direction is None:
+        return None
 
-    atr = max(row["atr"], 1e-8)
-    ema56_4h = df_4h.iloc[-2]["ema56"] if df_4h is not None and len(df_4h) >= 2 else row["ema56"]
-    ema56_1d = df_1d.iloc[-2]["ema56"] if df_1d is not None and len(df_1d) >= 2 else row["ema56"]
-
-    features = pd.DataFrame([{
-        "adx": row["adx"], "rsi": row["rsi"],
-        "ecart_emas_atr": (row["ema11"] - row["ema56"]) / atr,
-        "dist_prix_ema56_atr": (row["close"] - row["ema56"]) / atr,
-        "pente_ema56_atr": (row["ema56"] - row_prev["ema56"]) / atr,
-        "pente_ema11_atr": (row["ema11"] - row_prev["ema11"]) / atr,
-        "dist_ema56_4h_atr": (row["close"] - ema56_4h) / atr,
-        "dist_ema56_1d_atr": (row["close"] - ema56_1d) / atr,
-        "tf_minutes": tf_cfg["minutes"],
-        "heure": row["timestamp"].hour,
-        "jour_semaine": row["timestamp"].weekday(),
-    }])
-    proba = float(MODELES_ML[sym][signal]["model"].predict_proba(features)[0][1])
-    return signal, proba
+    dist_sl = max(rayon * cfg["mult_sl"], sl_min)
+    dist_tp = dist_sl * cfg["rr"]
+    return {
+        "direction": direction,
+        "dist_sl": dist_sl,
+        "dist_tp": dist_tp,
+        "rr": cfg["rr"],
+        "z_now": round(z_now, 2),
+        "rayon": round(rayon, 2)
+    }
 
 # ==============================================================================
 # 5. ÉTAT GLOBAL & SAUVEGARDE GITHUB
@@ -247,16 +253,17 @@ def evaluer_signal_ml(sym, tf_cfg, df_tf, df_4h, df_1d):
 lock_etat = threading.Lock()
 etat = {
     "capital": CAPITAL_VIRTUEL, "gain_total": 0.0,
-    "wins": 0, "losses": 0, "filtres_ml": 0,
-    "positions_ouvertes": {},
+    "wins": 0, "losses": 0,
+    "positions_ouvertes": {},  # Verrou strict : max 1 trade par actif
     "actifs": {
-        sym: {"gain": 0.0, "w": 0, "l": 0, "filtres": 0, "derniere_proba": 0.0, "dernier_prix": 0.0}
-        for sym in ACTIFS
+        sym: {"nom": cfg["nom"], "gain": 0.0, "w": 0, "l": 0, "dernier_prix": 0.0, "spread": 0.0}
+        for sym, cfg in ACTIFS.items()
     },
     "journal": []
 }
-caches_bougies = {sym: {} for sym in ACTIFS}
-dernier_ts_traite = {sym: {} for sym in ACTIFS}
+
+caches_h1 = {}
+dernier_ts_h1 = {}
 
 def ajouter_log(msg):
     horo = datetime.now(timezone.utc).strftime("[%Y-%m-%d %H:%M:%S]")
@@ -272,15 +279,21 @@ def sauvegarder_github():
             contenu = json.dumps(etat, indent=2, default=str)
         url = f"https://github.com{GITHUB_REPO}/contents/{GITHUB_FILE}"
         headers = {"Authorization": f"token {GITHUB_TOKEN}", "Accept": "application/vnd.github.v3+json"}
-        r_get = requests.get(url, headers=headers, timeout=5)
-        sha = r_get.json().get("sha") if r_get.status_code == 200 else None
+        req_get = urllib.request.Request(url, headers=headers, method="GET")
+        sha = None
+        try:
+            with urllib.request.urlopen(req_get, timeout=5) as r_get:
+                sha = json.loads(r_get.read().decode("utf-8")).get("sha")
+        except Exception:
+            pass
         payload = {
-            "message": f"Update IG ML Sim {datetime.now(timezone.utc).strftime('%H:%M')}",
+            "message": f"Update Gravite H1 {datetime.now(timezone.utc).strftime('%H:%M')}",
             "content": base64.b64encode(contenu.encode("utf-8")).decode("utf-8"),
         }
         if sha:
             payload["sha"] = sha
-        requests.put(url, headers=headers, json=payload, timeout=5)
+        req_put = urllib.request.Request(url, data=json.dumps(payload).encode("utf-8"), headers=headers, method="PUT")
+        urllib.request.urlopen(req_put, timeout=5)
     except Exception:
         pass
 
@@ -291,154 +304,136 @@ def restaurer_github():
     try:
         url = f"https://github.com{GITHUB_REPO}/contents/{GITHUB_FILE}"
         headers = {"Authorization": f"token {GITHUB_TOKEN}", "Accept": "application/vnd.github.v3+json"}
-        r = requests.get(url, headers=headers, timeout=5)
-        if r.status_code == 200:
-            raw = base64.b64decode(r.json()["content"]).decode("utf-8")
+        req = urllib.request.Request(url, headers=headers, method="GET")
+        with urllib.request.urlopen(req, timeout=5) as r:
+            raw = base64.b64decode(json.loads(r.read().decode("utf-8"))["content"]).decode("utf-8")
             with lock_etat:
                 etat.update(json.loads(raw))
-            print("[GITHUB OK] Historique restauré.")
+            print("[GITHUB OK] Historique Gravité H1 restauré.")
     except Exception as e:
         print(f"[GITHUB WARN] Pas d'historique existant : {e}")
 
 
-def traiter_execution_simulee(sym, tf_id, signal, proba, row_prix, spread_max):
-    cle_pos = f"{sym}_{tf_id}"
-    bid, ask, spread = row_prix["bid"], row_prix["ask"], row_prix["spread"]
-    atr = max(row_prix["atr"], 1e-8)
-
+# ==============================================================================
+# 6. EXÉCUTION SIMULÉE, CONTRÔLE SL/TP (MÈCHES) & FERMETURE WEEK-END
+# ==============================================================================
+def verifier_sl_tp_et_weekend(sym, row_cur, now_utc):
     with lock_etat:
-        etat["actifs"][sym]["derniere_proba"] = round(proba * 100, 1)
-        etat["actifs"][sym]["dernier_prix"] = round((bid + ask) / 2.0, 5)
+        etat["actifs"][sym]["dernier_prix"] = round((row_cur["bid_close"] + row_cur["ask_close"]) / 2.0, 2)
+        etat["actifs"][sym]["spread"] = round(row_cur["spread"], 2)
 
-        if cle_pos in etat["positions_ouvertes"]:
-            pos = etat["positions_ouvertes"][cle_pos]
-            if pos["direction"] != signal:
-                prix_sortie = bid if pos["direction"] == "BUY" else ask
-                diff = (prix_sortie - pos["entry"]) if pos["direction"] == "BUY" else (pos["entry"] - prix_sortie)
-                pnl = (diff / pos["dist_sl"]) * pos["risque_eur"]
-                etat["capital"] += pnl
-                etat["gain_total"] += pnl
-                etat["actifs"][sym]["gain"] += pnl
-                if pnl >= 0:
-                    etat["wins"] += 1
-                    etat["actifs"][sym]["w"] += 1
-                    ajouter_log(f"[{sym} {tf_id}] ✅ CLÔTURE {pos['direction']} ({pnl:+.2f} €) | Sortie={prix_sortie:.5f}")
-                else:
-                    etat["losses"] += 1
-                    etat["actifs"][sym]["l"] += 1
-                    ajouter_log(f"[{sym} {tf_id}] ❌ CLÔTURE {pos['direction']} ({pnl:+.2f} €) | Sortie={prix_sortie:.5f}")
-                del etat["positions_ouvertes"][cle_pos]
-            else:
-                return
-
-        if proba < SEUIL_CONFIANCE_ML:
-            etat["filtres_ml"] += 1
-            etat["actifs"][sym]["filtres"] += 1
-            ajouter_log(f"[{sym} {tf_id}] 🤖 FILTRÉ PAR ML : Signal {signal} rejeté (Proba {proba*100:.1f}% < {SEUIL_CONFIANCE_ML*100:.0f}%)")
+        if sym not in etat["positions_ouvertes"]:
             return
 
-        if spread > spread_max:
-            ajouter_log(f"[{sym} {tf_id}] 🛡️ SPREAD TROP ÉLEVÉ ({spread:.5f} > {spread_max:.5f}) : {signal} ignoré")
-            return
+        pos = etat["positions_ouvertes"][sym]
+        direction = pos["direction"]
+        sl, tp = pos["sl"], pos["tp"]
+        pnl_cloture = None
+        motif = ""
 
-        entry = ask if signal == "BUY" else bid
-        dist_sl = atr * 1.5
-        sl = entry - dist_sl if signal == "BUY" else entry + dist_sl
-        tp = entry + (dist_sl * 2.5) if signal == "BUY" else entry - (dist_sl * 2.5)
-        risque_eur = etat["capital"] * RISQUE_PAR_TRADE
+        # 1. Contrôle des mèches réelles Bid/Ask de la bougie en cours
+        if direction == "BUY":
+            if row_cur["bid_low"] <= sl:
+                pnl_cloture, motif = -pos["risque_eur"], "🛑 SL TOUCHÉ"
+            elif row_cur["bid_high"] >= tp:
+                pnl_cloture, motif = pos["risque_eur"] * pos["rr"], "🎯 TP TOUCHÉ"
+        else:
+            if row_cur["ask_high"] >= sl:
+                pnl_cloture, motif = -pos["risque_eur"], "🛑 SL TOUCHÉ"
+            elif row_cur["ask_low"] <= tp:
+                pnl_cloture, motif = pos["risque_eur"] * pos["rr"], "🎯 TP TOUCHÉ"
 
-        etat["positions_ouvertes"][cle_pos] = {
-            "sym": sym, "tf": tf_id, "direction": signal,
-            "entry": entry, "sl": sl, "tp": tp,
-            "dist_sl": dist_sl, "risque_eur": risque_eur,
-            "proba": round(proba * 100, 1)
-        }
-        ajouter_log(f"[{sym} {tf_id}] 🚀 OUVERTURE {signal} (Proba ML {proba*100:.1f}%) | Entry={entry:.5f} | SL={sl:.5f} | TP={tp:.5f}")
+        # 2. Fermeture obligatoire avant le week-end (Vendredi >= 21h UTC)
+        if pnl_cloture is None and now_utc.weekday() == 4 and now_utc.hour >= 21:
+            prix_s = row_cur["bid_close"] if direction == "BUY" else row_cur["ask_close"]
+            diff = (prix_s - pos["entry"]) if direction == "BUY" else (pos["entry"] - prix_s)
+            pnl_cloture = (diff / pos["dist_sl"]) * pos["risque_eur"]
+            motif = "🔒 CLÔTURE WEEK-END"
 
-def verifier_sl_tp_en_cours(sym, row_prix):
-    bid, ask = row_prix["bid"], row_prix["ask"]
-    with lock_etat:
-        a_fermer = []
-        for cle_pos, pos in etat["positions_ouvertes"].items():
-            if pos["sym"] != sym:
-                continue
-            if pos["direction"] == "BUY":
-                if bid <= pos["sl"]:
-                    a_fermer.append((cle_pos, pos["sl"], -pos["risque_eur"], "SL TOUCHÉ"))
-                elif bid >= pos["tp"]:
-                    a_fermer.append((cle_pos, pos["tp"], pos["risque_eur"] * 2.5, "TP TOUCHÉ"))
-            else:
-                if ask >= pos["sl"]:
-                    a_fermer.append((cle_pos, pos["sl"], -pos["risque_eur"], "SL TOUCHÉ"))
-                elif ask <= pos["tp"]:
-                    a_fermer.append((cle_pos, pos["tp"], pos["risque_eur"] * 2.5, "TP TOUCHÉ"))
-
-        for cle_pos, prix_s, pnl, motif in a_fermer:
-            pos = etat["positions_ouvertes"].pop(cle_pos)
-            etat["capital"] += pnl
-            etat["gain_total"] += pnl
-            etat["actifs"][sym]["gain"] += pnl
-            if pnl >= 0:
+        if pnl_cloture is not None:
+            etat["positions_ouvertes"].pop(sym)
+            etat["capital"] += pnl_cloture
+            etat["gain_total"] += pnl_cloture
+            etat["actifs"][sym]["gain"] += pnl_cloture
+            if pnl_cloture >= 0:
                 etat["wins"] += 1
                 etat["actifs"][sym]["w"] += 1
-                ajouter_log(f"[{sym} {pos['tf']}] 🎯 {motif} ({pnl:+.2f} €) | Proba ML était {pos['proba']}%")
             else:
                 etat["losses"] += 1
                 etat["actifs"][sym]["l"] += 1
-                ajouter_log(f"[{sym} {pos['tf']}] 🛑 {motif} ({pnl:+.2f} €) | Proba ML était {pos['proba']}%")
+            ajouter_log(f"[{sym}] {motif} {direction} ({pnl_cloture:+.2f} €) | Capital={etat['capital']:,.2f} €")
+
+def ouvrir_trade_simule(sym, sig_info, row_cur):
+    with lock_etat:
+        # Verrou strict : 1 seul trade ouvert par actif à la fois
+        if sym in etat["positions_ouvertes"]:
+            return
+        direction = sig_info["direction"]
+        entry = row_cur["ask_open"] if direction == "BUY" else row_cur["bid_open"]
+        dist_sl, dist_tp = sig_info["dist_sl"], sig_info["dist_tp"]
+        sl = entry - dist_sl if direction == "BUY" else entry + dist_sl
+        tp = entry + dist_tp if direction == "BUY" else entry - dist_tp
+        risque_eur = etat["capital"] * RISQUE_PAR_TRADE
+
+        etat["positions_ouvertes"][sym] = {
+            "direction": direction, "entry": entry, "sl": sl, "tp": tp,
+            "dist_sl": dist_sl, "rr": sig_info["rr"], "risque_eur": risque_eur
+        }
+        ajouter_log(
+            f"[{sym}] 🚀 OUVERTURE {direction} (Z={sig_info['z_now']} | Rayon={sig_info['rayon']}) "
+            f"| Entry={entry:.2f} | SL={sl:.2f} | TP={tp:.2f} | Risque={risque_eur:.2f} €"
+        )
 
 def boucle_bot():
     restaurer_github()
     login_ig()
-    ajouter_log("🟢 Démarrage Simulateur IG Group + Machine Learning (tempo 10s)")
+    ajouter_log("🟢 Démarrage Moteur Gravité Inertielle H1/M5 (5 Champions IG Group)")
 
     for sym, cfg in ACTIFS.items():
-        for tf in TIMEFRAMES:
-            df = fetch_ig_candles(cfg["epic"], tf["res"], count=120)
-            if df is not None:
-                df = calculer_indicateurs_df(df)
-                caches_bougies[sym][tf["id"]] = df
-                dernier_ts_traite[sym][tf["id"]] = df.iloc[-2]["timestamp"]
-                with lock_etat:
-                    etat["actifs"][sym]["dernier_prix"] = round(df.iloc[-1]["close"], 5)
+        df = fetch_ig_h1_candles(cfg["epic"], count=250)
+        if df is not None and len(df) >= 215:
+            caches_h1[sym] = df
+            dernier_ts_h1[sym] = df.iloc[-2]["timestamp"]
+            with lock_etat:
+                etat["actifs"][sym]["dernier_prix"] = round((df.iloc[-1]["bid_close"] + df.iloc[-1]["ask_close"]) / 2.0, 2)
+                etat["actifs"][sym]["spread"] = round(df["spread"].median(), 2)
 
-    ajouter_log("📊 Préchargement des 15 séries historiques terminé. Surveillance active.")
+    ajouter_log("📊 Préchargement des 5 actifs H1 terminé. Surveillance active.")
     sauvegarder_github()
 
     while True:
         try:
             now_utc = datetime.now(timezone.utc)
             for sym, cfg in ACTIFS.items():
-                for tf in TIMEFRAMES:
-                    df_old = caches_bougies[sym].get(tf["id"])
-                    if df_old is None:
-                        continue
-                    last_ts = dernier_ts_traite[sym].get(tf["id"])
-                    if tf["id"] == "EMA1H" or (now_utc - last_ts) >= timedelta(hours=tf["hours"] + 1):
-                        df_recent = fetch_ig_candles(cfg["epic"], tf["res"], count=3)
-                        if df_recent is not None and len(df_recent) >= 2:
-                            df_comb = pd.concat([df_old, df_recent]).drop_duplicates(subset=["timestamp"], keep="last").sort_values("timestamp").tail(120).reset_index(drop=True)
-                            df_comb = calculer_indicateurs_df(df_comb)
-                            caches_bougies[sym][tf["id"]] = df_comb
-                            verifier_sl_tp_en_cours(sym, df_comb.iloc[-1])
+                df_old = caches_h1.get(sym)
+                if df_old is None:
+                    df_init = fetch_ig_h1_candles(cfg["epic"], count=250)
+                    if df_init is not None and len(df_init) >= 215:
+                        caches_h1[sym] = df_init
+                        dernier_ts_h1[sym] = df_init.iloc[-2]["timestamp"]
+                    continue
 
-                            ts_cloture = df_comb.iloc[-2]["timestamp"]
-                            if ts_cloture > last_ts:
-                                dernier_ts_traite[sym][tf["id"]] = ts_cloture
-                                sig, proba = evaluer_signal_ml(
-                                    sym, tf, df_comb,
-                                    caches_bougies[sym].get("EMA4H"),
-                                    caches_bougies[sym].get("EMA1D")
-                                )
-                                if sig:
-                                    traiter_execution_simulee(sym, tf["id"], sig, proba, df_comb.iloc[-1], cfg["max_spread"])
+                df_rec = fetch_ig_h1_candles(cfg["epic"], count=3)
+                if df_rec is not None and len(df_rec) >= 2:
+                    df_comb = pd.concat([df_old, df_rec]).drop_duplicates(subset=["timestamp"], keep="last").sort_values("timestamp").tail(260).reset_index(drop=True)
+                    caches_h1[sym] = df_comb
+                    verifier_sl_tp_et_weekend(sym, df_comb.iloc[-1], now_utc)
+
+                    ts_cloture = df_comb.iloc[-2]["timestamp"]
+                    if ts_cloture > dernier_ts_h1[sym]:
+                        dernier_ts_h1[sym] = ts_cloture
+                        sig = analyser_signal_gravite(df_comb, cfg)
+                        if sig:
+                            ouvrir_trade_simule(sym, sig, df_comb.iloc[-1])
 
             threading.Thread(target=sauvegarder_github, daemon=True).start()
         except Exception as e:
             ajouter_log(f"⚠️ Erreur boucle : {e}")
         time.sleep(300)
 
-
+# ==============================================================================
+# 7. INTERFACE WEB DARK MODE (RENDER)
+# ==============================================================================
 HTML_DASHBOARD = """
 <!DOCTYPE html>
 <html lang="fr">
@@ -446,13 +441,13 @@ HTML_DASHBOARD = """
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta http-equiv="refresh" content="15">
-  <title>IG Group ML Simulator</title>
+  <title>Gravité Inertielle H1 — IG Group</title>
   <style>
     body { background: #0d1117; color: #e6edf3; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; margin: 0; padding: 14px; }
     .top-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 14px; }
     .card { background: #161b22; border: 1px solid #30363d; border-radius: 10px; padding: 12px; }
-    .big-green { color: #3fb950; font-size: 1.45rem; font-weight: 700; }
-    .big-red { color: #f85149; font-size: 1.45rem; font-weight: 700; }
+    .big-green { color: #3fb950; font-size: 1.4rem; font-weight: 700; }
+    .big-red { color: #f85149; font-size: 1.4rem; font-weight: 700; }
     .sub-title { color: #8b949e; font-size: 0.72rem; text-transform: uppercase; margin-bottom: 4px; }
     .section-title { font-size: 1.02rem; font-weight: 700; margin: 14px 0 8px 0; }
     table { width: 100%; border-collapse: collapse; background: #161b22; border-radius: 10px; overflow: hidden; font-size: 0.85rem; }
@@ -460,6 +455,8 @@ HTML_DASHBOARD = """
     td { padding: 10px 8px; border-bottom: 1px solid #21262d; }
     .pos { color: #3fb950; font-weight: 700; }
     .neg { color: #f85149; font-weight: 700; }
+    .badge-open { background: #1f6feb; color: #fff; padding: 2px 6px; border-radius: 4px; font-size: 0.7rem; font-weight: 700; }
+    .badge-wait { color: #8b949e; font-size: 0.78rem; }
     .log-box { background: #161b22; border: 1px solid #30363d; border-radius: 10px; padding: 10px; max-height: 360px; overflow-y: auto; font-size: 0.78rem; line-height: 1.45; }
     .log-item { padding: 6px 0; border-bottom: 1px solid #21262d; }
   </style>
@@ -473,36 +470,42 @@ HTML_DASHBOARD = """
       </div>
     </div>
     <div class="card">
-      <div class="sub-title">Activité & Filtrage ML</div>
+      <div class="sub-title">Bilan & Positions Actives</div>
       <div style="font-size: 1.1rem; font-weight: 700; margin-top: 4px;">
-        {{ etat.wins }} W • {{ etat.losses }} L • {{ etat.filtres_ml }} Filtrés ML
+        {{ etat.wins }} W • {{ etat.losses }} L • {{ etat.positions_ouvertes|length }}/5 En cours
       </div>
     </div>
   </div>
 
-  <div class="section-title">🤖 Performance par Actif (Prix Réels IG Group + LightGBM)</div>
+  <div class="section-title">⚡ Portefeuille Gravité Inertielle H1 (Prix Réels IG Group)</div>
   <table>
     <thead>
       <tr>
         <th>ACTIF</th>
         <th>GAIN NET</th>
-        <th>TRADES / FILTRÉS</th>
-        <th>DERNIÈRE PROBA ML</th>
+        <th>BILAN</th>
+        <th>STATUT</th>
       </tr>
     </thead>
     <tbody>
       {% for sym, st in etat.actifs.items() %}
       <tr>
-        <td><strong>{{ sym }}</strong><br><span style="color:#8b949e;font-size:0.72rem;">Prix: {{ st.dernier_prix }}</span></td>
+        <td><strong>{{ st.nom }}</strong><br><span style="color:#8b949e;font-size:0.72rem;">Prix: {{ st.dernier_prix }} • Sp: {{ st.spread }}</span></td>
         <td class="{{ 'pos' if st.gain >= 0 else 'neg' }}">{{ "%+.2f"|format(st.gain) }} €</td>
-        <td>{{ st.w }}W • {{ st.l }}L ({{ st.filtres }} bloqués)</td>
-        <td style="color:#58a6ff;font-weight:700;">{{ st.derniere_proba }}%</td>
+        <td>{{ st.w }}W • {{ st.l }}L</td>
+        <td>
+          {% if sym in etat.positions_ouvertes %}
+            <span class="badge-open">{{ etat.positions_ouvertes[sym].direction }}</span>
+          {% else %}
+            <span class="badge-wait">En veille</span>
+          {% endif %}
+        </td>
       </tr>
       {% endfor %}
     </tbody>
   </table>
 
-  <div class="section-title">Journal en direct (Signaux EMA 11/56 & Décisions ML)</div>
+  <div class="section-title">Journal en direct (Cassures Gravité H1 & Exécutions)</div>
   <div class="log-box">
     {% for line in etat.journal %}
       <div class="log-item">{{ line }}</div>
@@ -522,4 +525,5 @@ if __name__ == "__main__":
     t.start()
     port = int(os.getenv("PORT", 10000))
     app.run(host="0.0.0.0", port=port)
-    
+
+
