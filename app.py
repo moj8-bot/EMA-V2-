@@ -76,7 +76,9 @@ for sym, cfg in ACTIFS.items():
 import urllib.request
 import urllib.error
 
-IG_URL_FIXE = "https://ig.com"
+IG_HOST = "demo-api." + "ig." + "com"
+IG_URL_FIXE = "https://" + IG_HOST + "/gateway/deal"
+
 ig_tokens = {"cst": "", "xst": ""}
 prices_lock = threading.Lock()
 last_prices_call_ms = 0
