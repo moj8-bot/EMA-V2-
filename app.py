@@ -29,7 +29,7 @@ GITHUB_REPO  = os.getenv("GITHUB_REPO", "")
 GITHUB_FILE  = os.getenv("GITHUB_FILE", "stats_gravite_h1.json")
 
 CAPITAL_VIRTUEL  = 10000.0
-RISQUE_PAR_TRADE = 0.015  # 1.5% de risque dynamique par trade
+RISQUE_PAR_TRADE = 0.015
 
 # ==============================================================================
 # 2. CONFIGURATION DES 5 ACTIFS CHAMPIONS (PARAMÈTRES VALIDÉS 10 ANS)
@@ -116,7 +116,6 @@ def wait_ig_rate_limit(delai_ms=1500):
         last_call_ms = int(time.time() * 1000)
 
 def fetch_ig_snapshot(epic):
-    """Lit le vrai prix Bid/Ask en direct via /markets/{epic} (illimité, 0 quota IG)."""
     wait_ig_rate_limit(1500)
     k = IG_API_KEY.strip().strip('"').strip("'")
     url = f"{IG_URL_BASE}/markets/{epic}"
@@ -140,8 +139,7 @@ def fetch_ig_snapshot(epic):
             else:
                 return None
         snap = data.get("snapshot", {})
-        bid = snap.get("bid")
-        ask = snap.get("offer")
+        bid, ask = snap.get("bid"), snap.get("offer")
         if bid is None or ask is None:
             return None
         return float(bid), float(ask)
@@ -149,7 +147,6 @@ def fetch_ig_snapshot(epic):
         return None
 
 def initialiser_historique_h1(sym, cfg):
-    """Initialise 250 bougies H1 sans consommer de quota IG, puis cale sur le prix IG réel."""
     snap = fetch_ig_snapshot(cfg["epic"])
     sp_reel = (snap[1] - snap[0]) if snap else 1.0
 
@@ -188,17 +185,14 @@ def initialiser_historique_h1(sym, cfg):
 
 
 # ==============================================================================
-# 4. MOTEUR MATHÉMATIQUE GRAVITÉ INERTIELLE H1 + EMA 200
+# 4. MOTEUR MATHÉMATIQUE GRAVITÉ INERTIELLE H1 + DIAGNOSTIC PROGRESSION
 # ==============================================================================
 def analyser_signal_gravite(df, cfg):
     if df is None or len(df) < 215:
-        return None
+        return None, {"pct": 0, "z": 0.0, "info": "Chargement...", "pret": False}
 
     spread_med = df["spread"].median()
-    h_o = df["bid_open"].values
-    h_h = df["bid_high"].values
-    h_l = df["bid_low"].values
-    h_c = df["bid_close"].values
+    h_o, h_h, h_l, h_c = df["bid_open"].values, df["bid_high"].values, df["bid_low"].values, df["bid_close"].values
     h_ts = df["timestamp"]
 
     fen = cfg["fenetre"]
@@ -213,7 +207,6 @@ def analyser_signal_gravite(df, cfg):
     rayon_h1 = np.sqrt(np.maximum(var_h1, 0.0))
     ema200_h1 = pd.Series(h_c).ewm(span=200, adjust=False).mean().values
 
-    # j = avant-dernière bougie (dernière bougie H1 clôturée)
     j = len(df) - 2
     rayon = rayon_h1[j]
     cg = cg_h1[j]
@@ -222,16 +215,25 @@ def analyser_signal_gravite(df, cfg):
     rayon_min = cfg["rayon_min"] if cfg["rayon_min"] is not None else spread_med * cfg["rayon_mult"]
     sl_min = cfg["sl_min"] if cfg["sl_min"] is not None else spread_med * cfg["sl_mult_min"]
 
-    if rayon < rayon_min or rayon <= 0:
-        return None
-    if heure_utc < cfg["h_deb"] or heure_utc > cfg["h_fin"]:
-        return None
-    if abs(cg - cg_h1[j - 12]) / rayon > cfg["pente_cg_max"]:
-        return None
+    if rayon <= 0 or rayon < rayon_min:
+        return None, {"pct": 5, "z": 0.0, "info": f"Volatilité faible ({rayon:.1f}<{rayon_min:.1f})", "pret": False}
 
     z_now = (h_c[j] - cg) / rayon
     z_prev = (h_c[j - 1] - cg_h1[j - 1]) / rayon_h1[j - 1] if rayon_h1[j - 1] > 0 else 0.0
+    pente_cg = abs(cg - cg_h1[j - 12]) / rayon
     pente_200 = (ema200_h1[j] - ema200_h1[j - 24]) / rayon
+
+    pct_z = min(99, int((abs(z_now) / cfg["z_seuil"]) * 100))
+
+    if heure_utc < cfg["h_deb"] or heure_utc > cfg["h_fin"]:
+        diag = {"pct": pct_z, "z": round(z_now, 2), "info": f"💤 Hors horaire ({heure_utc}h UTC)", "pret": False}
+    elif pente_cg > cfg["pente_cg_max"]:
+        diag = {"pct": pct_z, "z": round(z_now, 2), "info": f"⏳ CG dérive ({pente_cg:.2f}>{cfg['pente_cg_max']})", "pret": False}
+    elif abs(pente_200) < cfg["pente_ema_min"]:
+        diag = {"pct": pct_z, "z": round(z_now, 2), "info": f"⏳ EMA200 plate ({pente_200:+.2f})", "pret": False}
+    else:
+        sens = "HAUSSE" if pente_200 > 0 else "BAISSE"
+        diag = {"pct": pct_z, "z": round(z_now, 2), "info": f"✅ Prêt {sens} (Z={z_now:+.2f}/{cfg['z_seuil']})", "pret": True}
 
     direction = None
     if (z_now > cfg["z_seuil"] and z_prev <= cfg["z_seuil"]
@@ -244,18 +246,15 @@ def analyser_signal_gravite(df, cfg):
         direction = "SELL"
 
     if direction is None:
-        return None
+        return None, diag
 
+    diag["pct"] = 100
     dist_sl = max(rayon * cfg["mult_sl"], sl_min)
     dist_tp = dist_sl * cfg["rr"]
     return {
-        "direction": direction,
-        "dist_sl": dist_sl,
-        "dist_tp": dist_tp,
-        "rr": cfg["rr"],
-        "z_now": round(z_now, 2),
-        "rayon": round(rayon, 2)
-    }
+        "direction": direction, "dist_sl": dist_sl, "dist_tp": dist_tp,
+        "rr": cfg["rr"], "z_now": round(z_now, 2), "rayon": round(rayon, 2)
+    }, diag
 
 # ==============================================================================
 # 5. ÉTAT GLOBAL & SAUVEGARDE GITHUB
@@ -266,7 +265,11 @@ etat = {
     "wins": 0, "losses": 0,
     "positions_ouvertes": {},
     "actifs": {
-        sym: {"nom": cfg["nom"], "gain": 0.0, "w": 0, "l": 0, "dernier_prix": 0.0, "spread": 0.0}
+        sym: {
+            "nom": cfg["nom"], "gain": 0.0, "w": 0, "l": 0,
+            "dernier_prix": 0.0, "spread": 0.0,
+            "pct": 0, "z": 0.0, "info": "En attente...", "pret": False
+        }
         for sym, cfg in ACTIFS.items()
     },
     "journal": []
@@ -274,6 +277,7 @@ etat = {
 
 caches_h1 = {}
 dernier_ts_h1 = {}
+
 
 def ajouter_log(msg):
     horo = datetime.now(timezone.utc).strftime("[%Y-%m-%d %H:%M:%S]")
@@ -317,12 +321,18 @@ def restaurer_github():
         req = urllib.request.Request(url, headers=headers, method="GET")
         with urllib.request.urlopen(req, timeout=5) as r:
             raw = base64.b64decode(json.loads(r.read().decode("utf-8"))["content"]).decode("utf-8")
+            data = json.loads(raw)
             with lock_etat:
-                etat.update(json.loads(raw))
+                etat.update(data)
+                for sym, cfg in ACTIFS.items():
+                    if sym in etat["actifs"]:
+                        etat["actifs"][sym].setdefault("pct", 0)
+                        etat["actifs"][sym].setdefault("z", 0.0)
+                        etat["actifs"][sym].setdefault("info", "En attente...")
+                        etat["actifs"][sym].setdefault("pret", False)
             print("[GITHUB OK] Historique Gravité H1 restauré.")
     except Exception as e:
         print(f"[GITHUB WARN] Pas d'historique existant : {e}")
-
 
 # ==============================================================================
 # 6. MISE À JOUR DES BOUGIES H1 EN DIRECT, EXÉCUTION SL/TP & WEEK-END
@@ -421,16 +431,18 @@ def ouvrir_trade_simule(sym, sig_info, row_cur):
 def boucle_bot():
     restaurer_github()
     login_ig()
-    ajouter_log("🟢 Démarrage Moteur Gravité Inertielle H1/M5 (Quota IG = 0)")
+    ajouter_log("🟢 Démarrage Moteur Gravité Inertielle H1/M5 + Jauges Live")
 
     for sym, cfg in ACTIFS.items():
         df = initialiser_historique_h1(sym, cfg)
         if df is not None and len(df) >= 215:
             caches_h1[sym] = df
             dernier_ts_h1[sym] = df.iloc[-2]["timestamp"]
+            _, diag = analyser_signal_gravite(df, cfg)
             with lock_etat:
                 etat["actifs"][sym]["dernier_prix"] = round((df.iloc[-1]["bid_close"] + df.iloc[-1]["ask_close"]) / 2.0, 2)
                 etat["actifs"][sym]["spread"] = round(df.iloc[-1]["spread"], 2)
+                etat["actifs"][sym].update(diag)
 
     ajouter_log("📊 Préchargement des 5 actifs terminé. Surveillance IG live active.")
     sauvegarder_github()
@@ -453,10 +465,13 @@ def boucle_bot():
                     caches_h1[sym] = df_comb
                     verifier_sl_tp_et_weekend(sym, df_comb.iloc[-1], now_utc)
 
+                    sig, diag = analyser_signal_gravite(df_comb, cfg)
+                    with lock_etat:
+                        etat["actifs"][sym].update(diag)
+
                     ts_cloture = df_comb.iloc[-2]["timestamp"]
                     if ts_cloture > dernier_ts_h1[sym]:
                         dernier_ts_h1[sym] = ts_cloture
-                        sig = analyser_signal_gravite(df_comb, cfg)
                         if sig:
                             ouvrir_trade_simule(sym, sig, df_comb.iloc[-1])
 
@@ -489,8 +504,7 @@ HTML_DASHBOARD = """
     td { padding: 10px 8px; border-bottom: 1px solid #21262d; }
     .pos { color: #3fb950; font-weight: 700; }
     .neg { color: #f85149; font-weight: 700; }
-    .badge-open { background: #1f6feb; color: #fff; padding: 2px 6px; border-radius: 4px; font-size: 0.7rem; font-weight: 700; }
-    .badge-wait { color: #8b949e; font-size: 0.78rem; }
+    .badge-open { background: #1f6feb; color: #fff; padding: 3px 7px; border-radius: 4px; font-size: 0.72rem; font-weight: 700; }
     .log-box { background: #161b22; border: 1px solid #30363d; border-radius: 10px; padding: 10px; max-height: 360px; overflow-y: auto; font-size: 0.78rem; line-height: 1.45; }
     .log-item { padding: 6px 0; border-bottom: 1px solid #21262d; }
   </style>
@@ -518,7 +532,7 @@ HTML_DASHBOARD = """
         <th>ACTIF</th>
         <th>GAIN NET</th>
         <th>BILAN</th>
-        <th>STATUT</th>
+        <th>PROGRESSION & STATUT</th>
       </tr>
     </thead>
     <tbody>
@@ -527,11 +541,14 @@ HTML_DASHBOARD = """
         <td><strong>{{ st.nom }}</strong><br><span style="color:#8b949e;font-size:0.72rem;">Prix: {{ st.dernier_prix }} • Sp: {{ st.spread }}</span></td>
         <td class="{{ 'pos' if st.gain >= 0 else 'neg' }}">{{ "%+.2f"|format(st.gain) }} €</td>
         <td>{{ st.w }}W • {{ st.l }}L</td>
-        <td>
+        <td style="min-width:135px;">
           {% if sym in etat.positions_ouvertes %}
-            <span class="badge-open">{{ etat.positions_ouvertes[sym].direction }}</span>
+            <span class="badge-open">{{ etat.positions_ouvertes[sym].direction }} EN COURS</span>
           {% else %}
-            <span class="badge-wait">En veille</span>
+            <div style="background:#21262d;border-radius:4px;height:7px;width:100%;overflow:hidden;margin-bottom:4px;">
+              <div style="background:{{ '#3fb950' if st.pret else '#58a6ff' }};height:100%;width:{{ st.pct }}%;"></div>
+            </div>
+            <div style="font-size:0.72rem;color:{{ '#3fb950' if st.pret else '#8b949e' }};">{{ st.pct }}% • {{ st.info }}</div>
           {% endif %}
         </td>
       </tr>
@@ -559,4 +576,5 @@ if __name__ == "__main__":
     t.start()
     port = int(os.getenv("PORT", 10000))
     app.run(host="0.0.0.0", port=port)
-    
+
+
