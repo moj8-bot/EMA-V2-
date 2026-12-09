@@ -257,12 +257,13 @@ def analyser_signal_gravite(df, cfg):
     }, diag
 
 # ==============================================================================
-# 5. ÉTAT GLOBAL & SAUVEGARDE GITHUB
+# 5. ÉTAT GLOBAL (VERROU RÉENTRANT RLock ANTI-BLOCAGE) & SAUVEGARDE GITHUB
 # ==============================================================================
-lock_etat = threading.Lock()
+lock_etat = threading.RLock()
 etat = {
     "capital": CAPITAL_VIRTUEL, "gain_total": 0.0,
     "wins": 0, "losses": 0,
+    "dernier_scan": "Démarrage...",
     "positions_ouvertes": {},
     "actifs": {
         sym: {
@@ -296,7 +297,7 @@ def sauvegarder_github():
         req_get = urllib.request.Request(url, headers=headers, method="GET")
         sha = None
         try:
-            with urllib.request.urlopen(req_get, timeout=5) as r_get:
+            with urllib.request.urlopen(req_get, timeout=6) as r_get:
                 sha = json.loads(r_get.read().decode("utf-8")).get("sha")
         except Exception:
             pass
@@ -307,7 +308,7 @@ def sauvegarder_github():
         if sha:
             payload["sha"] = sha
         req_put = urllib.request.Request(url, data=json.dumps(payload).encode("utf-8"), headers=headers, method="PUT")
-        urllib.request.urlopen(req_put, timeout=5)
+        urllib.request.urlopen(req_put, timeout=6)
     except Exception:
         pass
 
@@ -319,11 +320,12 @@ def restaurer_github():
         url = f"https://github.com{GITHUB_REPO}/contents/{GITHUB_FILE}"
         headers = {"Authorization": f"token {GITHUB_TOKEN}", "Accept": "application/vnd.github.v3+json"}
         req = urllib.request.Request(url, headers=headers, method="GET")
-        with urllib.request.urlopen(req, timeout=5) as r:
+        with urllib.request.urlopen(req, timeout=6) as r:
             raw = base64.b64decode(json.loads(r.read().decode("utf-8"))["content"]).decode("utf-8")
             data = json.loads(raw)
             with lock_etat:
                 etat.update(data)
+                etat.setdefault("dernier_scan", "Restauré")
                 for sym, cfg in ACTIFS.items():
                     if sym in etat["actifs"]:
                         etat["actifs"][sym].setdefault("pct", 0)
@@ -431,7 +433,7 @@ def ouvrir_trade_simule(sym, sig_info, row_cur):
 def boucle_bot():
     restaurer_github()
     login_ig()
-    ajouter_log("🟢 Démarrage Moteur Gravité Inertielle H1/M5 + Jauges Live")
+    ajouter_log("🟢 Démarrage Moteur Gravité Inertielle H1/M5 + Anti-Blocage")
 
     for sym, cfg in ACTIFS.items():
         df = initialiser_historique_h1(sym, cfg)
@@ -475,10 +477,24 @@ def boucle_bot():
                         if sig:
                             ouvrir_trade_simule(sym, sig, df_comb.iloc[-1])
 
+            with lock_etat:
+                etat["dernier_scan"] = datetime.now(timezone.utc).strftime("%H:%M:%S UTC")
+
             threading.Thread(target=sauvegarder_github, daemon=True).start()
         except Exception as e:
             ajouter_log(f"⚠️ Erreur boucle : {e}")
         time.sleep(120)
+
+bot_demarre = False
+lock_boot = threading.Lock()
+def lancer_bot_unique():
+    global bot_demarre
+    with lock_boot:
+        if not bot_demarre:
+            bot_demarre = True
+            threading.Thread(target=boucle_bot, daemon=True).start()
+
+lancer_bot_unique()
 
 # ==============================================================================
 # 7. INTERFACE WEB DARK MODE (RENDER)
@@ -489,7 +505,7 @@ HTML_DASHBOARD = """
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta http-equiv="refresh" content="15">
+  <meta http-equiv="refresh" content="20">
   <title>Gravité Inertielle H1 — IG Group</title>
   <style>
     body { background: #0d1117; color: #e6edf3; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; margin: 0; padding: 14px; }
@@ -518,7 +534,7 @@ HTML_DASHBOARD = """
       </div>
     </div>
     <div class="card">
-      <div class="sub-title">Bilan & Positions Actives</div>
+      <div class="sub-title">Bilan • Scan IG : {{ etat.dernier_scan }}</div>
       <div style="font-size: 1.1rem; font-weight: 700; margin-top: 4px;">
         {{ etat.wins }} W • {{ etat.losses }} L • {{ etat.positions_ouvertes|length }}/5 En cours
       </div>
@@ -572,9 +588,8 @@ def index():
         return render_template_string(HTML_DASHBOARD, etat=etat)
 
 if __name__ == "__main__":
-    t = threading.Thread(target=boucle_bot, daemon=True)
-    t.start()
     port = int(os.getenv("PORT", 10000))
     app.run(host="0.0.0.0", port=port)
+
 
 
