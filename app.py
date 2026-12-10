@@ -313,7 +313,7 @@ def sauvegarder_github():
         req_put = urllib.request.Request(url, data=json.dumps(payload).encode("utf-8"), headers=headers, method="PUT")
         urllib.request.urlopen(req_put, timeout=6)
         except Exception as e:
-        ajouter_log(f"⚠️ GitHub Save Error : {e}")
+            ajouter_log(f"⚠️ GitHub Save Error : {e}")
     
 
 def restaurer_github():
