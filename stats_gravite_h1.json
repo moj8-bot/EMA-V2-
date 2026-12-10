@@ -1,0 +1,105 @@
+{
+  "capital": 9702.25,
+  "gain_total": -297.75,
+  "wins": 0,
+  "losses": 2,
+  "dernier_scan": "D\u00e9marrage...",
+  "positions_ouvertes": {
+    "SP500": {
+      "direction": "SELL",
+      "entry": 7186.39,
+      "sl": 7322.12,
+      "tp": 6779.19,
+      "dist_sl": 135.73,
+      "rr": 3.0,
+      "risque_eur": 145.53,
+      "pnl_latent": 112.92
+    },
+    "NASDAQ": {
+      "direction": "SELL",
+      "entry": 26083.7,
+      "sl": 26852.36,
+      "tp": 24162.05,
+      "dist_sl": 768.66,
+      "rr": 2.5,
+      "risque_eur": 145.53,
+      "pnl_latent": -7.86
+    }
+  },
+  "actifs": {
+    "OR": {
+      "nom": "Or (XAU/USD)",
+      "gain": -150.0,
+      "w": 0,
+      "l": 1,
+      "dernier_prix": 3706.82,
+      "spread": 0.8,
+      "pct": 0,
+      "z": -3.87,
+      "info": "\u2705 Pr\u00eat HAUSSE (Z=-3.87/1.8)",
+      "pret": true
+    },
+    "DAX": {
+      "nom": "DAX 40",
+      "gain": -147.75,
+      "w": 0,
+      "l": 1,
+      "dernier_prix": 25514.15,
+      "spread": 3.5,
+      "pct": 0,
+      "z": -1.91,
+      "info": "\u23f3 CG d\u00e9rive (0.77>0.4)",
+      "pret": false
+    },
+    "NASDAQ": {
+      "nom": "Nasdaq 100",
+      "gain": 0.0,
+      "w": 0,
+      "l": 0,
+      "dernier_prix": 26124.45,
+      "spread": 1.5,
+      "pct": 99,
+      "z": -2.1,
+      "info": "\u2705 Pr\u00eat BAISSE (Z=-2.10/2.1)",
+      "pret": true
+    },
+    "SP500": {
+      "nom": "S&P 500",
+      "gain": 0.0,
+      "w": 0,
+      "l": 0,
+      "dernier_prix": 7080.62,
+      "spread": 0.9,
+      "pct": 99,
+      "z": -2.87,
+      "info": "\u2705 Pr\u00eat BAISSE (Z=-2.87/1.5)",
+      "pret": true
+    },
+    "NIKKEI": {
+      "nom": "Nikkei 225",
+      "gain": 0.0,
+      "w": 0,
+      "l": 0,
+      "dernier_prix": 58496.5,
+      "spread": 7.0,
+      "pct": 17,
+      "z": -0.26,
+      "info": "\u23f3 EMA200 plate (-0.28)",
+      "pret": false
+    }
+  },
+  "journal": [
+    "[2026-12-10 19:38:34] \ud83d\udcca Pr\u00e9chargement des 5 actifs termin\u00e9. Surveillance IG live active.",
+    "[2026-12-10 19:38:34] \u2705 Nikkei 225 : 250 bougies H1 pr\u00eates | Prix IG=58493.00 | Spread=7.00",
+    "[2026-12-10 19:38:33] \u2705 S&P 500 : 250 bougies H1 pr\u00eates | Prix IG=7080.17 | Spread=0.90",
+    "[2026-12-10 19:38:31] \u2705 Nasdaq 100 : 250 bougies H1 pr\u00eates | Prix IG=26123.70 | Spread=1.50",
+    "[2026-12-10 19:38:30] \u2705 DAX 40 : 250 bougies H1 pr\u00eates | Prix IG=25512.40 | Spread=3.50",
+    "[2026-12-10 19:38:29] \u2705 Or (XAU/USD) : 250 bougies H1 pr\u00eates | Prix IG=3706.42 | Spread=0.80",
+    "[2026-12-10 19:38:28] \ud83d\udfe2 D\u00e9marrage Moteur Gravit\u00e9 Inertielle H1/M5 + GitHub Sync",
+    "[2026-12-10 19:38:28] \ud83d\udd11 Connexion IG Group REST \u00e9tablie (OK).",
+    "[2026-12-10 19:00:46] [NASDAQ] \ud83d\ude80 OUVERTURE SELL (Z=-2.19 | Rayon=427.03) | Entry=26083.70 | SL=26852.36 | TP=24162.05 | Risque=145.53 \u20ac",
+    "[2026-12-10 02:00:09] [SP500] \ud83d\ude80 OUVERTURE SELL | Entry=7186.39 | SL=7322.12 | TP=6779.19 | Risque=145.53 \u20ac",
+    "[2026-12-09 14:30:00] [DAX] \ud83d\uded1 SL TOUCH\u00c9 BUY (-147.75 \u20ac) | Capital=9,702.25 \u20ac",
+    "[2026-12-08 10:15:00] [OR] \ud83d\uded1 SL TOUCH\u00c9 BUY (-150.00 \u20ac) | Capital=9,850.00 \u20ac"
+  ]
+}
