@@ -185,7 +185,7 @@ def initialiser_historique_h1(sym, cfg):
 
 
 # ==============================================================================
-# 4. MOTEUR MATHÉMATIQUE GRAVITÉ INERTIELLE H1 + DIAGNOSTIC PROGRESSION
+# 4. MOTEUR MATHÉMATIQUE GRAVITÉ INERTIELLE H1 + JAUGE DIRECTIONNELLE
 # ==============================================================================
 def analyser_signal_gravite(df, cfg):
     if df is None or len(df) < 215:
@@ -223,7 +223,9 @@ def analyser_signal_gravite(df, cfg):
     pente_cg = abs(cg - cg_h1[j - 12]) / rayon
     pente_200 = (ema200_h1[j] - ema200_h1[j - 24]) / rayon
 
-    pct_z = min(99, int((abs(z_now) / cfg["z_seuil"]) * 100))
+    # Jauge directionnelle : 0% si le prix part à contre-sens de l'EMA 200
+    z_utile = z_now if pente_200 > 0 else -z_now
+    pct_z = max(0, min(99, int((z_utile / cfg["z_seuil"]) * 100)))
 
     if heure_utc < cfg["h_deb"] or heure_utc > cfg["h_fin"]:
         diag = {"pct": pct_z, "z": round(z_now, 2), "info": f"💤 Hors horaire ({heure_utc}h UTC)", "pret": False}
@@ -257,7 +259,7 @@ def analyser_signal_gravite(df, cfg):
     }, diag
 
 # ==============================================================================
-# 5. ÉTAT GLOBAL (VERROU RÉENTRANT RLock ANTI-BLOCAGE) & SAUVEGARDE GITHUB
+# 5. ÉTAT GLOBAL (VERROU RÉENTRANT RLock) & SAUVEGARDE GITHUB
 # ==============================================================================
 lock_etat = threading.RLock()
 etat = {
@@ -332,6 +334,8 @@ def restaurer_github():
                         etat["actifs"][sym].setdefault("z", 0.0)
                         etat["actifs"][sym].setdefault("info", "En attente...")
                         etat["actifs"][sym].setdefault("pret", False)
+                for sym, pos in etat.get("positions_ouvertes", {}).items():
+                    pos.setdefault("pnl_latent", 0.0)
             print("[GITHUB OK] Historique Gravité H1 restauré.")
     except Exception as e:
         print(f"[GITHUB WARN] Pas d'historique existant : {e}")
@@ -376,6 +380,12 @@ def verifier_sl_tp_et_weekend(sym, row_cur, now_utc):
         pos = etat["positions_ouvertes"][sym]
         direction = pos["direction"]
         sl, tp = pos["sl"], pos["tp"]
+
+        # Calcul du gain/perte latent en direct au prix réel de sortie Bid/Ask
+        prix_actuel_sortie = row_cur["bid_close"] if direction == "BUY" else row_cur["ask_close"]
+        diff_latente = (prix_actuel_sortie - pos["entry"]) if direction == "BUY" else (pos["entry"] - prix_actuel_sortie)
+        pos["pnl_latent"] = round((diff_latente / pos["dist_sl"]) * pos["risque_eur"], 2)
+
         pnl_cloture = None
         motif = ""
 
@@ -391,9 +401,7 @@ def verifier_sl_tp_et_weekend(sym, row_cur, now_utc):
                 pnl_cloture, motif = pos["risque_eur"] * pos["rr"], "🎯 TP TOUCHÉ"
 
         if pnl_cloture is None and now_utc.weekday() == 4 and now_utc.hour >= 21:
-            prix_s = row_cur["bid_close"] if direction == "BUY" else row_cur["ask_close"]
-            diff = (prix_s - pos["entry"]) if direction == "BUY" else (pos["entry"] - prix_s)
-            pnl_cloture = (diff / pos["dist_sl"]) * pos["risque_eur"]
+            pnl_cloture = pos["pnl_latent"]
             motif = "🔒 CLÔTURE WEEK-END"
 
         if pnl_cloture is not None:
@@ -423,7 +431,8 @@ def ouvrir_trade_simule(sym, sig_info, row_cur):
 
         etat["positions_ouvertes"][sym] = {
             "direction": direction, "entry": entry, "sl": sl, "tp": tp,
-            "dist_sl": dist_sl, "rr": sig_info["rr"], "risque_eur": risque_eur
+            "dist_sl": dist_sl, "rr": sig_info["rr"], "risque_eur": risque_eur,
+            "pnl_latent": 0.0
         }
         ajouter_log(
             f"[{sym}] 🚀 OUVERTURE {direction} (Z={sig_info['z_now']} | Rayon={sig_info['rayon']}) "
@@ -433,7 +442,7 @@ def ouvrir_trade_simule(sym, sig_info, row_cur):
 def boucle_bot():
     restaurer_github()
     login_ig()
-    ajouter_log("🟢 Démarrage Moteur Gravité Inertielle H1/M5 + Anti-Blocage")
+    ajouter_log("🟢 Démarrage Moteur Gravité Inertielle H1/M5 + PnL Latent")
 
     for sym, cfg in ACTIFS.items():
         df = initialiser_historique_h1(sym, cfg)
@@ -441,9 +450,8 @@ def boucle_bot():
             caches_h1[sym] = df
             dernier_ts_h1[sym] = df.iloc[-2]["timestamp"]
             _, diag = analyser_signal_gravite(df, cfg)
+            verifier_sl_tp_et_weekend(sym, df.iloc[-1], datetime.now(timezone.utc))
             with lock_etat:
-                etat["actifs"][sym]["dernier_prix"] = round((df.iloc[-1]["bid_close"] + df.iloc[-1]["ask_close"]) / 2.0, 2)
-                etat["actifs"][sym]["spread"] = round(df.iloc[-1]["spread"], 2)
                 etat["actifs"][sym].update(diag)
 
     ajouter_log("📊 Préchargement des 5 actifs terminé. Surveillance IG live active.")
@@ -520,7 +528,7 @@ HTML_DASHBOARD = """
     td { padding: 10px 8px; border-bottom: 1px solid #21262d; }
     .pos { color: #3fb950; font-weight: 700; }
     .neg { color: #f85149; font-weight: 700; }
-    .badge-open { background: #1f6feb; color: #fff; padding: 3px 7px; border-radius: 4px; font-size: 0.72rem; font-weight: 700; }
+    .badge-open { background: #1f6feb; color: #fff; padding: 3px 7px; border-radius: 4px; font-size: 0.72rem; font-weight: 700; display: inline-block; }
     .log-box { background: #161b22; border: 1px solid #30363d; border-radius: 10px; padding: 10px; max-height: 360px; overflow-y: auto; font-size: 0.78rem; line-height: 1.45; }
     .log-item { padding: 6px 0; border-bottom: 1px solid #21262d; }
   </style>
@@ -559,7 +567,11 @@ HTML_DASHBOARD = """
         <td>{{ st.w }}W • {{ st.l }}L</td>
         <td style="min-width:135px;">
           {% if sym in etat.positions_ouvertes %}
-            <span class="badge-open">{{ etat.positions_ouvertes[sym].direction }} EN COURS</span>
+            {% set pos = etat.positions_ouvertes[sym] %}
+            <span class="badge-open">{{ pos.direction }} EN COURS</span>
+            <div style="font-size:0.76rem;font-weight:700;margin-top:4px;color:{{ '#3fb950' if pos.pnl_latent >= 0 else '#f85149' }};">
+              Latent : {{ "%+.2f"|format(pos.pnl_latent) }} €
+            </div>
           {% else %}
             <div style="background:#21262d;border-radius:4px;height:7px;width:100%;overflow:hidden;margin-bottom:4px;">
               <div style="background:{{ '#3fb950' if st.pret else '#58a6ff' }};height:100%;width:{{ st.pct }}%;"></div>
@@ -590,6 +602,5 @@ def index():
 if __name__ == "__main__":
     port = int(os.getenv("PORT", 10000))
     app.run(host="0.0.0.0", port=port)
-
 
 
