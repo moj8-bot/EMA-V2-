@@ -3,7 +3,7 @@
   "gain_total": -297.75,
   "wins": 0,
   "losses": 2,
-  "dernier_scan": "20:58:33 UTC",
+  "dernier_scan": "21:00:39 UTC",
   "positions_ouvertes": {
     "SP500": {
       "direction": "SELL",
@@ -13,7 +13,7 @@
       "dist_sl": 135.73,
       "rr": 3.0,
       "risque_eur": 145.53,
-      "pnl_latent": 148.12
+      "pnl_latent": 156.27
     },
     "NASDAQ": {
       "direction": "SELL",
@@ -23,7 +23,7 @@
       "dist_sl": 768.66,
       "rr": 2.5,
       "risque_eur": 145.53,
-      "pnl_latent": 18.44
+      "pnl_latent": 22.42
     }
   },
   "actifs": {
@@ -32,11 +32,11 @@
       "gain": -150.0,
       "w": 0,
       "l": 1,
-      "dernier_prix": 3694.48,
+      "dernier_prix": 3693.05,
       "spread": 0.8,
       "pct": 0,
-      "z": -5.49,
-      "info": "\u2705 Pr\u00eat HAUSSE (Z=-5.49/1.8)",
+      "z": -5.18,
+      "info": "\u2705 Pr\u00eat HAUSSE (Z=-5.18/1.8)",
       "pret": true
     },
     "DAX": {
@@ -44,11 +44,11 @@
       "gain": -147.75,
       "w": 0,
       "l": 1,
-      "dernier_prix": 25398.75,
-      "spread": 3.5,
+      "dernier_prix": 25363.75,
+      "spread": 8.1,
       "pct": 0,
-      "z": -4.57,
-      "info": "\u23f3 CG d\u00e9rive (0.81>0.4)",
+      "z": -5.46,
+      "info": "\ud83d\udca4 Hors horaire (20h UTC)",
       "pret": false
     },
     "NASDAQ": {
@@ -56,11 +56,11 @@
       "gain": 0.0,
       "w": 0,
       "l": 0,
-      "dernier_prix": 25985.55,
-      "spread": 1.5,
-      "pct": 99,
-      "z": -2.09,
-      "info": "\u2705 Pr\u00eat BAISSE (Z=-2.09/2.1)",
+      "dernier_prix": 25964.05,
+      "spread": 2.5,
+      "pct": 100,
+      "z": -2.13,
+      "info": "\u2705 Pr\u00eat BAISSE (Z=-2.13/2.1)",
       "pret": true
     },
     "SP500": {
@@ -68,11 +68,11 @@
       "gain": 0.0,
       "w": 0,
       "l": 0,
-      "dernier_prix": 7047.79,
-      "spread": 0.9,
+      "dernier_prix": 7039.84,
+      "spread": 1.6,
       "pct": 99,
-      "z": -2.82,
-      "info": "\u2705 Pr\u00eat BAISSE (Z=-2.82/1.5)",
+      "z": -2.79,
+      "info": "\u2705 Pr\u00eat BAISSE (Z=-2.79/1.5)",
       "pret": true
     },
     "NIKKEI": {
@@ -80,11 +80,11 @@
       "gain": 0.0,
       "w": 0,
       "l": 0,
-      "dernier_prix": 58164.0,
+      "dernier_prix": 58129.0,
       "spread": 7.0,
       "pct": 99,
-      "z": -2.31,
-      "info": "\ud83d\udca4 Hors horaire (19h UTC)",
+      "z": -2.64,
+      "info": "\ud83d\udca4 Hors horaire (20h UTC)",
       "pret": false
     }
   },
