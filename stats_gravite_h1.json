@@ -3,7 +3,7 @@
   "gain_total": -297.75,
   "wins": 0,
   "losses": 2,
-  "dernier_scan": "22:58:18 UTC",
+  "dernier_scan": "23:00:24 UTC",
   "positions_ouvertes": {
     "SP500": {
       "direction": "SELL",
@@ -13,7 +13,7 @@
       "dist_sl": 135.73,
       "rr": 3.0,
       "risque_eur": 145.53,
-      "pnl_latent": 166.06
+      "pnl_latent": 167.13
     },
     "NASDAQ": {
       "direction": "SELL",
@@ -23,7 +23,7 @@
       "dist_sl": 768.66,
       "rr": 2.5,
       "risque_eur": 145.53,
-      "pnl_latent": 35.56
+      "pnl_latent": 37.94
     }
   },
   "actifs": {
@@ -35,8 +35,8 @@
       "dernier_prix": 3683.07,
       "spread": 1.0,
       "pct": 0,
-      "z": -4.14,
-      "info": "\ud83d\udca4 Hors horaire (21h UTC)",
+      "z": -3.53,
+      "info": "\ud83d\udca4 Hors horaire (22h UTC)",
       "pret": false
     },
     "DAX": {
@@ -44,11 +44,11 @@
       "gain": -147.75,
       "w": 0,
       "l": 1,
-      "dernier_prix": 25336.45,
+      "dernier_prix": 25337.75,
       "spread": 8.1,
       "pct": 0,
-      "z": -5.35,
-      "info": "\ud83d\udca4 Hors horaire (21h UTC)",
+      "z": -3.88,
+      "info": "\ud83d\udca4 Hors horaire (22h UTC)",
       "pret": false
     },
     "NASDAQ": {
@@ -56,11 +56,11 @@
       "gain": 0.0,
       "w": 0,
       "l": 0,
-      "dernier_prix": 25893.4,
-      "spread": 5.0,
+      "dernier_prix": 25882.05,
+      "spread": 2.5,
       "pct": 99,
-      "z": -2.2,
-      "info": "\ud83d\udca4 Hors horaire (21h UTC)",
+      "z": -2.1,
+      "info": "\ud83d\udca4 Hors horaire (22h UTC)",
       "pret": false
     },
     "SP500": {
@@ -68,11 +68,11 @@
       "gain": 0.0,
       "w": 0,
       "l": 0,
-      "dernier_prix": 7030.56,
-      "spread": 1.9,
+      "dernier_prix": 7029.71,
+      "spread": 1.6,
       "pct": 99,
-      "z": -2.74,
-      "info": "\ud83d\udca4 Hors horaire (21h UTC)",
+      "z": -2.49,
+      "info": "\ud83d\udca4 Hors horaire (22h UTC)",
       "pret": false
     },
     "NIKKEI": {
@@ -80,11 +80,11 @@
       "gain": 0.0,
       "w": 0,
       "l": 0,
-      "dernier_prix": 58133.5,
+      "dernier_prix": 58126.7,
       "spread": 33.0,
       "pct": 99,
-      "z": -2.49,
-      "info": "\ud83d\udca4 Hors horaire (21h UTC)",
+      "z": -2.3,
+      "info": "\ud83d\udca4 Hors horaire (22h UTC)",
       "pret": false
     }
   },
