@@ -3,7 +3,7 @@
   "gain_total": -297.75,
   "wins": 0,
   "losses": 2,
-  "dernier_scan": "23:55:02 UTC",
+  "dernier_scan": "23:59:14 UTC",
   "positions_ouvertes": {
     "SP500": {
       "direction": "SELL",
@@ -13,7 +13,7 @@
       "dist_sl": 135.73,
       "rr": 3.0,
       "risque_eur": 145.53,
-      "pnl_latent": 164.14
+      "pnl_latent": 167.69
     },
     "NASDAQ": {
       "direction": "SELL",
@@ -23,7 +23,7 @@
       "dist_sl": 768.66,
       "rr": 2.5,
       "risque_eur": 145.53,
-      "pnl_latent": 44.09
+      "pnl_latent": 50.04
     }
   },
   "actifs": {
@@ -32,7 +32,7 @@
       "gain": -150.0,
       "w": 0,
       "l": 1,
-      "dernier_prix": 3669.78,
+      "dernier_prix": 3664.54,
       "spread": 1.0,
       "pct": 0,
       "z": -3.53,
@@ -44,7 +44,7 @@
       "gain": -147.75,
       "w": 0,
       "l": 1,
-      "dernier_prix": 25343.45,
+      "dernier_prix": 25333.75,
       "spread": 8.1,
       "pct": 0,
       "z": -3.88,
@@ -56,7 +56,7 @@
       "gain": 0.0,
       "w": 0,
       "l": 0,
-      "dernier_prix": 25849.55,
+      "dernier_prix": 25818.15,
       "spread": 2.5,
       "pct": 99,
       "z": -2.1,
@@ -68,7 +68,7 @@
       "gain": 0.0,
       "w": 0,
       "l": 0,
-      "dernier_prix": 7032.5,
+      "dernier_prix": 7029.19,
       "spread": 1.6,
       "pct": 99,
       "z": -2.49,
@@ -80,7 +80,7 @@
       "gain": 0.0,
       "w": 0,
       "l": 0,
-      "dernier_prix": 58011.0,
+      "dernier_prix": 57916.5,
       "spread": 7.0,
       "pct": 99,
       "z": -2.3,
@@ -89,6 +89,7 @@
     }
   },
   "journal": [
+    "[2026-12-10 23:57:12] \u26a0\ufe0f GitHub Save : HTTP Error 500: Internal Server Error",
     "[2026-12-10 19:38:34] \ud83d\udcca Pr\u00e9chargement des 5 actifs termin\u00e9. Surveillance IG live active.",
     "[2026-12-10 19:38:34] \u2705 Nikkei 225 : 250 bougies H1 pr\u00eates | Prix IG=58493.00 | Spread=7.00",
     "[2026-12-10 19:38:33] \u2705 S&P 500 : 250 bougies H1 pr\u00eates | Prix IG=7080.17 | Spread=0.90",
