@@ -3,7 +3,7 @@
   "gain_total": -297.75,
   "wins": 0,
   "losses": 2,
-  "dernier_scan": "21:59:29 UTC",
+  "dernier_scan": "22:01:35 UTC",
   "positions_ouvertes": {
     "SP500": {
       "direction": "SELL",
@@ -13,7 +13,7 @@
       "dist_sl": 135.73,
       "rr": 3.0,
       "risque_eur": 145.53,
-      "pnl_latent": 164.45
+      "pnl_latent": 160.03
     },
     "NASDAQ": {
       "direction": "SELL",
@@ -23,7 +23,7 @@
       "dist_sl": 768.66,
       "rr": 2.5,
       "risque_eur": 145.53,
-      "pnl_latent": 34.0
+      "pnl_latent": 32.22
     }
   },
   "actifs": {
@@ -32,23 +32,23 @@
       "gain": -150.0,
       "w": 0,
       "l": 1,
-      "dernier_prix": 3682.6,
+      "dernier_prix": 3683.07,
       "spread": 1.0,
       "pct": 0,
-      "z": -5.18,
-      "info": "\u2705 Pr\u00eat HAUSSE (Z=-5.18/1.8)",
-      "pret": true
+      "z": -4.14,
+      "info": "\ud83d\udca4 Hors horaire (21h UTC)",
+      "pret": false
     },
     "DAX": {
       "nom": "DAX 40",
       "gain": -147.75,
       "w": 0,
       "l": 1,
-      "dernier_prix": 25347.85,
+      "dernier_prix": 25355.75,
       "spread": 8.1,
       "pct": 0,
-      "z": -5.46,
-      "info": "\ud83d\udca4 Hors horaire (20h UTC)",
+      "z": -5.35,
+      "info": "\ud83d\udca4 Hors horaire (21h UTC)",
       "pret": false
     },
     "NASDAQ": {
@@ -56,35 +56,35 @@
       "gain": 0.0,
       "w": 0,
       "l": 0,
-      "dernier_prix": 25902.85,
-      "spread": 2.5,
-      "pct": 100,
-      "z": -2.13,
-      "info": "\u2705 Pr\u00eat BAISSE (Z=-2.13/2.1)",
-      "pret": true
+      "dernier_prix": 25911.0,
+      "spread": 5.0,
+      "pct": 99,
+      "z": -2.2,
+      "info": "\ud83d\udca4 Hors horaire (21h UTC)",
+      "pret": false
     },
     "SP500": {
       "nom": "S&P 500",
       "gain": 0.0,
       "w": 0,
       "l": 0,
-      "dernier_prix": 7032.21,
-      "spread": 1.6,
+      "dernier_prix": 7036.19,
+      "spread": 1.9,
       "pct": 99,
-      "z": -2.79,
-      "info": "\u2705 Pr\u00eat BAISSE (Z=-2.79/1.5)",
-      "pret": true
+      "z": -2.74,
+      "info": "\ud83d\udca4 Hors horaire (21h UTC)",
+      "pret": false
     },
     "NIKKEI": {
       "nom": "Nikkei 225",
       "gain": 0.0,
       "w": 0,
       "l": 0,
-      "dernier_prix": 58154.0,
-      "spread": 7.0,
+      "dernier_prix": 58199.0,
+      "spread": 33.0,
       "pct": 99,
-      "z": -2.64,
-      "info": "\ud83d\udca4 Hors horaire (20h UTC)",
+      "z": -2.49,
+      "info": "\ud83d\udca4 Hors horaire (21h UTC)",
       "pret": false
     }
   },
