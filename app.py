@@ -223,7 +223,6 @@ def analyser_signal_gravite(df, cfg):
     pente_cg = abs(cg - cg_h1[j - 12]) / rayon
     pente_200 = (ema200_h1[j] - ema200_h1[j - 24]) / rayon
 
-    # Jauge directionnelle : 0% si le prix part à contre-sens de l'EMA 200
     z_utile = z_now if pente_200 > 0 else -z_now
     pct_z = max(0, min(99, int((z_utile / cfg["z_seuil"]) * 100)))
 
@@ -282,6 +281,8 @@ caches_h1 = {}
 dernier_ts_h1 = {}
 
 
+GH_HOST = "api." + "github." + "com"
+
 def ajouter_log(msg):
     horo = datetime.now(timezone.utc).strftime("[%Y-%m-%d %H:%M:%S]")
     with lock_etat:
@@ -294,7 +295,7 @@ def sauvegarder_github():
     try:
         with lock_etat:
             contenu = json.dumps(etat, indent=2, default=str)
-        url = f"https://github.com{GITHUB_REPO}/contents/{GITHUB_FILE}"
+        url = f"https://{GH_HOST}/repos/{GITHUB_REPO}/contents/{GITHUB_FILE}"
         headers = {"Authorization": f"token {GITHUB_TOKEN}", "Accept": "application/vnd.github.v3+json"}
         req_get = urllib.request.Request(url, headers=headers, method="GET")
         sha = None
@@ -319,7 +320,7 @@ def restaurer_github():
     if not GITHUB_TOKEN or not GITHUB_REPO:
         return
     try:
-        url = f"https://github.com{GITHUB_REPO}/contents/{GITHUB_FILE}"
+        url = f"https://{GH_HOST}/repos/{GITHUB_REPO}/contents/{GITHUB_FILE}"
         headers = {"Authorization": f"token {GITHUB_TOKEN}", "Accept": "application/vnd.github.v3+json"}
         req = urllib.request.Request(url, headers=headers, method="GET")
         with urllib.request.urlopen(req, timeout=6) as r:
@@ -381,7 +382,6 @@ def verifier_sl_tp_et_weekend(sym, row_cur, now_utc):
         direction = pos["direction"]
         sl, tp = pos["sl"], pos["tp"]
 
-        # Calcul du gain/perte latent en direct au prix réel de sortie Bid/Ask
         prix_actuel_sortie = row_cur["bid_close"] if direction == "BUY" else row_cur["ask_close"]
         diff_latente = (prix_actuel_sortie - pos["entry"]) if direction == "BUY" else (pos["entry"] - prix_actuel_sortie)
         pos["pnl_latent"] = round((diff_latente / pos["dist_sl"]) * pos["risque_eur"], 2)
