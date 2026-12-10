@@ -309,11 +309,29 @@ def initialiser_historique_manuel():
             "risque_eur": 145.53,
             "pnl_latent": 0.0
         }
+        etat["positions_ouvertes"]["NASDAQ"] = {
+            "direction": "SELL",
+            "entry": 26083.70,
+            "sl": 26852.36,
+            "tp": 24162.05,
+            "dist_sl": 768.66,
+            "rr": 2.5,
+            "risque_eur": 145.53,
+            "pnl_latent": 0.0
+        }
         etat["journal"] = [
+            "[2026-12-10 19:00:46] [NASDAQ] 🚀 OUVERTURE SELL (Z=-2.19 | Rayon=427.03) | Entry=26083.70 | SL=26852.36 | TP=24162.05 | Risque=145.53 €",
             "[2026-12-10 02:00:09] [SP500] 🚀 OUVERTURE SELL | Entry=7186.39 | SL=7322.12 | TP=6779.19 | Risque=145.53 €",
             "[2026-12-09 14:30:00] [DAX] 🛑 SL TOUCHÉ BUY (-147.75 €) | Capital=9,702.25 €",
             "[2026-12-08 10:15:00] [OR] 🛑 SL TOUCHÉ BUY (-150.00 €) | Capital=9,850.00 €"
         ]
+
+def github_headers():
+    return {
+        "Authorization": f"token {GITHUB_TOKEN.strip()}",
+        "Accept": "application/vnd.github.v3+json",
+        "User-Agent": "IG-Bot-Render"
+    }
 
 def sauvegarder_github():
     if not GITHUB_TOKEN or not GITHUB_REPO:
@@ -321,8 +339,8 @@ def sauvegarder_github():
     try:
         with lock_etat:
             contenu = json.dumps(etat, indent=2, default=str)
-        url = f"https://{GH_HOST}/repos/{GITHUB_REPO}/contents/{GITHUB_FILE}"
-        headers = {"Authorization": f"token {GITHUB_TOKEN}", "Accept": "application/vnd.github.v3+json"}
+        url = f"https://{GH_HOST}/repos/{GITHUB_REPO.strip()}/contents/{GITHUB_FILE}"
+        headers = github_headers()
         req_get = urllib.request.Request(url, headers=headers, method="GET")
         sha = None
         try:
@@ -339,7 +357,7 @@ def sauvegarder_github():
         req_put = urllib.request.Request(url, data=json.dumps(payload).encode("utf-8"), headers=headers, method="PUT")
         urllib.request.urlopen(req_put, timeout=6)
     except Exception as e:
-        print("GITHUB SAVE ERROR:", e)
+        ajouter_log(f"⚠️ GitHub Save : {e}")
 
 def restaurer_github():
     global etat
@@ -347,8 +365,8 @@ def restaurer_github():
         initialiser_historique_manuel()
         return
     try:
-        url = f"https://{GH_HOST}/repos/{GITHUB_REPO}/contents/{GITHUB_FILE}"
-        headers = {"Authorization": f"token {GITHUB_TOKEN}", "Accept": "application/vnd.github.v3+json"}
+        url = f"https://{GH_HOST}/repos/{GITHUB_REPO.strip()}/contents/{GITHUB_FILE}"
+        headers = github_headers()
         req = urllib.request.Request(url, headers=headers, method="GET")
         with urllib.request.urlopen(req, timeout=6) as r:
             raw = base64.b64decode(json.loads(r.read().decode("utf-8"))["content"]).decode("utf-8")
@@ -470,7 +488,7 @@ def ouvrir_trade_simule(sym, sig_info, row_cur):
 def boucle_bot():
     restaurer_github()
     login_ig()
-    ajouter_log("🟢 Démarrage Moteur Gravité Inertielle H1/M5 + PnL Latent")
+    ajouter_log("🟢 Démarrage Moteur Gravité Inertielle H1/M5 + GitHub Sync")
 
     for sym, cfg in ACTIFS.items():
         df = initialiser_historique_h1(sym, cfg)
