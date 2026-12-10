@@ -289,6 +289,32 @@ def ajouter_log(msg):
         etat["journal"].insert(0, f"{horo} {msg}")
         etat["journal"] = etat["journal"][:100]
 
+def initialiser_historique_manuel():
+    with lock_etat:
+        etat["capital"] = 9702.25
+        etat["gain_total"] = -297.75
+        etat["wins"] = 0
+        etat["losses"] = 2
+        etat["actifs"]["OR"]["gain"] = -150.00
+        etat["actifs"]["OR"]["l"] = 1
+        etat["actifs"]["DAX"]["gain"] = -147.75
+        etat["actifs"]["DAX"]["l"] = 1
+        etat["positions_ouvertes"]["SP500"] = {
+            "direction": "SELL",
+            "entry": 7186.39,
+            "sl": 7322.12,
+            "tp": 6779.19,
+            "dist_sl": 135.73,
+            "rr": 3.0,
+            "risque_eur": 145.53,
+            "pnl_latent": 0.0
+        }
+        etat["journal"] = [
+            "[2026-12-10 02:00:09] [SP500] 🚀 OUVERTURE SELL | Entry=7186.39 | SL=7322.12 | TP=6779.19 | Risque=145.53 €",
+            "[2026-12-09 14:30:00] [DAX] 🛑 SL TOUCHÉ BUY (-147.75 €) | Capital=9,702.25 €",
+            "[2026-12-08 10:15:00] [OR] 🛑 SL TOUCHÉ BUY (-150.00 €) | Capital=9,850.00 €"
+        ]
+
 def sauvegarder_github():
     if not GITHUB_TOKEN or not GITHUB_REPO:
         return
@@ -312,13 +338,13 @@ def sauvegarder_github():
             payload["sha"] = sha
         req_put = urllib.request.Request(url, data=json.dumps(payload).encode("utf-8"), headers=headers, method="PUT")
         urllib.request.urlopen(req_put, timeout=6)
-        except Exception as e:
-            ajouter_log(f"⚠️ GitHub Save Error : {e}")
-    
+    except Exception as e:
+        print("GITHUB SAVE ERROR:", e)
 
 def restaurer_github():
     global etat
     if not GITHUB_TOKEN or not GITHUB_REPO:
+        initialiser_historique_manuel()
         return
     try:
         url = f"https://{GH_HOST}/repos/{GITHUB_REPO}/contents/{GITHUB_FILE}"
@@ -340,7 +366,8 @@ def restaurer_github():
                     pos.setdefault("pnl_latent", 0.0)
             print("[GITHUB OK] Historique Gravité H1 restauré.")
     except Exception as e:
-        print(f"[GITHUB WARN] Pas d'historique existant : {e}")
+        print(f"[GITHUB INIT] Injection historique manuel : {e}")
+        initialiser_historique_manuel()
 
 # ==============================================================================
 # 6. MISE À JOUR DES BOUGIES H1 EN DIRECT, EXÉCUTION SL/TP & WEEK-END
