@@ -3,7 +3,7 @@
   "gain_total": -297.75,
   "wins": 0,
   "losses": 2,
-  "dernier_scan": "07:58:16 UTC",
+  "dernier_scan": "08:00:22 UTC",
   "positions_ouvertes": {
     "SP500": {
       "direction": "SELL",
@@ -13,7 +13,7 @@
       "dist_sl": 135.73,
       "rr": 3.0,
       "risque_eur": 145.53,
-      "pnl_latent": 192.48
+      "pnl_latent": 194.77
     },
     "NASDAQ": {
       "direction": "SELL",
@@ -23,7 +23,7 @@
       "dist_sl": 768.66,
       "rr": 2.5,
       "risque_eur": 145.53,
-      "pnl_latent": 63.58
+      "pnl_latent": 68.1
     }
   },
   "actifs": {
@@ -32,10 +32,10 @@
       "gain": -150.0,
       "w": 0,
       "l": 1,
-      "dernier_prix": 3695.73,
-      "spread": 1.0,
-      "pct": 82,
-      "z": -1.49,
+      "dernier_prix": 3702.44,
+      "spread": 0.8,
+      "pct": 52,
+      "z": -0.94,
       "info": "\u23f3 CG d\u00e9rive (0.75>0.35)",
       "pret": false
     },
@@ -44,11 +44,11 @@
       "gain": -147.75,
       "w": 0,
       "l": 1,
-      "dernier_prix": 25181.35,
-      "spread": 3.5,
+      "dernier_prix": 25147.1,
+      "spread": 2.0,
       "pct": 99,
-      "z": -1.9,
-      "info": "\ud83d\udca4 Hors horaire (6h UTC)",
+      "z": -2.06,
+      "info": "\u23f3 CG d\u00e9rive (0.50>0.4)",
       "pret": false
     },
     "NASDAQ": {
@@ -56,11 +56,11 @@
       "gain": 0.0,
       "w": 0,
       "l": 0,
-      "dernier_prix": 25746.65,
+      "dernier_prix": 25722.75,
       "spread": 2.5,
       "pct": 69,
       "z": -1.45,
-      "info": "\ud83d\udca4 Hors horaire (6h UTC)",
+      "info": "\ud83d\udca4 Hors horaire (7h UTC)",
       "pret": false
     },
     "SP500": {
@@ -68,11 +68,11 @@
       "gain": 0.0,
       "w": 0,
       "l": 0,
-      "dernier_prix": 7006.07,
+      "dernier_prix": 7003.94,
       "spread": 1.6,
-      "pct": 98,
-      "z": -1.48,
-      "info": "\ud83d\udca4 Hors horaire (6h UTC)",
+      "pct": 97,
+      "z": -1.47,
+      "info": "\ud83d\udca4 Hors horaire (7h UTC)",
       "pret": false
     },
     "NIKKEI": {
@@ -80,11 +80,11 @@
       "gain": 0.0,
       "w": 0,
       "l": 0,
-      "dernier_prix": 57374.0,
+      "dernier_prix": 57256.5,
       "spread": 7.0,
       "pct": 99,
-      "z": -1.8,
-      "info": "\u23f3 EMA200 plate (-0.31)",
+      "z": -1.94,
+      "info": "\u23f3 CG d\u00e9rive (0.40>0.38)",
       "pret": false
     }
   },
