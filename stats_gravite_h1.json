@@ -3,7 +3,7 @@
   "gain_total": -297.75,
   "wins": 0,
   "losses": 2,
-  "dernier_scan": "00:03:26 UTC",
+  "dernier_scan": "00:05:32 UTC",
   "positions_ouvertes": {
     "SP500": {
       "direction": "SELL",
@@ -13,7 +13,7 @@
       "dist_sl": 135.73,
       "rr": 3.0,
       "risque_eur": 145.53,
-      "pnl_latent": 165.69
+      "pnl_latent": 162.64
     },
     "NASDAQ": {
       "direction": "SELL",
@@ -23,7 +23,7 @@
       "dist_sl": 768.66,
       "rr": 2.5,
       "risque_eur": 145.53,
-      "pnl_latent": 50.13
+      "pnl_latent": 47.96
     }
   },
   "actifs": {
@@ -32,7 +32,7 @@
       "gain": -150.0,
       "w": 0,
       "l": 1,
-      "dernier_prix": 3668.75,
+      "dernier_prix": 3666.73,
       "spread": 1.0,
       "pct": 0,
       "z": -2.05,
@@ -44,7 +44,7 @@
       "gain": -147.75,
       "w": 0,
       "l": 1,
-      "dernier_prix": 25336.85,
+      "dernier_prix": 25345.65,
       "spread": 8.1,
       "pct": 0,
       "z": -3.06,
@@ -56,7 +56,7 @@
       "gain": 0.0,
       "w": 0,
       "l": 0,
-      "dernier_prix": 25817.65,
+      "dernier_prix": 25829.15,
       "spread": 2.5,
       "pct": 98,
       "z": -2.06,
@@ -68,7 +68,7 @@
       "gain": 0.0,
       "w": 0,
       "l": 0,
-      "dernier_prix": 7031.06,
+      "dernier_prix": 7033.9,
       "spread": 1.6,
       "pct": 99,
       "z": -2.26,
@@ -80,7 +80,7 @@
       "gain": 0.0,
       "w": 0,
       "l": 0,
-      "dernier_prix": 57699.0,
+      "dernier_prix": 57656.5,
       "spread": 7.0,
       "pct": 99,
       "z": -2.29,
