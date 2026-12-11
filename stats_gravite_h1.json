@@ -13,7 +13,7 @@
       "dist_sl": 135.73,
       "rr": 3.0,
       "risque_eur": 145.53,
-      "pnl_latent": 94.48
+      "pnl_latent": 91.04
     },
     "NASDAQ": {
       "direction": "SELL",
@@ -23,7 +23,7 @@
       "dist_sl": 768.66,
       "rr": 2.5,
       "risque_eur": 145.53,
-      "pnl_latent": -55.51
+      "pnl_latent": -59.68
     },
     "DAX": {
       "direction": "SELL",
@@ -33,7 +33,7 @@
       "dist_sl": 641.720158391536,
       "rr": 2.0,
       "risque_eur": 145.53375,
-      "pnl_latent": -24.97
+      "pnl_latent": -26.67
     }
   },
   "actifs": {
@@ -42,11 +42,11 @@
       "gain": -150.0,
       "w": 0,
       "l": 1,
-      "dernier_prix": 3713.19,
+      "dernier_prix": 3712.69,
       "spread": 0.8,
-      "pct": 22,
-      "z": -0.4,
-      "info": "\u23f3 EMA200 plate (-0.15)",
+      "pct": 31,
+      "z": -0.56,
+      "info": "\u23f3 EMA200 plate (-0.10)",
       "pret": false
     },
     "DAX": {
@@ -54,11 +54,11 @@
       "gain": -147.75,
       "w": 0,
       "l": 1,
-      "dernier_prix": 25266.95,
+      "dernier_prix": 25274.45,
       "spread": 3.5,
-      "pct": 64,
-      "z": -1.16,
-      "info": "\u23f3 CG d\u00e9rive (0.42>0.4)",
+      "pct": 99,
+      "z": -2.75,
+      "info": "\u23f3 EMA200 plate (-0.20)",
       "pret": false
     },
     "NASDAQ": {
@@ -66,39 +66,47 @@
       "gain": 0.0,
       "w": 0,
       "l": 0,
-      "dernier_prix": 26376.15,
+      "dernier_prix": 26398.15,
       "spread": 1.5,
-      "pct": 3,
-      "z": -0.08,
-      "info": "\u23f3 CG d\u00e9rive (0.67>0.38)",
-      "pret": false
+      "pct": 56,
+      "z": -1.19,
+      "info": "\u2705 Pr\u00eat BAISSE (Z=-1.19/2.1)",
+      "pret": true
     },
     "SP500": {
       "nom": "S&P 500",
       "gain": 0.0,
       "w": 0,
       "l": 0,
-      "dernier_prix": 7097.82,
+      "dernier_prix": 7101.03,
       "spread": 0.9,
-      "pct": 30,
-      "z": -0.46,
-      "info": "\u23f3 CG d\u00e9rive (0.73>0.38)",
-      "pret": false
+      "pct": 99,
+      "z": -2.02,
+      "info": "\u2705 Pr\u00eat BAISSE (Z=-2.02/1.5)",
+      "pret": true
     },
     "NIKKEI": {
       "nom": "Nikkei 225",
       "gain": 0.0,
       "w": 0,
       "l": 0,
-      "dernier_prix": 58456.0,
+      "dernier_prix": 58508.5,
       "spread": 7.0,
-      "pct": 43,
-      "z": -0.65,
-      "info": "\ud83d\udca4 Hors horaire (16h UTC)",
+      "pct": 99,
+      "z": -2.32,
+      "info": "\u23f3 EMA200 plate (-0.30)",
       "pret": false
     }
   },
   "journal": [
+    "[2026-12-11 17:31:11] \ud83d\udcca Pr\u00e9chargement des 5 actifs termin\u00e9. Surveillance IG live active.",
+    "[2026-12-11 17:31:11] \u2705 Nikkei 225 : 250 bougies H1 pr\u00eates | Prix IG=58505.00 | Spread=7.00",
+    "[2026-12-11 17:31:10] \u2705 S&P 500 : 250 bougies H1 pr\u00eates | Prix IG=7100.58 | Spread=0.90",
+    "[2026-12-11 17:31:08] \u2705 Nasdaq 100 : 250 bougies H1 pr\u00eates | Prix IG=26397.40 | Spread=1.50",
+    "[2026-12-11 17:31:07] \u2705 DAX 40 : 250 bougies H1 pr\u00eates | Prix IG=25272.70 | Spread=3.50",
+    "[2026-12-11 17:31:06] \u2705 Or (XAU/USD) : 250 bougies H1 pr\u00eates | Prix IG=3712.29 | Spread=0.80",
+    "[2026-12-11 17:31:05] \ud83d\udfe2 D\u00e9marrage Moteur Gravit\u00e9 Inertielle H1/M5 + GitHub Sync",
+    "[2026-12-11 17:31:05] \ud83d\udd11 Connexion IG Group REST \u00e9tablie (OK).",
     "[2026-12-11 13:00:46] [DAX] \ud83d\ude80 OUVERTURE SELL (Z=-1.8 | Rayon=291.69) | Entry=25158.60 | SL=25800.32 | TP=23875.16 | Risque=145.53 \u20ac",
     "[2026-12-10 23:57:12] \u26a0\ufe0f GitHub Save : HTTP Error 500: Internal Server Error",
     "[2026-12-10 19:38:34] \ud83d\udcca Pr\u00e9chargement des 5 actifs termin\u00e9. Surveillance IG live active.",
