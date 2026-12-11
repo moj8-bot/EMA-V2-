@@ -3,7 +3,7 @@
   "gain_total": -297.75,
   "wins": 0,
   "losses": 2,
-  "dernier_scan": "17:15:05 UTC",
+  "dernier_scan": "17:17:11 UTC",
   "positions_ouvertes": {
     "SP500": {
       "direction": "SELL",
@@ -13,7 +13,7 @@
       "dist_sl": 135.73,
       "rr": 3.0,
       "risque_eur": 145.53,
-      "pnl_latent": 83.85
+      "pnl_latent": 86.72
     },
     "NASDAQ": {
       "direction": "SELL",
@@ -23,7 +23,7 @@
       "dist_sl": 768.66,
       "rr": 2.5,
       "risque_eur": 145.53,
-      "pnl_latent": -63.99
+      "pnl_latent": -59.62
     },
     "DAX": {
       "direction": "SELL",
@@ -33,7 +33,7 @@
       "dist_sl": 641.720158391536,
       "rr": 2.0,
       "risque_eur": 145.53375,
-      "pnl_latent": -28.48
+      "pnl_latent": -27.69
     }
   },
   "actifs": {
@@ -42,8 +42,8 @@
       "gain": -150.0,
       "w": 0,
       "l": 1,
-      "dernier_prix": 3715.62,
-      "spread": 0.8,
+      "dernier_prix": 3713.64,
+      "spread": 1.0,
       "pct": 22,
       "z": -0.4,
       "info": "\u23f3 EMA200 plate (-0.15)",
@@ -54,7 +54,7 @@
       "gain": -147.75,
       "w": 0,
       "l": 1,
-      "dernier_prix": 25282.45,
+      "dernier_prix": 25278.95,
       "spread": 3.5,
       "pct": 64,
       "z": -1.16,
@@ -66,7 +66,7 @@
       "gain": 0.0,
       "w": 0,
       "l": 0,
-      "dernier_prix": 26420.95,
+      "dernier_prix": 26397.85,
       "spread": 1.5,
       "pct": 3,
       "z": -0.08,
@@ -78,7 +78,7 @@
       "gain": 0.0,
       "w": 0,
       "l": 0,
-      "dernier_prix": 7107.74,
+      "dernier_prix": 7105.06,
       "spread": 0.9,
       "pct": 30,
       "z": -0.46,
@@ -90,7 +90,7 @@
       "gain": 0.0,
       "w": 0,
       "l": 0,
-      "dernier_prix": 58573.5,
+      "dernier_prix": 58528.5,
       "spread": 7.0,
       "pct": 43,
       "z": -0.65,
