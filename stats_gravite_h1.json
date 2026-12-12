@@ -3,7 +3,7 @@
   "gain_total": -226.89,
   "wins": 1,
   "losses": 4,
-  "dernier_scan": "04:58:23 UTC",
+  "dernier_scan": "05:00:29 UTC",
   "positions_ouvertes": {},
   "actifs": {
     "OR": {
@@ -13,9 +13,9 @@
       "l": 1,
       "dernier_prix": 3731.42,
       "spread": 1.0,
-      "pct": 14,
-      "z": -0.27,
-      "info": "\ud83d\udca4 Hors horaire (3h UTC)",
+      "pct": 13,
+      "z": -0.24,
+      "info": "\ud83d\udca4 Hors horaire (4h UTC)",
       "pret": false
     },
     "DAX": {
@@ -25,9 +25,9 @@
       "l": 2,
       "dernier_prix": 25291.05,
       "spread": 8.1,
-      "pct": 35,
-      "z": -0.65,
-      "info": "\ud83d\udca4 Hors horaire (3h UTC)",
+      "pct": 33,
+      "z": -0.6,
+      "info": "\ud83d\udca4 Hors horaire (4h UTC)",
       "pret": false
     },
     "NASDAQ": {
@@ -37,9 +37,9 @@
       "l": 1,
       "dernier_prix": 26327.5,
       "spread": 5.0,
-      "pct": 13,
-      "z": -0.28,
-      "info": "\ud83d\udca4 Hors horaire (3h UTC)",
+      "pct": 12,
+      "z": -0.25,
+      "info": "\ud83d\udca4 Hors horaire (4h UTC)",
       "pret": false
     },
     "SP500": {
@@ -49,9 +49,9 @@
       "l": 0,
       "dernier_prix": 7078.08,
       "spread": 1.9,
-      "pct": 39,
-      "z": -0.59,
-      "info": "\ud83d\udca4 Hors horaire (3h UTC)",
+      "pct": 35,
+      "z": -0.54,
+      "info": "\ud83d\udca4 Hors horaire (4h UTC)",
       "pret": false
     },
     "NIKKEI": {
@@ -61,9 +61,9 @@
       "l": 0,
       "dernier_prix": 58556.6,
       "spread": 33.0,
-      "pct": 29,
-      "z": -0.44,
-      "info": "\u23f3 CG d\u00e9rive (1.48>0.38)",
+      "pct": 26,
+      "z": -0.4,
+      "info": "\u23f3 CG d\u00e9rive (1.59>0.38)",
       "pret": false
     }
   },
