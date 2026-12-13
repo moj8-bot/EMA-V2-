@@ -3,7 +3,7 @@
   "gain_total": -226.89,
   "wins": 1,
   "losses": 4,
-  "dernier_scan": "10:58:58 UTC",
+  "dernier_scan": "11:01:04 UTC",
   "positions_ouvertes": {},
   "actifs": {
     "OR": {
@@ -26,8 +26,8 @@
       "dernier_prix": 25291.05,
       "spread": 8.1,
       "pct": 5,
-      "z": -0.11,
-      "info": "\u2705 Pr\u00eat BAISSE (Z=-0.11/1.8)",
+      "z": -0.1,
+      "info": "\u2705 Pr\u00eat BAISSE (Z=-0.10/1.8)",
       "pret": true
     },
     "NASDAQ": {
@@ -50,8 +50,8 @@
       "dernier_prix": 7078.08,
       "spread": 1.9,
       "pct": 8,
-      "z": -0.13,
-      "info": "\u2705 Pr\u00eat BAISSE (Z=-0.13/1.5)",
+      "z": -0.12,
+      "info": "\u2705 Pr\u00eat BAISSE (Z=-0.12/1.5)",
       "pret": true
     },
     "NIKKEI": {
