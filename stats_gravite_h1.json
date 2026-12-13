@@ -3,7 +3,7 @@
   "gain_total": -226.89,
   "wins": 1,
   "losses": 4,
-  "dernier_scan": "18:58:01 UTC",
+  "dernier_scan": "19:00:07 UTC",
   "positions_ouvertes": {},
   "actifs": {
     "OR": {
@@ -13,10 +13,10 @@
       "l": 1,
       "dernier_prix": 3731.42,
       "spread": 1.0,
-      "pct": 0,
-      "z": 0.04,
-      "info": "\u2705 Pr\u00eat BAISSE (Z=+0.04/1.8)",
-      "pret": true
+      "pct": 5,
+      "z": 0.0,
+      "info": "Volatilit\u00e9 faible (2.6<2.8)",
+      "pret": false
     },
     "DAX": {
       "nom": "DAX 40",
@@ -26,8 +26,8 @@
       "dernier_prix": 25291.05,
       "spread": 8.1,
       "pct": 0,
-      "z": 0.01,
-      "info": "\u23f3 CG d\u00e9rive (0.51>0.4)",
+      "z": 0.03,
+      "info": "\u23f3 CG d\u00e9rive (0.52>0.4)",
       "pret": false
     },
     "NASDAQ": {
@@ -51,7 +51,7 @@
       "spread": 1.9,
       "pct": 3,
       "z": -0.06,
-      "info": "\u23f3 CG d\u00e9rive (0.71>0.38)",
+      "info": "\u23f3 CG d\u00e9rive (0.73>0.38)",
       "pret": false
     },
     "NIKKEI": {
@@ -63,7 +63,7 @@
       "spread": 33.0,
       "pct": 2,
       "z": -0.04,
-      "info": "\ud83d\udca4 Hors horaire (17h UTC)",
+      "info": "\ud83d\udca4 Hors horaire (18h UTC)",
       "pret": false
     }
   },
