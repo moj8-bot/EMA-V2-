@@ -1,0 +1,80 @@
+{
+  "capital": 10000.0,
+  "gain_total": 0.0,
+  "wins": 0,
+  "losses": 0,
+  "dernier_scan": "D\u00e9marrage...",
+  "positions_ouvertes": {},
+  "actifs": {
+    "OR": {
+      "nom": "Or (XAU/USD)",
+      "gain": 0.0,
+      "w": 0,
+      "l": 0,
+      "dernier_prix": 3659.28,
+      "spread": 0.8,
+      "pct": 79,
+      "z": -1.43,
+      "info": "\u23f3 CG d\u00e9rive (0.51>0.35)",
+      "pret": false
+    },
+    "DAX": {
+      "nom": "DAX 40",
+      "gain": 0.0,
+      "w": 0,
+      "l": 0,
+      "dernier_prix": 25291.75,
+      "spread": 3.5,
+      "pct": 63,
+      "z": -1.14,
+      "info": "\u2705 Pr\u00eat BAISSE (Z=-1.14/1.8)",
+      "pret": true
+    },
+    "NASDAQ": {
+      "nom": "Nasdaq 100",
+      "gain": 0.0,
+      "w": 0,
+      "l": 0,
+      "dernier_prix": 26205.05,
+      "spread": 1.5,
+      "pct": 38,
+      "z": -0.8,
+      "info": "\u2705 Pr\u00eat BAISSE (Z=-0.80/2.1)",
+      "pret": true
+    },
+    "SP500": {
+      "nom": "S&P 500",
+      "gain": 0.0,
+      "w": 0,
+      "l": 0,
+      "dernier_prix": 7035.62,
+      "spread": 0.9,
+      "pct": 100,
+      "z": -1.66,
+      "info": "\u2705 Pr\u00eat BAISSE (Z=-1.66/1.5)",
+      "pret": true
+    },
+    "NIKKEI": {
+      "nom": "Nikkei 225",
+      "gain": 0.0,
+      "w": 0,
+      "l": 0,
+      "dernier_prix": 58351.5,
+      "spread": 7.0,
+      "pct": 68,
+      "z": -1.03,
+      "info": "\u23f3 EMA200 plate (-0.30)",
+      "pret": false
+    }
+  },
+  "journal": [
+    "[2026-12-14 17:16:03] \ud83d\udcca Pr\u00e9chargement des 5 actifs termin\u00e9. Surveillance IG live active.",
+    "[2026-12-14 17:16:03] \u2705 Nikkei 225 : 250 bougies H1 pr\u00eates | Prix IG=58348.00 | Spread=7.00",
+    "[2026-12-14 17:16:01] \u2705 S&P 500 : 250 bougies H1 pr\u00eates | Prix IG=7035.17 | Spread=0.90",
+    "[2026-12-14 17:16:00] \u2705 Nasdaq 100 : 250 bougies H1 pr\u00eates | Prix IG=26204.30 | Spread=1.50",
+    "[2026-12-14 17:15:59] \u2705 DAX 40 : 250 bougies H1 pr\u00eates | Prix IG=25290.00 | Spread=3.50",
+    "[2026-12-14 17:15:58] \u2705 Or (XAU/USD) : 250 bougies H1 pr\u00eates | Prix IG=3658.88 | Spread=0.80",
+    "[2026-12-14 17:15:57] \ud83d\udfe2 D\u00e9marrage Moteur Gravit\u00e9 Inertielle H1/M5 (Filtre Week-End actif)",
+    "[2026-12-14 17:15:57] \ud83d\udd11 Connexion IG Group REST \u00e9tablie (OK)."
+  ]
+}
