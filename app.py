@@ -289,43 +289,6 @@ def ajouter_log(msg):
         etat["journal"].insert(0, f"{horo} {msg}")
         etat["journal"] = etat["journal"][:100]
 
-def initialiser_historique_manuel():
-    with lock_etat:
-        etat["capital"] = 9702.25
-        etat["gain_total"] = -297.75
-        etat["wins"] = 0
-        etat["losses"] = 2
-        etat["actifs"]["OR"]["gain"] = -150.00
-        etat["actifs"]["OR"]["l"] = 1
-        etat["actifs"]["DAX"]["gain"] = -147.75
-        etat["actifs"]["DAX"]["l"] = 1
-        etat["positions_ouvertes"]["SP500"] = {
-            "direction": "SELL",
-            "entry": 7186.39,
-            "sl": 7322.12,
-            "tp": 6779.19,
-            "dist_sl": 135.73,
-            "rr": 3.0,
-            "risque_eur": 145.53,
-            "pnl_latent": 0.0
-        }
-        etat["positions_ouvertes"]["NASDAQ"] = {
-            "direction": "SELL",
-            "entry": 26083.70,
-            "sl": 26852.36,
-            "tp": 24162.05,
-            "dist_sl": 768.66,
-            "rr": 2.5,
-            "risque_eur": 145.53,
-            "pnl_latent": 0.0
-        }
-        etat["journal"] = [
-            "[2026-12-10 19:00:46] [NASDAQ] 🚀 OUVERTURE SELL (Z=-2.19 | Rayon=427.03) | Entry=26083.70 | SL=26852.36 | TP=24162.05 | Risque=145.53 €",
-            "[2026-12-10 02:00:09] [SP500] 🚀 OUVERTURE SELL | Entry=7186.39 | SL=7322.12 | TP=6779.19 | Risque=145.53 €",
-            "[2026-12-09 14:30:00] [DAX] 🛑 SL TOUCHÉ BUY (-147.75 €) | Capital=9,702.25 €",
-            "[2026-12-08 10:15:00] [OR] 🛑 SL TOUCHÉ BUY (-150.00 €) | Capital=9,850.00 €"
-        ]
-
 def github_headers():
     return {
         "Authorization": f"token {GITHUB_TOKEN.strip()}",
@@ -336,33 +299,38 @@ def github_headers():
 def sauvegarder_github():
     if not GITHUB_TOKEN or not GITHUB_REPO:
         return
-    try:
-        with lock_etat:
-            contenu = json.dumps(etat, indent=2, default=str)
-        url = f"https://{GH_HOST}/repos/{GITHUB_REPO.strip()}/contents/{GITHUB_FILE}"
-        headers = github_headers()
-        req_get = urllib.request.Request(url, headers=headers, method="GET")
-        sha = None
+    url = f"https://{GH_HOST}/repos/{GITHUB_REPO.strip()}/contents/{GITHUB_FILE}"
+    headers = github_headers()
+
+    for tentative in range(1, 3):
         try:
-            with urllib.request.urlopen(req_get, timeout=6) as r_get:
-                sha = json.loads(r_get.read().decode("utf-8")).get("sha")
-        except Exception:
-            pass
-        payload = {
-            "message": f"Update Gravite H1 {datetime.now(timezone.utc).strftime('%H:%M')}",
-            "content": base64.b64encode(contenu.encode("utf-8")).decode("utf-8"),
-        }
-        if sha:
-            payload["sha"] = sha
-        req_put = urllib.request.Request(url, data=json.dumps(payload).encode("utf-8"), headers=headers, method="PUT")
-        urllib.request.urlopen(req_put, timeout=6)
-    except Exception as e:
-        ajouter_log(f"⚠️ GitHub Save : {e}")
+            with lock_etat:
+                contenu = json.dumps(etat, indent=2, default=str)
+            req_get = urllib.request.Request(url, headers=headers, method="GET")
+            sha = None
+            try:
+                with urllib.request.urlopen(req_get, timeout=6) as r_get:
+                    sha = json.loads(r_get.read().decode("utf-8")).get("sha")
+            except Exception:
+                pass
+            payload = {
+                "message": f"Update Gravite H1 {datetime.now(timezone.utc).strftime('%H:%M')}",
+                "content": base64.b64encode(contenu.encode("utf-8")).decode("utf-8"),
+            }
+            if sha:
+                payload["sha"] = sha
+            req_put = urllib.request.Request(url, data=json.dumps(payload).encode("utf-8"), headers=headers, method="PUT")
+            urllib.request.urlopen(req_put, timeout=6)
+            return
+        except Exception as e:
+            if tentative == 1:
+                time.sleep(3)
+                continue
+            ajouter_log(f"⚠️ GitHub Save : {e}")
 
 def restaurer_github():
     global etat
     if not GITHUB_TOKEN or not GITHUB_REPO:
-        initialiser_historique_manuel()
         return
     try:
         url = f"https://{GH_HOST}/repos/{GITHUB_REPO.strip()}/contents/{GITHUB_FILE}"
@@ -384,13 +352,26 @@ def restaurer_github():
                     pos.setdefault("pnl_latent", 0.0)
             print("[GITHUB OK] Historique Gravité H1 restauré.")
     except Exception as e:
-        print(f"[GITHUB INIT] Injection historique manuel : {e}")
-        initialiser_historique_manuel()
+        print(f"[GITHUB WARN] Pas d'historique existant : {e}")
 
 # ==============================================================================
-# 6. MISE À JOUR DES BOUGIES H1 EN DIRECT, EXÉCUTION SL/TP & WEEK-END
+# 6. MISE À JOUR DES BOUGIES H1 EN DIRECT (SANS BOUGIES PLATES WEEK-END)
 # ==============================================================================
+def est_marche_ferme_weekend(now_utc):
+    wd = now_utc.weekday()
+    hr = now_utc.hour
+    if wd == 4 and hr >= 22:
+        return True
+    if wd == 5:
+        return True
+    if wd == 6 and hr < 22:
+        return True
+    return False
+
 def mettre_a_jour_bougie_h1(df, bid, ask, now_utc):
+    if est_marche_ferme_weekend(now_utc):
+        return df
+
     now_h = pd.Timestamp(now_utc).floor("1h")
     sp = ask - bid
     last_ts = df.iloc[-1]["timestamp"]
@@ -488,7 +469,7 @@ def ouvrir_trade_simule(sym, sig_info, row_cur):
 def boucle_bot():
     restaurer_github()
     login_ig()
-    ajouter_log("🟢 Démarrage Moteur Gravité Inertielle H1/M5 + GitHub Sync")
+    ajouter_log("🟢 Démarrage Moteur Gravité Inertielle H1/M5 (Filtre Week-End actif)")
 
     for sym, cfg in ACTIFS.items():
         df = initialiser_historique_h1(sym, cfg)
@@ -563,10 +544,11 @@ HTML_DASHBOARD = """
   <title>Gravité Inertielle H1 — IG Group</title>
   <style>
     body { background: #0d1117; color: #e6edf3; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; margin: 0; padding: 14px; }
-    .top-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 14px; }
+    .top-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 10px; }
     .card { background: #161b22; border: 1px solid #30363d; border-radius: 10px; padding: 12px; }
-    .big-green { color: #3fb950; font-size: 1.4rem; font-weight: 700; }
-    .big-red { color: #f85149; font-size: 1.4rem; font-weight: 700; }
+    .card-full { background: #161b22; border: 1px solid #30363d; border-radius: 10px; padding: 12px; margin-bottom: 14px; display: flex; justify-content: space-between; align-items: center; }
+    .big-green { color: #3fb950; font-size: 1.35rem; font-weight: 700; }
+    .big-red { color: #f85149; font-size: 1.35rem; font-weight: 700; }
     .sub-title { color: #8b949e; font-size: 0.72rem; text-transform: uppercase; margin-bottom: 4px; }
     .section-title { font-size: 1.02rem; font-weight: 700; margin: 14px 0 8px 0; }
     table { width: 100%; border-collapse: collapse; background: #161b22; border-radius: 10px; overflow: hidden; font-size: 0.85rem; }
@@ -582,15 +564,30 @@ HTML_DASHBOARD = """
 <body>
   <div class="top-grid">
     <div class="card">
-      <div class="sub-title">Capital Simulé (Départ 10 000 €)</div>
+      <div class="sub-title">Capital Clôturé (Départ 10 000 €)</div>
       <div class="{{ 'big-green' if etat.gain_total >= 0 else 'big-red' }}">
         {{ "%.2f"|format(etat.capital) }} € ({{ "%+.2f"|format(etat.gain_total) }} €)
       </div>
     </div>
     <div class="card">
       <div class="sub-title">Bilan • Scan IG : {{ etat.dernier_scan }}</div>
-      <div style="font-size: 1.1rem; font-weight: 700; margin-top: 4px;">
+      <div style="font-size: 1.05rem; font-weight: 700; margin-top: 4px;">
         {{ etat.wins }} W • {{ etat.losses }} L • {{ etat.positions_ouvertes|length }}/5 En cours
+      </div>
+    </div>
+  </div>
+
+  <div class="card-full">
+    <div>
+      <div class="sub-title">Gains / Pertes Latents en Cours</div>
+      <div class="{{ 'big-green' if total_latent >= 0 else 'big-red' }}">
+        {{ "%+.2f"|format(total_latent) }} €
+      </div>
+    </div>
+    <div style="text-align: right;">
+      <div class="sub-title">Capital Total Estimé (Avec Latent)</div>
+      <div class="{{ 'big-green' if (etat.capital + total_latent) >= 10000 else 'big-red' }}">
+        {{ "%.2f"|format(etat.capital + total_latent) }} €
       </div>
     </div>
   </div>
@@ -600,8 +597,8 @@ HTML_DASHBOARD = """
     <thead>
       <tr>
         <th>ACTIF</th>
-        <th>GAIN NET</th>
-        <th>BILAN</th>
+        <th>CLÔTURÉ</th>
+        <th>LATENT</th>
         <th>PROGRESSION & STATUT</th>
       </tr>
     </thead>
@@ -609,15 +606,19 @@ HTML_DASHBOARD = """
       {% for sym, st in etat.actifs.items() %}
       <tr>
         <td><strong>{{ st.nom }}</strong><br><span style="color:#8b949e;font-size:0.72rem;">Prix: {{ st.dernier_prix }} • Sp: {{ st.spread }}</span></td>
-        <td class="{{ 'pos' if st.gain >= 0 else 'neg' }}">{{ "%+.2f"|format(st.gain) }} €</td>
-        <td>{{ st.w }}W • {{ st.l }}L</td>
-        <td style="min-width:135px;">
+        <td class="{{ 'pos' if st.gain >= 0 else 'neg' }}">{{ "%+.2f"|format(st.gain) }} €<br><span style="color:#8b949e;font-size:0.7rem;font-weight:400;">{{ st.w }}W • {{ st.l }}L</span></td>
+        <td>
+          {% if sym in etat.positions_ouvertes %}
+            {% set lat = etat.positions_ouvertes[sym].pnl_latent %}
+            <span class="{{ 'pos' if lat >= 0 else 'neg' }}">{{ "%+.2f"|format(lat) }} €</span>
+          {% else %}
+            <span style="color:#8b949e;">—</span>
+          {% endif %}
+        </td>
+        <td style="min-width:130px;">
           {% if sym in etat.positions_ouvertes %}
             {% set pos = etat.positions_ouvertes[sym] %}
             <span class="badge-open">{{ pos.direction }} EN COURS</span>
-            <div style="font-size:0.76rem;font-weight:700;margin-top:4px;color:{{ '#3fb950' if pos.pnl_latent >= 0 else '#f85149' }};">
-              Latent : {{ "%+.2f"|format(pos.pnl_latent) }} €
-            </div>
           {% else %}
             <div style="background:#21262d;border-radius:4px;height:7px;width:100%;overflow:hidden;margin-bottom:4px;">
               <div style="background:{{ '#3fb950' if st.pret else '#58a6ff' }};height:100%;width:{{ st.pct }}%;"></div>
@@ -643,7 +644,8 @@ HTML_DASHBOARD = """
 @app.route("/")
 def index():
     with lock_etat:
-        return render_template_string(HTML_DASHBOARD, etat=etat)
+        total_latent = sum(pos.get("pnl_latent", 0.0) for pos in etat["positions_ouvertes"].values())
+        return render_template_string(HTML_DASHBOARD, etat=etat, total_latent=total_latent)
 
 if __name__ == "__main__":
     port = int(os.getenv("PORT", 10000))
