@@ -3,7 +3,7 @@
   "gain_total": -226.89,
   "wins": 1,
   "losses": 4,
-  "dernier_scan": "07:59:37 UTC",
+  "dernier_scan": "08:01:43 UTC",
   "positions_ouvertes": {},
   "actifs": {
     "OR": {
@@ -11,23 +11,23 @@
       "gain": -150.0,
       "w": 0,
       "l": 1,
-      "dernier_prix": 3701.52,
-      "spread": 0.8,
-      "pct": 5,
-      "z": 0.0,
-      "info": "Volatilit\u00e9 faible (2.8<2.8)",
-      "pret": false
+      "dernier_prix": 3699.21,
+      "spread": 1.0,
+      "pct": 99,
+      "z": -9.96,
+      "info": "\u2705 Pr\u00eat BAISSE (Z=-9.96/1.8)",
+      "pret": true
     },
     "DAX": {
       "nom": "DAX 40",
       "gain": -170.7,
       "w": 0,
       "l": 2,
-      "dernier_prix": 25392.15,
-      "spread": 3.5,
+      "dernier_prix": 25384.9,
+      "spread": 2.0,
       "pct": 5,
       "z": 0.0,
-      "info": "Volatilit\u00e9 faible (4.5<21.0)",
+      "info": "Volatilit\u00e9 faible (4.6<21.0)",
       "pret": false
     },
     "NASDAQ": {
@@ -35,7 +35,7 @@
       "gain": -38.24,
       "w": 0,
       "l": 1,
-      "dernier_prix": 26496.85,
+      "dernier_prix": 26510.45,
       "spread": 2.5,
       "pct": 5,
       "z": 0.0,
@@ -47,7 +47,7 @@
       "gain": 132.05,
       "w": 1,
       "l": 0,
-      "dernier_prix": 7122.48,
+      "dernier_prix": 7122.63,
       "spread": 1.6,
       "pct": 5,
       "z": 0.0,
@@ -59,11 +59,11 @@
       "gain": 0.0,
       "w": 0,
       "l": 0,
-      "dernier_prix": 58911.5,
+      "dernier_prix": 58976.3,
       "spread": 7.0,
       "pct": 5,
       "z": 0.0,
-      "info": "Volatilit\u00e9 faible (11.7<31.5)",
+      "info": "Volatilit\u00e9 faible (14.1<31.5)",
       "pret": false
     }
   },
