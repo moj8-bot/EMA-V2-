@@ -3,19 +3,30 @@
   "gain_total": -226.89,
   "wins": 1,
   "losses": 4,
-  "dernier_scan": "10:58:13 UTC",
-  "positions_ouvertes": {},
+  "dernier_scan": "11:00:19 UTC",
+  "positions_ouvertes": {
+    "NASDAQ": {
+      "direction": "SELL",
+      "entry": 26294.8,
+      "sl": 26307.10066576819,
+      "tp": 26264.048335579526,
+      "dist_sl": 12.300665768189994,
+      "rr": 2.5,
+      "risque_eur": 146.59664999999998,
+      "pnl_latent": 0.0
+    }
+  },
   "actifs": {
     "OR": {
       "nom": "Or (XAU/USD)",
       "gain": -150.0,
       "w": 0,
       "l": 1,
-      "dernier_prix": 3681.07,
-      "spread": 1.0,
+      "dernier_prix": 3680.41,
+      "spread": 0.8,
       "pct": 99,
-      "z": -11.58,
-      "info": "\u2705 Pr\u00eat BAISSE (Z=-11.58/1.8)",
+      "z": -12.07,
+      "info": "\u2705 Pr\u00eat BAISSE (Z=-12.07/1.8)",
       "pret": true
     },
     "DAX": {
@@ -23,11 +34,11 @@
       "gain": -170.7,
       "w": 0,
       "l": 2,
-      "dernier_prix": 25301.1,
+      "dernier_prix": 25304.6,
       "spread": 2.0,
       "pct": 5,
       "z": 0.0,
-      "info": "Volatilit\u00e9 faible (6.3<21.0)",
+      "info": "Volatilit\u00e9 faible (7.4<21.0)",
       "pret": false
     },
     "NASDAQ": {
@@ -35,11 +46,11 @@
       "gain": -38.24,
       "w": 0,
       "l": 1,
-      "dernier_prix": 26287.35,
+      "dernier_prix": 26296.05,
       "spread": 2.5,
-      "pct": 0,
-      "z": 11.46,
-      "info": "\u2705 Pr\u00eat BAISSE (Z=+11.46/2.1)",
+      "pct": 100,
+      "z": -5.76,
+      "info": "\u2705 Pr\u00eat BAISSE (Z=-5.76/2.1)",
       "pret": true
     },
     "SP500": {
@@ -47,11 +58,11 @@
       "gain": 132.05,
       "w": 1,
       "l": 0,
-      "dernier_prix": 7078.37,
+      "dernier_prix": 7079.6,
       "spread": 1.6,
-      "pct": 0,
-      "z": 6.3,
-      "info": "\u2705 Pr\u00eat BAISSE (Z=+6.30/1.5)",
+      "pct": 3,
+      "z": -0.05,
+      "info": "\u2705 Pr\u00eat BAISSE (Z=-0.05/1.5)",
       "pret": true
     },
     "NIKKEI": {
@@ -59,15 +70,16 @@
       "gain": 0.0,
       "w": 0,
       "l": 0,
-      "dernier_prix": 58600.2,
+      "dernier_prix": 58616.5,
       "spread": 7.0,
       "pct": 5,
       "z": 0.0,
-      "info": "Volatilit\u00e9 faible (20.5<31.5)",
+      "info": "Volatilit\u00e9 faible (21.8<31.5)",
       "pret": false
     }
   },
   "journal": [
+    "[2026-12-14 11:00:16] [NASDAQ] \ud83d\ude80 OUVERTURE SELL (Z=-5.76 | Rayon=6.83) | Entry=26294.80 | SL=26307.10 | TP=26264.05 | Risque=146.60 \u20ac",
     "[2026-12-11 21:56:10] \u26a0\ufe0f GitHub Save : HTTP Error 500: Internal Server Error",
     "[2026-12-11 21:01:24] [SP500] \ud83d\udd12 CL\u00d4TURE WEEK-END SELL (+132.05 \u20ac) | Capital=9,773.11 \u20ac",
     "[2026-12-11 21:01:22] [NASDAQ] \ud83d\udd12 CL\u00d4TURE WEEK-END SELL (-38.24 \u20ac) | Capital=9,641.06 \u20ac",
