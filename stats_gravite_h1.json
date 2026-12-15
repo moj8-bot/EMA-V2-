@@ -3,7 +3,7 @@
   "gain_total": 0.0,
   "wins": 0,
   "losses": 0,
-  "dernier_scan": "11:58:08 UTC",
+  "dernier_scan": "12:00:14 UTC",
   "positions_ouvertes": {
     "DAX": {
       "direction": "SELL",
@@ -13,7 +13,7 @@
       "dist_sl": 578.5667219404867,
       "rr": 2.0,
       "risque_eur": 150.0,
-      "pnl_latent": 14.78
+      "pnl_latent": 14.57
     }
   },
   "actifs": {
@@ -22,23 +22,23 @@
       "gain": 0.0,
       "w": 0,
       "l": 0,
-      "dernier_prix": 3698.51,
+      "dernier_prix": 3697.81,
       "spread": 0.8,
-      "pct": 0,
-      "z": 0.01,
-      "info": "\u23f3 CG d\u00e9rive (0.66>0.35)",
-      "pret": false
+      "pct": 2,
+      "z": -0.04,
+      "info": "\u2705 Pr\u00eat BAISSE (Z=-0.04/1.8)",
+      "pret": true
     },
     "DAX": {
       "nom": "DAX 40",
       "gain": 0.0,
       "w": 0,
       "l": 0,
-      "dernier_prix": 25173.0,
+      "dernier_prix": 25173.8,
       "spread": 2.0,
-      "pct": 52,
-      "z": -0.94,
-      "info": "\u23f3 CG d\u00e9rive (0.66>0.4)",
+      "pct": 54,
+      "z": -0.97,
+      "info": "\u23f3 CG d\u00e9rive (0.58>0.4)",
       "pret": false
     },
     "NASDAQ": {
@@ -46,11 +46,11 @@
       "gain": 0.0,
       "w": 0,
       "l": 0,
-      "dernier_prix": 26097.85,
+      "dernier_prix": 26096.45,
       "spread": 2.5,
-      "pct": 44,
-      "z": -0.93,
-      "info": "\u23f3 CG d\u00e9rive (1.28>0.38)",
+      "pct": 42,
+      "z": -0.89,
+      "info": "\u23f3 CG d\u00e9rive (1.21>0.38)",
       "pret": false
     },
     "SP500": {
@@ -58,11 +58,11 @@
       "gain": 0.0,
       "w": 0,
       "l": 0,
-      "dernier_prix": 7019.32,
+      "dernier_prix": 7018.71,
       "spread": 1.6,
       "pct": 65,
       "z": -0.98,
-      "info": "\u23f3 CG d\u00e9rive (1.09>0.38)",
+      "info": "\u23f3 CG d\u00e9rive (1.02>0.38)",
       "pret": false
     },
     "NIKKEI": {
@@ -70,11 +70,11 @@
       "gain": 0.0,
       "w": 0,
       "l": 0,
-      "dernier_prix": 57994.0,
+      "dernier_prix": 57984.0,
       "spread": 7.0,
-      "pct": 77,
-      "z": -1.17,
-      "info": "\u23f3 CG d\u00e9rive (0.78>0.38)",
+      "pct": 78,
+      "z": -1.18,
+      "info": "\u23f3 CG d\u00e9rive (0.71>0.38)",
       "pret": false
     }
   },
