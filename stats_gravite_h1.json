@@ -3,7 +3,7 @@
   "gain_total": 0.0,
   "wins": 0,
   "losses": 0,
-  "dernier_scan": "22:59:58 UTC",
+  "dernier_scan": "23:02:04 UTC",
   "positions_ouvertes": {
     "DAX": {
       "direction": "SELL",
@@ -13,7 +13,7 @@
       "dist_sl": 578.5667219404867,
       "rr": 2.0,
       "risque_eur": 150.0,
-      "pnl_latent": 76.25
+      "pnl_latent": 68.81
     },
     "SP500": {
       "direction": "SELL",
@@ -23,7 +23,7 @@
       "dist_sl": 174.84404142268033,
       "rr": 3.0,
       "risque_eur": 150.0,
-      "pnl_latent": 40.5
+      "pnl_latent": 27.61
     },
     "NIKKEI": {
       "direction": "SELL",
@@ -33,7 +33,7 @@
       "dist_sl": 1609.1303921086078,
       "rr": 3.0,
       "risque_eur": 150.0,
-      "pnl_latent": -6.62
+      "pnl_latent": -17.25
     }
   },
   "actifs": {
@@ -42,11 +42,11 @@
       "gain": 0.0,
       "w": 0,
       "l": 0,
-      "dernier_prix": 3704.18,
+      "dernier_prix": 3705.49,
       "spread": 1.0,
-      "pct": 3,
-      "z": -0.06,
-      "info": "\ud83d\udca4 Hors horaire (21h UTC)",
+      "pct": 0,
+      "z": 0.07,
+      "info": "\ud83d\udca4 Hors horaire (22h UTC)",
       "pret": false
     },
     "DAX": {
@@ -54,11 +54,11 @@
       "gain": 0.0,
       "w": 0,
       "l": 0,
-      "dernier_prix": 24932.85,
+      "dernier_prix": 24961.55,
       "spread": 8.1,
-      "pct": 85,
-      "z": -1.53,
-      "info": "\ud83d\udca4 Hors horaire (21h UTC)",
+      "pct": 77,
+      "z": -1.39,
+      "info": "\ud83d\udca4 Hors horaire (22h UTC)",
       "pret": false
     },
     "NASDAQ": {
@@ -66,11 +66,11 @@
       "gain": 0.0,
       "w": 0,
       "l": 0,
-      "dernier_prix": 25772.7,
-      "spread": 5.0,
-      "pct": 91,
-      "z": -1.92,
-      "info": "\ud83d\udca4 Hors horaire (21h UTC)",
+      "dernier_prix": 25837.65,
+      "spread": 2.5,
+      "pct": 84,
+      "z": -1.76,
+      "info": "\ud83d\udca4 Hors horaire (22h UTC)",
       "pret": false
     },
     "SP500": {
@@ -78,11 +78,11 @@
       "gain": 0.0,
       "w": 0,
       "l": 0,
-      "dernier_prix": 6899.09,
-      "spread": 1.9,
+      "dernier_prix": 6914.27,
+      "spread": 1.6,
       "pct": 99,
-      "z": -1.89,
-      "info": "\ud83d\udca4 Hors horaire (21h UTC)",
+      "z": -1.69,
+      "info": "\ud83d\udca4 Hors horaire (22h UTC)",
       "pret": false
     },
     "NIKKEI": {
@@ -90,11 +90,11 @@
       "gain": 0.0,
       "w": 0,
       "l": 0,
-      "dernier_prix": 57655.0,
+      "dernier_prix": 57769.1,
       "spread": 33.0,
-      "pct": 90,
-      "z": -1.36,
-      "info": "\ud83d\udca4 Hors horaire (21h UTC)",
+      "pct": 91,
+      "z": -1.37,
+      "info": "\ud83d\udca4 Hors horaire (22h UTC)",
       "pret": false
     }
   },
