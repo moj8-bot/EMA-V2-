@@ -3,7 +3,7 @@
   "gain_total": 0.0,
   "wins": 0,
   "losses": 0,
-  "dernier_scan": "05:58:51 UTC",
+  "dernier_scan": "06:00:58 UTC",
   "positions_ouvertes": {
     "DAX": {
       "direction": "SELL",
@@ -13,7 +13,7 @@
       "dist_sl": 578.5667219404867,
       "rr": 2.0,
       "risque_eur": 150.0,
-      "pnl_latent": -12.0
+      "pnl_latent": -11.36
     }
   },
   "actifs": {
@@ -22,11 +22,11 @@
       "gain": 0.0,
       "w": 0,
       "l": 0,
-      "dernier_prix": 3697.52,
-      "spread": 0.8,
-      "pct": 0,
-      "z": 0.02,
-      "info": "\ud83d\udca4 Hors horaire (4h UTC)",
+      "dernier_prix": 3697.73,
+      "spread": 1.0,
+      "pct": 6,
+      "z": -0.13,
+      "info": "\ud83d\udca4 Hors horaire (5h UTC)",
       "pret": false
     },
     "DAX": {
@@ -34,11 +34,11 @@
       "gain": 0.0,
       "w": 0,
       "l": 0,
-      "dernier_prix": 25274.4,
+      "dernier_prix": 25271.9,
       "spread": 5.8,
-      "pct": 57,
-      "z": -1.04,
-      "info": "\ud83d\udca4 Hors horaire (4h UTC)",
+      "pct": 45,
+      "z": -0.82,
+      "info": "\ud83d\udca4 Hors horaire (5h UTC)",
       "pret": false
     },
     "NASDAQ": {
@@ -46,11 +46,11 @@
       "gain": 0.0,
       "w": 0,
       "l": 0,
-      "dernier_prix": 26167.05,
+      "dernier_prix": 26156.35,
       "spread": 2.5,
-      "pct": 44,
-      "z": -0.94,
-      "info": "\ud83d\udca4 Hors horaire (4h UTC)",
+      "pct": 37,
+      "z": -0.78,
+      "info": "\ud83d\udca4 Hors horaire (5h UTC)",
       "pret": false
     },
     "SP500": {
@@ -58,11 +58,11 @@
       "gain": 0.0,
       "w": 0,
       "l": 0,
-      "dernier_prix": 7044.7,
+      "dernier_prix": 7041.53,
       "spread": 1.6,
-      "pct": 72,
-      "z": -1.08,
-      "info": "\ud83d\udca4 Hors horaire (4h UTC)",
+      "pct": 65,
+      "z": -0.98,
+      "info": "\ud83d\udca4 Hors horaire (5h UTC)",
       "pret": false
     },
     "NIKKEI": {
@@ -70,11 +70,11 @@
       "gain": 0.0,
       "w": 0,
       "l": 0,
-      "dernier_prix": 58379.0,
+      "dernier_prix": 58364.0,
       "spread": 7.0,
-      "pct": 78,
-      "z": -1.17,
-      "info": "\u23f3 CG d\u00e9rive (0.66>0.38)",
+      "pct": 52,
+      "z": -0.79,
+      "info": "\u23f3 CG d\u00e9rive (0.73>0.38)",
       "pret": false
     }
   },
