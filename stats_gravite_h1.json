@@ -3,7 +3,7 @@
   "gain_total": 0.0,
   "wins": 0,
   "losses": 0,
-  "dernier_scan": "15:59:46 UTC",
+  "dernier_scan": "16:01:52 UTC",
   "positions_ouvertes": {
     "DAX": {
       "direction": "SELL",
@@ -13,7 +13,17 @@
       "dist_sl": 578.5667219404867,
       "rr": 2.0,
       "risque_eur": 150.0,
-      "pnl_latent": 37.02
+      "pnl_latent": 37.44
+    },
+    "SP500": {
+      "direction": "SELL",
+      "entry": 6947.25,
+      "sl": 7122.094041422681,
+      "tp": 6422.717875731959,
+      "dist_sl": 174.84404142268033,
+      "rr": 3.0,
+      "risque_eur": 150.0,
+      "pnl_latent": 0.0
     }
   },
   "actifs": {
@@ -22,11 +32,11 @@
       "gain": 0.0,
       "w": 0,
       "l": 0,
-      "dernier_prix": 3697.04,
+      "dernier_prix": 3697.16,
       "spread": 0.8,
-      "pct": 8,
-      "z": -0.15,
-      "info": "\u2705 Pr\u00eat BAISSE (Z=-0.15/1.8)",
+      "pct": 5,
+      "z": -0.09,
+      "info": "\u2705 Pr\u00eat BAISSE (Z=-0.09/1.8)",
       "pret": true
     },
     "DAX": {
@@ -34,11 +44,11 @@
       "gain": 0.0,
       "w": 0,
       "l": 0,
-      "dernier_prix": 25087.2,
+      "dernier_prix": 25085.6,
       "spread": 2.0,
-      "pct": 47,
-      "z": -0.86,
-      "info": "\u23f3 CG d\u00e9rive (0.52>0.4)",
+      "pct": 63,
+      "z": -1.15,
+      "info": "\u23f3 CG d\u00e9rive (0.48>0.4)",
       "pret": false
     },
     "NASDAQ": {
@@ -46,11 +56,11 @@
       "gain": 0.0,
       "w": 0,
       "l": 0,
-      "dernier_prix": 25918.45,
+      "dernier_prix": 25947.05,
       "spread": 1.5,
-      "pct": 53,
-      "z": -1.12,
-      "info": "\u23f3 CG d\u00e9rive (1.08>0.38)",
+      "pct": 73,
+      "z": -1.55,
+      "info": "\u23f3 CG d\u00e9rive (1.05>0.38)",
       "pret": false
     },
     "SP500": {
@@ -58,11 +68,11 @@
       "gain": 0.0,
       "w": 0,
       "l": 0,
-      "dernier_prix": 6942.89,
+      "dernier_prix": 6947.7,
       "spread": 0.9,
-      "pct": 81,
-      "z": -1.22,
-      "info": "\u23f3 CG d\u00e9rive (0.84>0.38)",
+      "pct": 100,
+      "z": -1.67,
+      "info": "\u23f3 CG d\u00e9rive (0.82>0.38)",
       "pret": false
     },
     "NIKKEI": {
@@ -70,15 +80,16 @@
       "gain": 0.0,
       "w": 0,
       "l": 0,
-      "dernier_prix": 58014.0,
+      "dernier_prix": 58090.3,
       "spread": 7.0,
-      "pct": 64,
-      "z": -0.97,
-      "info": "\u23f3 CG d\u00e9rive (0.59>0.38)",
+      "pct": 71,
+      "z": -1.07,
+      "info": "\ud83d\udca4 Hors horaire (15h UTC)",
       "pret": false
     }
   },
   "journal": [
+    "[2026-12-15 16:01:50] [SP500] \ud83d\ude80 OUVERTURE SELL (Z=-1.67 | Rayon=97.14) | Entry=6947.25 | SL=7122.09 | TP=6422.72 | Risque=150.00 \u20ac",
     "[2026-12-14 18:00:13] [DAX] \ud83d\ude80 OUVERTURE SELL (Z=-1.89 | Rayon=262.98) | Entry=25231.00 | SL=25809.57 | TP=24073.87 | Risque=150.00 \u20ac",
     "[2026-12-14 17:16:03] \ud83d\udcca Pr\u00e9chargement des 5 actifs termin\u00e9. Surveillance IG live active.",
     "[2026-12-14 17:16:03] \u2705 Nikkei 225 : 250 bougies H1 pr\u00eates | Prix IG=58348.00 | Spread=7.00",
