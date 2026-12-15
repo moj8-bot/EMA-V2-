@@ -3,7 +3,7 @@
   "gain_total": 0.0,
   "wins": 0,
   "losses": 0,
-  "dernier_scan": "09:58:23 UTC",
+  "dernier_scan": "10:00:29 UTC",
   "positions_ouvertes": {
     "DAX": {
       "direction": "SELL",
@@ -13,7 +13,7 @@
       "dist_sl": 578.5667219404867,
       "rr": 2.0,
       "risque_eur": 150.0,
-      "pnl_latent": -16.67
+      "pnl_latent": -19.16
     }
   },
   "actifs": {
@@ -22,11 +22,11 @@
       "gain": 0.0,
       "w": 0,
       "l": 0,
-      "dernier_prix": 3702.0,
-      "spread": 1.0,
-      "pct": 3,
-      "z": -0.06,
-      "info": "\u23f3 CG d\u00e9rive (0.86>0.35)",
+      "dernier_prix": 3703.96,
+      "spread": 0.8,
+      "pct": 0,
+      "z": 0.05,
+      "info": "\u23f3 CG d\u00e9rive (0.74>0.35)",
       "pret": false
     },
     "DAX": {
@@ -34,10 +34,10 @@
       "gain": 0.0,
       "w": 0,
       "l": 0,
-      "dernier_prix": 25294.3,
+      "dernier_prix": 25303.9,
       "spread": 2.0,
-      "pct": 37,
-      "z": -0.67,
+      "pct": 34,
+      "z": -0.62,
       "info": "\u23f3 CG d\u00e9rive (0.67>0.4)",
       "pret": false
     },
@@ -46,11 +46,11 @@
       "gain": 0.0,
       "w": 0,
       "l": 0,
-      "dernier_prix": 26133.05,
+      "dernier_prix": 26135.35,
       "spread": 2.5,
       "pct": 38,
-      "z": -0.8,
-      "info": "\u23f3 CG d\u00e9rive (1.06>0.38)",
+      "z": -0.81,
+      "info": "\u23f3 CG d\u00e9rive (1.31>0.38)",
       "pret": false
     },
     "SP500": {
@@ -58,11 +58,11 @@
       "gain": 0.0,
       "w": 0,
       "l": 0,
-      "dernier_prix": 7030.56,
+      "dernier_prix": 7031.8,
       "spread": 1.6,
-      "pct": 62,
-      "z": -0.94,
-      "info": "\u23f3 CG d\u00e9rive (1.00>0.38)",
+      "pct": 61,
+      "z": -0.93,
+      "info": "\u23f3 CG d\u00e9rive (1.12>0.38)",
       "pret": false
     },
     "NIKKEI": {
@@ -70,11 +70,11 @@
       "gain": 0.0,
       "w": 0,
       "l": 0,
-      "dernier_prix": 58104.0,
+      "dernier_prix": 58121.5,
       "spread": 7.0,
-      "pct": 75,
-      "z": -1.13,
-      "info": "\u23f3 CG d\u00e9rive (0.82>0.38)",
+      "pct": 73,
+      "z": -1.1,
+      "info": "\u23f3 CG d\u00e9rive (0.81>0.38)",
       "pret": false
     }
   },
