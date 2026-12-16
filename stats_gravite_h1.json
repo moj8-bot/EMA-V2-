@@ -3,7 +3,7 @@
   "gain_total": 0.0,
   "wins": 0,
   "losses": 0,
-  "dernier_scan": "18:58:49 UTC",
+  "dernier_scan": "19:00:57 UTC",
   "positions_ouvertes": {
     "DAX": {
       "direction": "SELL",
@@ -23,7 +23,7 @@
       "dist_sl": 174.84404142268033,
       "rr": 3.0,
       "risque_eur": 150.0,
-      "pnl_latent": -29.84
+      "pnl_latent": -28.64
     },
     "NIKKEI": {
       "direction": "SELL",
@@ -42,11 +42,11 @@
       "gain": 0.0,
       "w": 0,
       "l": 0,
-      "dernier_prix": 3651.0,
+      "dernier_prix": 3654.7,
       "spread": 0.8,
       "pct": 99,
-      "z": -2.79,
-      "info": "\u23f3 CG d\u00e9rive (0.56>0.35)",
+      "z": -2.19,
+      "info": "\u23f3 CG d\u00e9rive (0.60>0.35)",
       "pret": false
     },
     "DAX": {
@@ -56,9 +56,9 @@
       "l": 0,
       "dernier_prix": 24823.37,
       "spread": 2.0,
-      "pct": 96,
-      "z": -1.73,
-      "info": "\u23f3 CG d\u00e9rive (0.48>0.4)",
+      "pct": 54,
+      "z": -0.98,
+      "info": "\u23f3 CG d\u00e9rive (0.92>0.4)",
       "pret": false
     },
     "NASDAQ": {
@@ -66,11 +66,11 @@
       "gain": 0.0,
       "w": 0,
       "l": 0,
-      "dernier_prix": 26259.11,
+      "dernier_prix": 26266.34,
       "spread": 1.5,
-      "pct": 54,
-      "z": -1.14,
-      "info": "\u23f3 CG d\u00e9rive (0.78>0.38)",
+      "pct": 25,
+      "z": -0.54,
+      "info": "\u23f3 CG d\u00e9rive (0.88>0.38)",
       "pret": false
     },
     "SP500": {
@@ -78,11 +78,11 @@
       "gain": 0.0,
       "w": 0,
       "l": 0,
-      "dernier_prix": 6981.58,
+      "dernier_prix": 6980.18,
       "spread": 0.9,
-      "pct": 99,
-      "z": -1.7,
-      "info": "\u23f3 CG d\u00e9rive (0.72>0.38)",
+      "pct": 89,
+      "z": -1.35,
+      "info": "\u23f3 CG d\u00e9rive (0.76>0.38)",
       "pret": false
     },
     "NIKKEI": {
@@ -92,13 +92,14 @@
       "l": 0,
       "dernier_prix": 58033.11,
       "spread": 7.0,
-      "pct": 45,
-      "z": -0.68,
-      "info": "\ud83d\udca4 Hors horaire (17h UTC)",
+      "pct": 39,
+      "z": -0.59,
+      "info": "\ud83d\udca4 Hors horaire (18h UTC)",
       "pret": false
     }
   },
   "journal": [
+    "[2026-12-16 19:00:49] \ud83d\udee1\ufe0f Pare-feu IG (403) sur IP Render -> Relais temps r\u00e9el actif (nouvel essai IG dans 5 min).",
     "[2026-12-16 18:28:56] \ud83d\udee1\ufe0f Pare-feu IG (403) sur IP Render -> Relais temps r\u00e9el actif (nouvel essai IG dans 5 min).",
     "[2026-12-16 17:58:55] \ud83d\udee1\ufe0f Pare-feu IG (403) sur IP Render -> Relais temps r\u00e9el actif (nouvel essai IG dans 5 min).",
     "[2026-12-16 17:27:02] \ud83d\udee1\ufe0f Pare-feu IG (403) sur IP Render -> Relais temps r\u00e9el actif (nouvel essai IG dans 5 min).",
