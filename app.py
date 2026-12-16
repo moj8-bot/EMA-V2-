@@ -86,7 +86,7 @@ SPREADS_SECOURS = {
 def login_ig(forcer=False):
     global ig_tokens, last_login_attempt_s
     now_s = time.time()
-    if not forcer and last_login_attempt_s > 0 and (now_s - last_login_attempt_s) < 300:
+    if not forcer and last_login_attempt_s > 0 and (now_s - last_login_attempt_s) < 1800:
         return False
     last_login_attempt_s = now_s
 
