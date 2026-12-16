@@ -3,7 +3,7 @@
   "gain_total": 0.0,
   "wins": 0,
   "losses": 0,
-  "dernier_scan": "13:52:21 UTC",
+  "dernier_scan": "13:54:29 UTC",
   "positions_ouvertes": {
     "DAX": {
       "direction": "SELL",
@@ -13,7 +13,7 @@
       "dist_sl": 578.5667219404867,
       "rr": 2.0,
       "risque_eur": 150.0,
-      "pnl_latent": 74.36
+      "pnl_latent": 75.4
     },
     "SP500": {
       "direction": "SELL",
@@ -42,7 +42,7 @@
       "gain": 0.0,
       "w": 0,
       "l": 0,
-      "dernier_prix": 3651.1,
+      "dernier_prix": 3651.8,
       "spread": 0.8,
       "pct": 98,
       "z": -1.77,
@@ -54,7 +54,7 @@
       "gain": 0.0,
       "w": 0,
       "l": 0,
-      "dernier_prix": 24943.18,
+      "dernier_prix": 24939.17,
       "spread": 2.0,
       "pct": 81,
       "z": -1.47,
@@ -99,6 +99,7 @@
     }
   },
   "journal": [
+    "[2026-12-16 13:54:21] \ud83d\udee1\ufe0f Pare-feu IG (403) sur IP Render -> Relais temps r\u00e9el actif (nouvel essai IG dans 5 min).",
     "[2026-12-16 13:47:56] \ud83d\udee1\ufe0f Pare-feu IG (403) sur IP Render -> Relais temps r\u00e9el actif (nouvel essai IG dans 5 min).",
     "[2026-12-16 13:41:32] \ud83d\udee1\ufe0f Pare-feu IG (403) sur IP Render -> Relais temps r\u00e9el actif (nouvel essai IG dans 5 min).",
     "[2026-12-16 13:35:06] \ud83d\udcca Pr\u00e9chargement des 5 actifs termin\u00e9. Surveillance IG live active.",
