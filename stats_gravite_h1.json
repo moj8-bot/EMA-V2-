@@ -3,7 +3,7 @@
   "gain_total": 0.0,
   "wins": 0,
   "losses": 0,
-  "dernier_scan": "17:59:03 UTC",
+  "dernier_scan": "18:01:11 UTC",
   "positions_ouvertes": {
     "DAX": {
       "direction": "SELL",
@@ -23,7 +23,7 @@
       "dist_sl": 174.84404142268033,
       "rr": 3.0,
       "risque_eur": 150.0,
-      "pnl_latent": 2.55
+      "pnl_latent": 5.83
     },
     "NIKKEI": {
       "direction": "SELL",
@@ -42,11 +42,11 @@
       "gain": 0.0,
       "w": 0,
       "l": 0,
-      "dernier_prix": 3646.7,
+      "dernier_prix": 3644.8,
       "spread": 0.8,
       "pct": 99,
-      "z": -3.24,
-      "info": "\u23f3 CG d\u00e9rive (0.55>0.35)",
+      "z": -2.79,
+      "info": "\u23f3 CG d\u00e9rive (0.56>0.35)",
       "pret": false
     },
     "DAX": {
@@ -56,8 +56,8 @@
       "l": 0,
       "dernier_prix": 24823.37,
       "spread": 2.0,
-      "pct": 99,
-      "z": -1.83,
+      "pct": 96,
+      "z": -1.73,
       "info": "\u23f3 CG d\u00e9rive (0.48>0.4)",
       "pret": false
     },
@@ -66,11 +66,11 @@
       "gain": 0.0,
       "w": 0,
       "l": 0,
-      "dernier_prix": 26041.43,
+      "dernier_prix": 26030.32,
       "spread": 1.5,
-      "pct": 59,
-      "z": -1.25,
-      "info": "\u23f3 CG d\u00e9rive (0.72>0.38)",
+      "pct": 54,
+      "z": -1.14,
+      "info": "\u23f3 CG d\u00e9rive (0.78>0.38)",
       "pret": false
     },
     "SP500": {
@@ -78,11 +78,11 @@
       "gain": 0.0,
       "w": 0,
       "l": 0,
-      "dernier_prix": 6943.83,
+      "dernier_prix": 6940.01,
       "spread": 0.9,
       "pct": 99,
-      "z": -1.86,
-      "info": "\u23f3 CG d\u00e9rive (0.69>0.38)",
+      "z": -1.7,
+      "info": "\u23f3 CG d\u00e9rive (0.72>0.38)",
       "pret": false
     },
     "NIKKEI": {
@@ -92,9 +92,9 @@
       "l": 0,
       "dernier_prix": 58033.11,
       "spread": 7.0,
-      "pct": 55,
-      "z": -0.83,
-      "info": "\ud83d\udca4 Hors horaire (16h UTC)",
+      "pct": 45,
+      "z": -0.68,
+      "info": "\ud83d\udca4 Hors horaire (17h UTC)",
       "pret": false
     }
   },
