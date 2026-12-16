@@ -3,7 +3,7 @@
   "gain_total": 0.0,
   "wins": 0,
   "losses": 0,
-  "dernier_scan": "04:25:37 UTC",
+  "dernier_scan": "04:27:43 UTC",
   "positions_ouvertes": {
     "DAX": {
       "direction": "SELL",
@@ -13,7 +13,7 @@
       "dist_sl": 578.5667219404867,
       "rr": 2.0,
       "risque_eur": 150.0,
-      "pnl_latent": 58.98
+      "pnl_latent": 59.89
     },
     "SP500": {
       "direction": "SELL",
@@ -23,7 +23,7 @@
       "dist_sl": 174.84404142268033,
       "rr": 3.0,
       "risque_eur": 150.0,
-      "pnl_latent": 8.28
+      "pnl_latent": 8.78
     },
     "NIKKEI": {
       "direction": "SELL",
@@ -33,7 +33,7 @@
       "dist_sl": 1609.1303921086078,
       "rr": 3.0,
       "risque_eur": 150.0,
-      "pnl_latent": -47.4
+      "pnl_latent": -45.3
     }
   },
   "actifs": {
@@ -42,8 +42,8 @@
       "gain": 0.0,
       "w": 0,
       "l": 0,
-      "dernier_prix": 3691.34,
-      "spread": 0.8,
+      "dernier_prix": 3693.07,
+      "spread": 1.0,
       "pct": 20,
       "z": -0.37,
       "info": "\ud83d\udca4 Hors horaire (3h UTC)",
@@ -54,7 +54,7 @@
       "gain": 0.0,
       "w": 0,
       "l": 0,
-      "dernier_prix": 25000.6,
+      "dernier_prix": 24997.1,
       "spread": 5.8,
       "pct": 53,
       "z": -0.96,
@@ -66,7 +66,7 @@
       "gain": 0.0,
       "w": 0,
       "l": 0,
-      "dernier_prix": 25981.65,
+      "dernier_prix": 25970.75,
       "spread": 2.5,
       "pct": 29,
       "z": -0.61,
@@ -78,7 +78,7 @@
       "gain": 0.0,
       "w": 0,
       "l": 0,
-      "dernier_prix": 6936.8,
+      "dernier_prix": 6936.22,
       "spread": 1.6,
       "pct": 63,
       "z": -0.95,
@@ -90,7 +90,7 @@
       "gain": 0.0,
       "w": 0,
       "l": 0,
-      "dernier_prix": 58105.5,
+      "dernier_prix": 58083.0,
       "spread": 7.0,
       "pct": 30,
       "z": -0.46,
