@@ -3,7 +3,7 @@
   "gain_total": 0.0,
   "wins": 0,
   "losses": 0,
-  "dernier_scan": "13:28:32 UTC",
+  "dernier_scan": "13:30:38 UTC",
   "positions_ouvertes": {
     "DAX": {
       "direction": "SELL",
@@ -99,6 +99,13 @@
     }
   },
   "journal": [
+    "[2026-12-16 13:30:38] \u274c Login IG HTTP 403 : <!doctype html> <html> <head> <meta charset='UTF-8'> <title>Custom Deny Page for IG Sites</title> <style> @font-face { font-family: 'Matter ",
+    "[2026-12-16 13:30:38] \u26a0\ufe0f Reconnexion IG forc\u00e9e suite \u00e0 \u00e9chec lecture prix : HTTP Error 403: Forbidden",
+    "[2026-12-16 13:30:38] \u274c Login IG HTTP 403 : <!doctype html> <html> <head> <meta charset='UTF-8'> <title>Custom Deny Page for IG Sites</title> <style> @font-face { font-family: 'Matter ",
+    "[2026-12-16 13:30:36] \u274c Login IG HTTP 403 : <!doctype html> <html> <head> <meta charset='UTF-8'> <title>Custom Deny Page for IG Sites</title> <style> @font-face { font-family: 'Matter ",
+    "[2026-12-16 13:30:35] \u274c Login IG HTTP 403 : <!doctype html> <html> <head> <meta charset='UTF-8'> <title>Custom Deny Page for IG Sites</title> <style> @font-face { font-family: 'Matter ",
+    "[2026-12-16 13:30:33] \u274c Login IG HTTP 403 : <!doctype html> <html> <head> <meta charset='UTF-8'> <title>Custom Deny Page for IG Sites</title> <style> @font-face { font-family: 'Matter ",
+    "[2026-12-16 13:30:32] \u274c Login IG HTTP 403 : <!doctype html> <html> <head> <meta charset='UTF-8'> <title>Custom Deny Page for IG Sites</title> <style> @font-face { font-family: 'Matter ",
     "[2026-12-16 13:28:32] \u274c Login IG HTTP 403 : <!doctype html> <html> <head> <meta charset='UTF-8'> <title>Custom Deny Page for IG Sites</title> <style> @font-face { font-family: 'Matter ",
     "[2026-12-16 13:28:32] \u26a0\ufe0f Reconnexion IG forc\u00e9e suite \u00e0 \u00e9chec lecture prix : HTTP Error 403: Forbidden",
     "[2026-12-16 13:28:32] \u274c Login IG HTTP 403 : <!doctype html> <html> <head> <meta charset='UTF-8'> <title>Custom Deny Page for IG Sites</title> <style> @font-face { font-family: 'Matter ",
