@@ -3,7 +3,7 @@
   "gain_total": 0.0,
   "wins": 0,
   "losses": 0,
-  "dernier_scan": "19:58:36 UTC",
+  "dernier_scan": "20:00:44 UTC",
   "positions_ouvertes": {
     "DAX": {
       "direction": "SELL",
@@ -23,7 +23,7 @@
       "dist_sl": 174.84404142268033,
       "rr": 3.0,
       "risque_eur": 150.0,
-      "pnl_latent": -29.78
+      "pnl_latent": -30.64
     },
     "NIKKEI": {
       "direction": "SELL",
@@ -42,11 +42,11 @@
       "gain": 0.0,
       "w": 0,
       "l": 0,
-      "dernier_prix": 3660.0,
+      "dernier_prix": 3660.9,
       "spread": 0.8,
-      "pct": 99,
-      "z": -2.19,
-      "info": "\u23f3 CG d\u00e9rive (0.60>0.35)",
+      "pct": 94,
+      "z": -1.71,
+      "info": "\u23f3 CG d\u00e9rive (0.62>0.35)",
       "pret": false
     },
     "DAX": {
@@ -56,9 +56,9 @@
       "l": 0,
       "dernier_prix": 24823.37,
       "spread": 2.0,
-      "pct": 54,
-      "z": -0.98,
-      "info": "\u23f3 CG d\u00e9rive (0.92>0.4)",
+      "pct": 41,
+      "z": -0.75,
+      "info": "\u23f3 CG d\u00e9rive (1.24>0.4)",
       "pret": false
     },
     "NASDAQ": {
@@ -66,11 +66,11 @@
       "gain": 0.0,
       "w": 0,
       "l": 0,
-      "dernier_prix": 26275.02,
+      "dernier_prix": 26287.84,
       "spread": 1.5,
-      "pct": 25,
-      "z": -0.54,
-      "info": "\u23f3 CG d\u00e9rive (0.88>0.38)",
+      "pct": 22,
+      "z": -0.47,
+      "info": "\u23f3 CG d\u00e9rive (1.07>0.38)",
       "pret": false
     },
     "SP500": {
@@ -78,11 +78,11 @@
       "gain": 0.0,
       "w": 0,
       "l": 0,
-      "dernier_prix": 6981.51,
+      "dernier_prix": 6982.51,
       "spread": 0.9,
-      "pct": 89,
-      "z": -1.35,
-      "info": "\u23f3 CG d\u00e9rive (0.76>0.38)",
+      "pct": 88,
+      "z": -1.33,
+      "info": "\u23f3 CG d\u00e9rive (0.84>0.38)",
       "pret": false
     },
     "NIKKEI": {
@@ -92,9 +92,9 @@
       "l": 0,
       "dernier_prix": 58033.11,
       "spread": 7.0,
-      "pct": 39,
-      "z": -0.59,
-      "info": "\ud83d\udca4 Hors horaire (18h UTC)",
+      "pct": 34,
+      "z": -0.52,
+      "info": "\ud83d\udca4 Hors horaire (19h UTC)",
       "pret": false
     }
   },
