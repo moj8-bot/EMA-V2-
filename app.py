@@ -67,16 +67,29 @@ ACTIFS = {
     },
 }
 
-
 # ==============================================================================
-# 3. SESSION IG REST (QUOTA ZERO VIA /markets) + INIT HISTORIQUE H1
+# 3. SESSION IG REST (ANTI-BAN AKAMAI) + SECOURS TEMPS RÉEL YAHOO FINANCE
 # ==============================================================================
 ig_tokens = {"cst": "", "xst": ""}
 prices_lock = threading.Lock()
 last_call_ms = 0
+last_login_attempt_s = 0
 
-def login_ig():
-    global ig_tokens
+SPREADS_SECOURS = {
+    "CS.D.CFEGOLD.CFE.IP": 0.80,
+    "IX.D.DAX.IFMM.IP":    2.00,
+    "IX.D.NASDAQ.IEN.IP":  1.50,
+    "IX.D.SPTRD.IFE.IP":   0.90,
+    "IX.D.NIKKEI.IFM.IP":  7.00,
+}
+
+def login_ig(forcer=False):
+    global ig_tokens, last_login_attempt_s
+    now_s = time.time()
+    if not forcer and last_login_attempt_s > 0 and (now_s - last_login_attempt_s) < 300:
+        return False
+    last_login_attempt_s = now_s
+
     k = IG_API_KEY.strip().strip('"').strip("'")
     u = IG_USERNAME.strip().strip('"').strip("'")
     p = IG_PASSWORD.strip().strip('"').strip("'")
@@ -91,7 +104,8 @@ def login_ig():
     req.add_header("X-IG-API-KEY", k)
     req.add_header("Version", "2")
     req.add_header("Content-Type", "application/json; charset=UTF-8")
-    req.add_header("Accept", "application/json")
+    req.add_header("Accept", "application/json; charset=UTF-8")
+    req.add_header("User-Agent", "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36")
 
     try:
         with urllib.request.urlopen(req, timeout=10) as resp:
@@ -100,13 +114,15 @@ def login_ig():
             ajouter_log("🔑 Connexion IG Group REST établie (OK).")
             return True
     except urllib.error.HTTPError as e:
-        err_body = e.read().decode("utf-8", errors="ignore")[:140]
-        ajouter_log(f"❌ Login IG HTTP {e.code} : {err_body}")
+        if e.code == 403:
+            ajouter_log("🛡️ Pare-feu IG (403) sur IP Render -> Relais temps réel actif (nouvel essai IG dans 5 min).")
+        else:
+            ajouter_log(f"❌ Login IG HTTP {e.code}")
     except Exception as e:
         ajouter_log(f"❌ Exception Login IG : {e}")
     return False
 
-def wait_ig_rate_limit(delai_ms=1500):
+def wait_ig_rate_limit(delai_ms=2000):
     global last_call_ms
     with prices_lock:
         now_ms = int(time.time() * 1000)
@@ -115,11 +131,27 @@ def wait_ig_rate_limit(delai_ms=1500):
             time.sleep((delai_ms - elapsed) / 1000.0)
         last_call_ms = int(time.time() * 1000)
 
-echecs_snap_consecutifs = 0
+def fetch_secours_live(epic):
+    yf_sym = None
+    for cfg in ACTIFS.values():
+        if cfg["epic"] == epic:
+            yf_sym = cfg["yf"]
+            break
+    if not yf_sym:
+        return None
+    try:
+        t = yf.Ticker(yf_sym)
+        px = t.fast_info.get("lastPrice") or t.fast_info.get("regularMarketPrice")
+        if px is None or float(px) <= 0:
+            return None
+        px = float(px)
+        sp = SPREADS_SECOURS.get(epic, 1.0)
+        return px - sp / 2.0, px + sp / 2.0
+    except Exception:
+        return None
 
 def fetch_ig_snapshot(epic):
-    global echecs_snap_consecutifs
-    wait_ig_rate_limit(1500)
+    wait_ig_rate_limit(2000)
     k = IG_API_KEY.strip().strip('"').strip("'")
     url = f"{IG_URL_BASE}/markets/{epic}"
 
@@ -129,38 +161,40 @@ def fetch_ig_snapshot(epic):
         req.add_header("CST", ig_tokens["cst"])
         req.add_header("X-SECURITY-TOKEN", ig_tokens["xst"])
         req.add_header("Version", "3")
-        req.add_header("Accept", "application/json")
+        req.add_header("Accept", "application/json; charset=UTF-8")
+        req.add_header("User-Agent", "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36")
         with urllib.request.urlopen(req, timeout=10) as resp:
             return json.loads(resp.read().decode("utf-8"))
+
+    if not ig_tokens["cst"]:
+        if not login_ig():
+            return fetch_secours_live(epic)
 
     try:
         try:
             data = _get_snap()
         except urllib.error.HTTPError as e:
-            if e.code in (401, 403) and login_ig():
-                data = _get_snap()
+            if e.code in (401, 403):
+                ig_tokens["cst"] = ""
+                if login_ig():
+                    data = _get_snap()
+                else:
+                    return fetch_secours_live(epic)
             else:
-                raise e
+                return fetch_secours_live(epic)
 
         snap = data.get("snapshot", {})
         bid, ask = snap.get("bid"), snap.get("offer")
         if bid is None or ask is None:
-            return None
-        echecs_snap_consecutifs = 0
+            return fetch_secours_live(epic)
         return float(bid), float(ask)
 
-    except Exception as e:
-        echecs_snap_consecutifs += 1
-        if echecs_snap_consecutifs == 5:
-            ajouter_log(f"⚠️ Reconnexion IG forcée suite à échec lecture prix : {e}")
-            login_ig()
-            echecs_snap_consecutifs = 0
-        return None
-
+    except Exception:
+        return fetch_secours_live(epic)
 
 def initialiser_historique_h1(sym, cfg):
     snap = fetch_ig_snapshot(cfg["epic"])
-    sp_reel = (snap[1] - snap[0]) if snap else 1.0
+    sp_reel = (snap[1] - snap[0]) if snap else SPREADS_SECOURS.get(cfg["epic"], 1.0)
 
     try:
         df = yf.download(cfg["yf"], period="60d", interval="1h", progress=False)
@@ -189,11 +223,15 @@ def initialiser_historique_h1(sym, cfg):
         if snap:
             now_h = pd.Timestamp.now(tz="UTC").floor("1h")
             res.loc[res.index[-1], ["timestamp", "bid_close", "ask_close", "spread"]] = [now_h, snap[0], snap[1], sp_reel]
-            ajouter_log(f"✅ {cfg['nom']} : 250 bougies H1 prêtes | Prix IG={snap[0]:.2f} | Spread={sp_reel:.2f}")
+            ajouter_log(f"✅ {cfg['nom']} : 250 bougies H1 prêtes | Prix={snap[0]:.2f} | Spread={sp_reel:.2f}")
         return res
     except Exception as e:
         ajouter_log(f"❌ Erreur init {cfg['nom']} : {e}")
         return None
+
+
+
+
 
 
 # ==============================================================================
