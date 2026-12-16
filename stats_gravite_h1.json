@@ -3,7 +3,7 @@
   "gain_total": 0.0,
   "wins": 0,
   "losses": 0,
-  "dernier_scan": "13:58:45 UTC",
+  "dernier_scan": "14:00:53 UTC",
   "positions_ouvertes": {
     "DAX": {
       "direction": "SELL",
@@ -13,7 +13,7 @@
       "dist_sl": 578.5667219404867,
       "rr": 2.0,
       "risque_eur": 150.0,
-      "pnl_latent": 77.81
+      "pnl_latent": 75.37
     },
     "SP500": {
       "direction": "SELL",
@@ -42,11 +42,11 @@
       "gain": 0.0,
       "w": 0,
       "l": 0,
-      "dernier_prix": 3657.3,
+      "dernier_prix": 3664.7,
       "spread": 0.8,
-      "pct": 98,
-      "z": -1.77,
-      "info": "\u23f3 CG d\u00e9rive (0.43>0.35)",
+      "pct": 99,
+      "z": -2.77,
+      "info": "\u23f3 CG d\u00e9rive (0.48>0.35)",
       "pret": false
     },
     "DAX": {
@@ -54,11 +54,11 @@
       "gain": 0.0,
       "w": 0,
       "l": 0,
-      "dernier_prix": 24929.89,
+      "dernier_prix": 24939.29,
       "spread": 2.0,
-      "pct": 81,
-      "z": -1.47,
-      "info": "\u23f3 CG d\u00e9rive (0.48>0.4)",
+      "pct": 97,
+      "z": -1.76,
+      "info": "\u23f3 CG d\u00e9rive (0.47>0.4)",
       "pret": false
     },
     "NASDAQ": {
@@ -68,9 +68,9 @@
       "l": 0,
       "dernier_prix": 25728.48,
       "spread": 1.5,
-      "pct": 70,
-      "z": -1.48,
-      "info": "\u23f3 CG d\u00e9rive (0.62>0.38)",
+      "pct": 87,
+      "z": -1.83,
+      "info": "\u23f3 CG d\u00e9rive (0.63>0.38)",
       "pret": false
     },
     "SP500": {
@@ -81,7 +81,7 @@
       "dernier_prix": 6893.46,
       "spread": 0.9,
       "pct": 99,
-      "z": -2.07,
+      "z": -2.26,
       "info": "\u23f3 CG d\u00e9rive (0.65>0.38)",
       "pret": false
     },
@@ -92,13 +92,14 @@
       "l": 0,
       "dernier_prix": 58033.11,
       "spread": 7.0,
-      "pct": 78,
-      "z": -1.17,
-      "info": "\u23f3 CG d\u00e9rive (0.67>0.38)",
+      "pct": 80,
+      "z": -1.21,
+      "info": "\u23f3 CG d\u00e9rive (0.72>0.38)",
       "pret": false
     }
   },
   "journal": [
+    "[2026-12-16 14:00:45] \ud83d\udee1\ufe0f Pare-feu IG (403) sur IP Render -> Relais temps r\u00e9el actif (nouvel essai IG dans 5 min).",
     "[2026-12-16 13:54:21] \ud83d\udee1\ufe0f Pare-feu IG (403) sur IP Render -> Relais temps r\u00e9el actif (nouvel essai IG dans 5 min).",
     "[2026-12-16 13:47:56] \ud83d\udee1\ufe0f Pare-feu IG (403) sur IP Render -> Relais temps r\u00e9el actif (nouvel essai IG dans 5 min).",
     "[2026-12-16 13:41:32] \ud83d\udee1\ufe0f Pare-feu IG (403) sur IP Render -> Relais temps r\u00e9el actif (nouvel essai IG dans 5 min).",
