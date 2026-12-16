@@ -115,7 +115,10 @@ def wait_ig_rate_limit(delai_ms=1500):
             time.sleep((delai_ms - elapsed) / 1000.0)
         last_call_ms = int(time.time() * 1000)
 
+echecs_snap_consecutifs = 0
+
 def fetch_ig_snapshot(epic):
+    global echecs_snap_consecutifs
     wait_ig_rate_limit(1500)
     k = IG_API_KEY.strip().strip('"').strip("'")
     url = f"{IG_URL_BASE}/markets/{epic}"
@@ -134,17 +137,26 @@ def fetch_ig_snapshot(epic):
         try:
             data = _get_snap()
         except urllib.error.HTTPError as e:
-            if e.code == 401 and login_ig():
+            if e.code in (401, 403) and login_ig():
                 data = _get_snap()
             else:
-                return None
+                raise e
+
         snap = data.get("snapshot", {})
         bid, ask = snap.get("bid"), snap.get("offer")
         if bid is None or ask is None:
             return None
+        echecs_snap_consecutifs = 0
         return float(bid), float(ask)
-    except Exception:
+
+    except Exception as e:
+        echecs_snap_consecutifs += 1
+        if echecs_snap_consecutifs == 5:
+            ajouter_log(f"⚠️ Reconnexion IG forcée suite à échec lecture prix : {e}")
+            login_ig()
+            echecs_snap_consecutifs = 0
         return None
+
 
 def initialiser_historique_h1(sym, cfg):
     snap = fetch_ig_snapshot(cfg["epic"])
