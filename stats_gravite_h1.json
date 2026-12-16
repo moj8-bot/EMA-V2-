@@ -3,7 +3,7 @@
   "gain_total": 0.0,
   "wins": 0,
   "losses": 0,
-  "dernier_scan": "16:59:17 UTC",
+  "dernier_scan": "17:01:25 UTC",
   "positions_ouvertes": {
     "DAX": {
       "direction": "SELL",
@@ -23,7 +23,7 @@
       "dist_sl": 174.84404142268033,
       "rr": 3.0,
       "risque_eur": 150.0,
-      "pnl_latent": 14.84
+      "pnl_latent": 12.23
     },
     "NIKKEI": {
       "direction": "SELL",
@@ -42,10 +42,10 @@
       "gain": 0.0,
       "w": 0,
       "l": 0,
-      "dernier_prix": 3642.5,
+      "dernier_prix": 3642.9,
       "spread": 0.8,
       "pct": 99,
-      "z": -3.18,
+      "z": -3.24,
       "info": "\u23f3 CG d\u00e9rive (0.55>0.35)",
       "pret": false
     },
@@ -57,7 +57,7 @@
       "dernier_prix": 24823.37,
       "spread": 2.0,
       "pct": 99,
-      "z": -1.97,
+      "z": -1.83,
       "info": "\u23f3 CG d\u00e9rive (0.48>0.4)",
       "pret": false
     },
@@ -66,10 +66,10 @@
       "gain": 0.0,
       "w": 0,
       "l": 0,
-      "dernier_prix": 25995.57,
+      "dernier_prix": 26006.51,
       "spread": 1.5,
-      "pct": 67,
-      "z": -1.42,
+      "pct": 59,
+      "z": -1.25,
       "info": "\u23f3 CG d\u00e9rive (0.72>0.38)",
       "pret": false
     },
@@ -78,10 +78,10 @@
       "gain": 0.0,
       "w": 0,
       "l": 0,
-      "dernier_prix": 6929.5,
+      "dernier_prix": 6932.55,
       "spread": 0.9,
       "pct": 99,
-      "z": -2.1,
+      "z": -1.86,
       "info": "\u23f3 CG d\u00e9rive (0.69>0.38)",
       "pret": false
     },
@@ -92,9 +92,9 @@
       "l": 0,
       "dernier_prix": 58033.11,
       "spread": 7.0,
-      "pct": 77,
-      "z": -1.16,
-      "info": "\ud83d\udca4 Hors horaire (15h UTC)",
+      "pct": 55,
+      "z": -0.83,
+      "info": "\ud83d\udca4 Hors horaire (16h UTC)",
       "pret": false
     }
   },
