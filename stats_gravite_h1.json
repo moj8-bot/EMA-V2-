@@ -3,7 +3,7 @@
   "gain_total": 0.0,
   "wins": 0,
   "losses": 0,
-  "dernier_scan": "18:18:16 UTC",
+  "dernier_scan": "18:20:24 UTC",
   "positions_ouvertes": {
     "DAX": {
       "direction": "SELL",
@@ -23,7 +23,7 @@
       "dist_sl": 174.84404142268033,
       "rr": 3.0,
       "risque_eur": 150.0,
-      "pnl_latent": 11.53
+      "pnl_latent": 11.65
     },
     "NIKKEI": {
       "direction": "SELL",
@@ -42,7 +42,7 @@
       "gain": 0.0,
       "w": 0,
       "l": 0,
-      "dernier_prix": 3634.9,
+      "dernier_prix": 3635.7,
       "spread": 0.8,
       "pct": 99,
       "z": -2.79,
@@ -66,7 +66,7 @@
       "gain": 0.0,
       "w": 0,
       "l": 0,
-      "dernier_prix": 25996.44,
+      "dernier_prix": 25996.59,
       "spread": 1.5,
       "pct": 54,
       "z": -1.14,
@@ -78,7 +78,7 @@
       "gain": 0.0,
       "w": 0,
       "l": 0,
-      "dernier_prix": 6933.36,
+      "dernier_prix": 6933.22,
       "spread": 0.9,
       "pct": 99,
       "z": -1.7,
