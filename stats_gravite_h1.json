@@ -3,7 +3,7 @@
   "gain_total": 0.0,
   "wins": 0,
   "losses": 0,
-  "dernier_scan": "01:40:07 UTC",
+  "dernier_scan": "01:42:16 UTC",
   "positions_ouvertes": {
     "DAX": {
       "direction": "SELL",
@@ -33,7 +33,7 @@
       "dist_sl": 1609.1303921086078,
       "rr": 3.0,
       "risque_eur": 150.0,
-      "pnl_latent": -142.68
+      "pnl_latent": -141.56
     }
   },
   "actifs": {
@@ -42,7 +42,7 @@
       "gain": 0.0,
       "w": 0,
       "l": 0,
-      "dernier_prix": 3684.4,
+      "dernier_prix": 3687.1,
       "spread": 0.8,
       "pct": 39,
       "z": -0.72,
@@ -90,7 +90,7 @@
       "gain": 0.0,
       "w": 0,
       "l": 0,
-      "dernier_prix": 59127.6,
+      "dernier_prix": 59115.58,
       "spread": 7.0,
       "pct": 0,
       "z": 1.41,
@@ -99,6 +99,7 @@
     }
   },
   "journal": [
+    "[2026-12-17 01:42:16] \ud83d\udee1\ufe0f Pare-feu IG (403) sur IP Render -> Relais temps r\u00e9el actif (nouvel essai IG dans 5 min).",
     "[2026-12-17 01:12:15] \ud83d\udee1\ufe0f Pare-feu IG (403) sur IP Render -> Relais temps r\u00e9el actif (nouvel essai IG dans 5 min).",
     "[2026-12-17 00:40:22] \ud83d\udee1\ufe0f Pare-feu IG (403) sur IP Render -> Relais temps r\u00e9el actif (nouvel essai IG dans 5 min).",
     "[2026-12-17 00:10:21] \ud83d\udee1\ufe0f Pare-feu IG (403) sur IP Render -> Relais temps r\u00e9el actif (nouvel essai IG dans 5 min).",
@@ -197,7 +198,6 @@
     "[2026-12-16 13:24:06] \u274c Login IG HTTP 403 : <!doctype html> <html> <head> <meta charset='UTF-8'> <title>Custom Deny Page for IG Sites</title> <style> @font-face { font-family: 'Matter ",
     "[2026-12-15 21:00:13] [NIKKEI] \ud83d\ude80 OUVERTURE SELL (Z=-1.54 | Rayon=731.42) | Entry=57600.50 | SL=59209.63 | TP=52773.11 | Risque=150.00 \u20ac",
     "[2026-12-15 16:01:50] [SP500] \ud83d\ude80 OUVERTURE SELL (Z=-1.67 | Rayon=97.14) | Entry=6947.25 | SL=7122.09 | TP=6422.72 | Risque=150.00 \u20ac",
-    "[2026-12-14 18:00:13] [DAX] \ud83d\ude80 OUVERTURE SELL (Z=-1.89 | Rayon=262.98) | Entry=25231.00 | SL=25809.57 | TP=24073.87 | Risque=150.00 \u20ac",
-    "[2026-12-14 17:16:03] \ud83d\udcca Pr\u00e9chargement des 5 actifs termin\u00e9. Surveillance IG live active."
+    "[2026-12-14 18:00:13] [DAX] \ud83d\ude80 OUVERTURE SELL (Z=-1.89 | Rayon=262.98) | Entry=25231.00 | SL=25809.57 | TP=24073.87 | Risque=150.00 \u20ac"
   ]
 }
