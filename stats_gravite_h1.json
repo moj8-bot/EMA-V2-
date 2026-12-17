@@ -3,7 +3,7 @@
   "gain_total": -150.0,
   "wins": 0,
   "losses": 1,
-  "dernier_scan": "07:51:31 UTC",
+  "dernier_scan": "07:53:40 UTC",
   "positions_ouvertes": {
     "DAX": {
       "direction": "SELL",
@@ -32,7 +32,7 @@
       "gain": 0.0,
       "w": 0,
       "l": 0,
-      "dernier_prix": 3705.6,
+      "dernier_prix": 3705.3,
       "spread": 0.8,
       "pct": 0,
       "z": 0.3,
@@ -89,6 +89,7 @@
     }
   },
   "journal": [
+    "[2026-12-17 07:53:39] \ud83d\udee1\ufe0f Pare-feu IG (403) sur IP Render -> Relais temps r\u00e9el actif (nouvel essai IG dans 5 min).",
     "[2026-12-17 07:23:38] \ud83d\udee1\ufe0f Pare-feu IG (403) sur IP Render -> Relais temps r\u00e9el actif (nouvel essai IG dans 5 min).",
     "[2026-12-17 06:51:45] \ud83d\udee1\ufe0f Pare-feu IG (403) sur IP Render -> Relais temps r\u00e9el actif (nouvel essai IG dans 5 min).",
     "[2026-12-17 06:21:44] \ud83d\udee1\ufe0f Pare-feu IG (403) sur IP Render -> Relais temps r\u00e9el actif (nouvel essai IG dans 5 min).",
@@ -187,7 +188,6 @@
     "[2026-12-16 13:24:18] \u274c Login IG HTTP 403 : <!doctype html> <html> <head> <meta charset='UTF-8'> <title>Custom Deny Page for IG Sites</title> <style> @font-face { font-family: 'Matter ",
     "[2026-12-16 13:24:17] \u274c Login IG HTTP 403 : <!doctype html> <html> <head> <meta charset='UTF-8'> <title>Custom Deny Page for IG Sites</title> <style> @font-face { font-family: 'Matter ",
     "[2026-12-16 13:24:15] \u274c Login IG HTTP 403 : <!doctype html> <html> <head> <meta charset='UTF-8'> <title>Custom Deny Page for IG Sites</title> <style> @font-face { font-family: 'Matter ",
-    "[2026-12-16 13:24:14] \u274c Login IG HTTP 403 : <!doctype html> <html> <head> <meta charset='UTF-8'> <title>Custom Deny Page for IG Sites</title> <style> @font-face { font-family: 'Matter ",
-    "[2026-12-16 13:24:12] \ud83d\udcca Pr\u00e9chargement des 5 actifs termin\u00e9. Surveillance IG live active."
+    "[2026-12-16 13:24:14] \u274c Login IG HTTP 403 : <!doctype html> <html> <head> <meta charset='UTF-8'> <title>Custom Deny Page for IG Sites</title> <style> @font-face { font-family: 'Matter "
   ]
 }
