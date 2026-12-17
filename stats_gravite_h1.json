@@ -3,7 +3,7 @@
   "gain_total": -150.0,
   "wins": 0,
   "losses": 1,
-  "dernier_scan": "05:05:02 UTC",
+  "dernier_scan": "05:07:10 UTC",
   "positions_ouvertes": {
     "DAX": {
       "direction": "SELL",
@@ -80,7 +80,7 @@
       "gain": -150.0,
       "w": 0,
       "l": 1,
-      "dernier_prix": 59612.86,
+      "dernier_prix": 59623.29,
       "spread": 7.0,
       "pct": 0,
       "z": 2.92,
