@@ -1,9 +1,9 @@
 {
-  "capital": 10000.0,
-  "gain_total": 0.0,
+  "capital": 9850.0,
+  "gain_total": -150.0,
   "wins": 0,
-  "losses": 0,
-  "dernier_scan": "01:48:40 UTC",
+  "losses": 1,
+  "dernier_scan": "01:50:48 UTC",
   "positions_ouvertes": {
     "DAX": {
       "direction": "SELL",
@@ -24,16 +24,6 @@
       "rr": 3.0,
       "risque_eur": 150.0,
       "pnl_latent": -23.4
-    },
-    "NIKKEI": {
-      "direction": "SELL",
-      "entry": 57600.5,
-      "sl": 59209.63039210861,
-      "tp": 52773.10882367418,
-      "dist_sl": 1609.1303921086078,
-      "rr": 3.0,
-      "risque_eur": 150.0,
-      "pnl_latent": -145.85
     }
   },
   "actifs": {
@@ -42,7 +32,7 @@
       "gain": 0.0,
       "w": 0,
       "l": 0,
-      "dernier_prix": 3690.8,
+      "dernier_prix": 3691.7,
       "spread": 0.8,
       "pct": 39,
       "z": -0.72,
@@ -87,10 +77,10 @@
     },
     "NIKKEI": {
       "nom": "Nikkei 225",
-      "gain": 0.0,
+      "gain": -150.0,
       "w": 0,
-      "l": 0,
-      "dernier_prix": 59161.6,
+      "l": 1,
+      "dernier_prix": 59211.42,
       "spread": 7.0,
       "pct": 0,
       "z": 1.41,
@@ -99,6 +89,7 @@
     }
   },
   "journal": [
+    "[2026-12-17 01:50:48] [NIKKEI] \ud83d\uded1 SL TOUCH\u00c9 SELL (-150.00 \u20ac) | Capital=9,850.00 \u20ac",
     "[2026-12-17 01:42:16] \ud83d\udee1\ufe0f Pare-feu IG (403) sur IP Render -> Relais temps r\u00e9el actif (nouvel essai IG dans 5 min).",
     "[2026-12-17 01:12:15] \ud83d\udee1\ufe0f Pare-feu IG (403) sur IP Render -> Relais temps r\u00e9el actif (nouvel essai IG dans 5 min).",
     "[2026-12-17 00:40:22] \ud83d\udee1\ufe0f Pare-feu IG (403) sur IP Render -> Relais temps r\u00e9el actif (nouvel essai IG dans 5 min).",
@@ -197,7 +188,6 @@
     "[2026-12-16 13:24:06] \ud83d\udfe2 D\u00e9marrage Moteur Gravit\u00e9 Inertielle H1/M5 (Filtre Week-End actif)",
     "[2026-12-16 13:24:06] \u274c Login IG HTTP 403 : <!doctype html> <html> <head> <meta charset='UTF-8'> <title>Custom Deny Page for IG Sites</title> <style> @font-face { font-family: 'Matter ",
     "[2026-12-15 21:00:13] [NIKKEI] \ud83d\ude80 OUVERTURE SELL (Z=-1.54 | Rayon=731.42) | Entry=57600.50 | SL=59209.63 | TP=52773.11 | Risque=150.00 \u20ac",
-    "[2026-12-15 16:01:50] [SP500] \ud83d\ude80 OUVERTURE SELL (Z=-1.67 | Rayon=97.14) | Entry=6947.25 | SL=7122.09 | TP=6422.72 | Risque=150.00 \u20ac",
-    "[2026-12-14 18:00:13] [DAX] \ud83d\ude80 OUVERTURE SELL (Z=-1.89 | Rayon=262.98) | Entry=25231.00 | SL=25809.57 | TP=24073.87 | Risque=150.00 \u20ac"
+    "[2026-12-15 16:01:50] [SP500] \ud83d\ude80 OUVERTURE SELL (Z=-1.67 | Rayon=97.14) | Entry=6947.25 | SL=7122.09 | TP=6422.72 | Risque=150.00 \u20ac"
   ]
 }
