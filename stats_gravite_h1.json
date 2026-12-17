@@ -3,7 +3,7 @@
   "gain_total": -300.0,
   "wins": 0,
   "losses": 2,
-  "dernier_scan": "17:59:59 UTC",
+  "dernier_scan": "18:02:08 UTC",
   "positions_ouvertes": {
     "DAX": {
       "direction": "SELL",
@@ -22,12 +22,12 @@
       "gain": 0.0,
       "w": 0,
       "l": 0,
-      "dernier_prix": 3727.3,
+      "dernier_prix": 3728.6,
       "spread": 0.8,
-      "pct": 1,
-      "z": -0.03,
-      "info": "\u2705 Pr\u00eat BAISSE (Z=-0.03/1.8)",
-      "pret": true
+      "pct": 0,
+      "z": 1.32,
+      "info": "\u23f3 EMA200 plate (-0.34)",
+      "pret": false
     },
     "DAX": {
       "nom": "DAX 40",
@@ -37,20 +37,20 @@
       "dernier_prix": 25175.51,
       "spread": 2.0,
       "pct": 0,
-      "z": 2.77,
-      "info": "\u23f3 CG d\u00e9rive (0.41>0.4)",
-      "pret": false
+      "z": 2.85,
+      "info": "\u2705 Pr\u00eat BAISSE (Z=+2.85/1.8)",
+      "pret": true
     },
     "NASDAQ": {
       "nom": "Nasdaq 100",
       "gain": 0.0,
       "w": 0,
       "l": 0,
-      "dernier_prix": 27285.43,
+      "dernier_prix": 27293.71,
       "spread": 1.5,
       "pct": 0,
-      "z": 18.44,
-      "info": "\u2705 Pr\u00eat BAISSE (Z=+18.44/2.1)",
+      "z": 17.78,
+      "info": "\u2705 Pr\u00eat BAISSE (Z=+17.78/2.1)",
       "pret": true
     },
     "SP500": {
@@ -58,11 +58,11 @@
       "gain": -150.0,
       "w": 0,
       "l": 1,
-      "dernier_prix": 7174.8,
+      "dernier_prix": 7178.2,
       "spread": 0.9,
       "pct": 0,
-      "z": 4.35,
-      "info": "\u23f3 CG d\u00e9rive (0.83>0.38)",
+      "z": 4.59,
+      "info": "\u23f3 CG d\u00e9rive (0.69>0.38)",
       "pret": false
     },
     "NIKKEI": {
@@ -73,8 +73,8 @@
       "dernier_prix": 59765.96,
       "spread": 7.0,
       "pct": 0,
-      "z": 1.02,
-      "info": "\ud83d\udca4 Hors horaire (16h UTC)",
+      "z": 0.98,
+      "info": "\ud83d\udca4 Hors horaire (17h UTC)",
       "pret": false
     }
   },
