@@ -3,7 +3,7 @@
   "gain_total": -150.0,
   "wins": 0,
   "losses": 1,
-  "dernier_scan": "11:59:08 UTC",
+  "dernier_scan": "12:01:16 UTC",
   "positions_ouvertes": {
     "DAX": {
       "direction": "SELL",
@@ -13,7 +13,7 @@
       "dist_sl": 578.5667219404867,
       "rr": 2.0,
       "risque_eur": 150.0,
-      "pnl_latent": 48.13
+      "pnl_latent": 50.01
     },
     "SP500": {
       "direction": "SELL",
@@ -32,11 +32,11 @@
       "gain": 0.0,
       "w": 0,
       "l": 0,
-      "dernier_prix": 3698.5,
+      "dernier_prix": 3700.1,
       "spread": 0.8,
       "pct": 0,
-      "z": 0.02,
-      "info": "\u2705 Pr\u00eat BAISSE (Z=+0.02/1.8)",
+      "z": 0.08,
+      "info": "\u2705 Pr\u00eat BAISSE (Z=+0.08/1.8)",
       "pret": true
     },
     "DAX": {
@@ -44,11 +44,11 @@
       "gain": 0.0,
       "w": 0,
       "l": 0,
-      "dernier_prix": 25044.36,
+      "dernier_prix": 25037.09,
       "spread": 2.0,
       "pct": 0,
-      "z": 1.6,
-      "info": "\u23f3 CG d\u00e9rive (0.95>0.4)",
+      "z": 1.23,
+      "info": "\u23f3 CG d\u00e9rive (0.81>0.4)",
       "pret": false
     },
     "NASDAQ": {
@@ -58,9 +58,9 @@
       "l": 0,
       "dernier_prix": 26252.68,
       "spread": 1.5,
-      "pct": 3,
-      "z": -0.07,
-      "info": "\u23f3 CG d\u00e9rive (0.96>0.38)",
+      "pct": 2,
+      "z": -0.06,
+      "info": "\u23f3 CG d\u00e9rive (0.59>0.38)",
       "pret": false
     },
     "SP500": {
@@ -70,9 +70,9 @@
       "l": 0,
       "dernier_prix": 6974.08,
       "spread": 0.9,
-      "pct": 19,
-      "z": -0.29,
-      "info": "\u23f3 CG d\u00e9rive (1.47>0.38)",
+      "pct": 18,
+      "z": -0.27,
+      "info": "\u23f3 CG d\u00e9rive (1.14>0.38)",
       "pret": false
     },
     "NIKKEI": {
@@ -83,12 +83,13 @@
       "dernier_prix": 59765.96,
       "spread": 7.0,
       "pct": 0,
-      "z": 1.62,
-      "info": "\u23f3 EMA200 plate (-0.28)",
+      "z": 1.45,
+      "info": "\u23f3 CG d\u00e9rive (0.48>0.38)",
       "pret": false
     }
   },
   "journal": [
+    "[2026-12-17 12:01:16] \ud83d\udee1\ufe0f Pare-feu IG (403) sur IP Render -> Relais temps r\u00e9el actif (nouvel essai IG dans 5 min).",
     "[2026-12-17 11:31:15] \ud83d\udee1\ufe0f Pare-feu IG (403) sur IP Render -> Relais temps r\u00e9el actif (nouvel essai IG dans 5 min).",
     "[2026-12-17 10:59:22] \ud83d\udee1\ufe0f Pare-feu IG (403) sur IP Render -> Relais temps r\u00e9el actif (nouvel essai IG dans 5 min).",
     "[2026-12-17 10:29:21] \ud83d\udee1\ufe0f Pare-feu IG (403) sur IP Render -> Relais temps r\u00e9el actif (nouvel essai IG dans 5 min).",
@@ -187,7 +188,6 @@
     "[2026-12-16 13:26:26] \u274c Login IG HTTP 403 : <!doctype html> <html> <head> <meta charset='UTF-8'> <title>Custom Deny Page for IG Sites</title> <style> @font-face { font-family: 'Matter ",
     "[2026-12-16 13:26:24] \u274c Login IG HTTP 403 : <!doctype html> <html> <head> <meta charset='UTF-8'> <title>Custom Deny Page for IG Sites</title> <style> @font-face { font-family: 'Matter ",
     "[2026-12-16 13:26:23] \u274c Login IG HTTP 403 : <!doctype html> <html> <head> <meta charset='UTF-8'> <title>Custom Deny Page for IG Sites</title> <style> @font-face { font-family: 'Matter ",
-    "[2026-12-16 13:26:21] \u274c Login IG HTTP 403 : <!doctype html> <html> <head> <meta charset='UTF-8'> <title>Custom Deny Page for IG Sites</title> <style> @font-face { font-family: 'Matter ",
-    "[2026-12-16 13:26:20] \u274c Login IG HTTP 403 : <!doctype html> <html> <head> <meta charset='UTF-8'> <title>Custom Deny Page for IG Sites</title> <style> @font-face { font-family: 'Matter "
+    "[2026-12-16 13:26:21] \u274c Login IG HTTP 403 : <!doctype html> <html> <head> <meta charset='UTF-8'> <title>Custom Deny Page for IG Sites</title> <style> @font-face { font-family: 'Matter "
   ]
 }
