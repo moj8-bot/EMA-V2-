@@ -3,7 +3,7 @@
   "gain_total": -150.0,
   "wins": 0,
   "losses": 1,
-  "dernier_scan": "02:12:08 UTC",
+  "dernier_scan": "02:14:16 UTC",
   "positions_ouvertes": {
     "DAX": {
       "direction": "SELL",
@@ -32,7 +32,7 @@
       "gain": 0.0,
       "w": 0,
       "l": 0,
-      "dernier_prix": 3692.2,
+      "dernier_prix": 3693.3,
       "spread": 0.8,
       "pct": 23,
       "z": -0.43,
@@ -80,7 +80,7 @@
       "gain": -150.0,
       "w": 0,
       "l": 1,
-      "dernier_prix": 59272.76,
+      "dernier_prix": 59346.71,
       "spread": 7.0,
       "pct": 0,
       "z": 2.31,
@@ -89,6 +89,7 @@
     }
   },
   "journal": [
+    "[2026-12-17 02:14:08] \ud83d\udee1\ufe0f Pare-feu IG (403) sur IP Render -> Relais temps r\u00e9el actif (nouvel essai IG dans 5 min).",
     "[2026-12-17 01:50:48] [NIKKEI] \ud83d\uded1 SL TOUCH\u00c9 SELL (-150.00 \u20ac) | Capital=9,850.00 \u20ac",
     "[2026-12-17 01:42:16] \ud83d\udee1\ufe0f Pare-feu IG (403) sur IP Render -> Relais temps r\u00e9el actif (nouvel essai IG dans 5 min).",
     "[2026-12-17 01:12:15] \ud83d\udee1\ufe0f Pare-feu IG (403) sur IP Render -> Relais temps r\u00e9el actif (nouvel essai IG dans 5 min).",
@@ -187,7 +188,6 @@
     "[2026-12-16 13:24:06] \u274c Login IG HTTP 403 : <!doctype html> <html> <head> <meta charset='UTF-8'> <title>Custom Deny Page for IG Sites</title> <style> @font-face { font-family: 'Matter ",
     "[2026-12-16 13:24:06] \ud83d\udfe2 D\u00e9marrage Moteur Gravit\u00e9 Inertielle H1/M5 (Filtre Week-End actif)",
     "[2026-12-16 13:24:06] \u274c Login IG HTTP 403 : <!doctype html> <html> <head> <meta charset='UTF-8'> <title>Custom Deny Page for IG Sites</title> <style> @font-face { font-family: 'Matter ",
-    "[2026-12-15 21:00:13] [NIKKEI] \ud83d\ude80 OUVERTURE SELL (Z=-1.54 | Rayon=731.42) | Entry=57600.50 | SL=59209.63 | TP=52773.11 | Risque=150.00 \u20ac",
-    "[2026-12-15 16:01:50] [SP500] \ud83d\ude80 OUVERTURE SELL (Z=-1.67 | Rayon=97.14) | Entry=6947.25 | SL=7122.09 | TP=6422.72 | Risque=150.00 \u20ac"
+    "[2026-12-15 21:00:13] [NIKKEI] \ud83d\ude80 OUVERTURE SELL (Z=-1.54 | Rayon=731.42) | Entry=57600.50 | SL=59209.63 | TP=52773.11 | Risque=150.00 \u20ac"
   ]
 }
