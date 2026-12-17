@@ -3,7 +3,7 @@
   "gain_total": 0.0,
   "wins": 0,
   "losses": 0,
-  "dernier_scan": "00:59:34 UTC",
+  "dernier_scan": "01:01:42 UTC",
   "positions_ouvertes": {
     "DAX": {
       "direction": "SELL",
@@ -33,7 +33,7 @@
       "dist_sl": 1609.1303921086078,
       "rr": 3.0,
       "risque_eur": 150.0,
-      "pnl_latent": -120.49
+      "pnl_latent": -127.54
     }
   },
   "actifs": {
@@ -42,11 +42,11 @@
       "gain": 0.0,
       "w": 0,
       "l": 0,
-      "dernier_prix": 3678.3,
+      "dernier_prix": 3677.2,
       "spread": 0.8,
-      "pct": 37,
-      "z": -0.67,
-      "info": "\ud83d\udca4 Hors horaire (23h UTC)",
+      "pct": 39,
+      "z": -0.72,
+      "info": "\ud83d\udca4 Hors horaire (0h UTC)",
       "pret": false
     },
     "DAX": {
@@ -56,9 +56,9 @@
       "l": 0,
       "dernier_prix": 24823.37,
       "spread": 2.0,
-      "pct": 26,
-      "z": -0.48,
-      "info": "\ud83d\udca4 Hors horaire (23h UTC)",
+      "pct": 24,
+      "z": -0.44,
+      "info": "\ud83d\udca4 Hors horaire (0h UTC)",
       "pret": false
     },
     "NASDAQ": {
@@ -68,9 +68,9 @@
       "l": 0,
       "dernier_prix": 26252.68,
       "spread": 1.5,
-      "pct": 11,
-      "z": -0.24,
-      "info": "\ud83d\udca4 Hors horaire (23h UTC)",
+      "pct": 9,
+      "z": -0.19,
+      "info": "\ud83d\udca4 Hors horaire (0h UTC)",
       "pret": false
     },
     "SP500": {
@@ -80,9 +80,9 @@
       "l": 0,
       "dernier_prix": 6893.46,
       "spread": 0.9,
-      "pct": 48,
-      "z": -0.72,
-      "info": "\ud83d\udca4 Hors horaire (23h UTC)",
+      "pct": 90,
+      "z": -1.36,
+      "info": "\ud83d\udca4 Hors horaire (0h UTC)",
       "pret": false
     },
     "NIKKEI": {
@@ -90,11 +90,11 @@
       "gain": 0.0,
       "w": 0,
       "l": 0,
-      "dernier_prix": 58889.59,
+      "dernier_prix": 58965.14,
       "spread": 7.0,
-      "pct": 24,
-      "z": -0.37,
-      "info": "\ud83d\udca4 Hors horaire (23h UTC)",
+      "pct": 0,
+      "z": 1.41,
+      "info": "\u23f3 CG d\u00e9rive (1.81>0.38)",
       "pret": false
     }
   },
