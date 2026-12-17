@@ -3,7 +3,7 @@
   "gain_total": -150.0,
   "wins": 0,
   "losses": 1,
-  "dernier_scan": "04:45:49 UTC",
+  "dernier_scan": "04:47:57 UTC",
   "positions_ouvertes": {
     "DAX": {
       "direction": "SELL",
@@ -32,7 +32,7 @@
       "gain": 0.0,
       "w": 0,
       "l": 0,
-      "dernier_prix": 3700.9,
+      "dernier_prix": 3699.1,
       "spread": 0.8,
       "pct": 0,
       "z": 0.05,
@@ -80,7 +80,7 @@
       "gain": -150.0,
       "w": 0,
       "l": 1,
-      "dernier_prix": 59582.87,
+      "dernier_prix": 59600.76,
       "spread": 7.0,
       "pct": 0,
       "z": 2.75,
@@ -89,6 +89,7 @@
     }
   },
   "journal": [
+    "[2026-12-17 04:47:57] \ud83d\udee1\ufe0f Pare-feu IG (403) sur IP Render -> Relais temps r\u00e9el actif (nouvel essai IG dans 5 min).",
     "[2026-12-17 04:17:56] \ud83d\udee1\ufe0f Pare-feu IG (403) sur IP Render -> Relais temps r\u00e9el actif (nouvel essai IG dans 5 min).",
     "[2026-12-17 03:46:03] \ud83d\udee1\ufe0f Pare-feu IG (403) sur IP Render -> Relais temps r\u00e9el actif (nouvel essai IG dans 5 min).",
     "[2026-12-17 03:16:02] \ud83d\udee1\ufe0f Pare-feu IG (403) sur IP Render -> Relais temps r\u00e9el actif (nouvel essai IG dans 5 min).",
@@ -187,7 +188,6 @@
     "[2026-12-16 13:24:12] \u26a0\ufe0f Reconnexion IG forc\u00e9e suite \u00e0 \u00e9chec lecture prix : HTTP Error 403: Forbidden",
     "[2026-12-16 13:24:12] \u274c Login IG HTTP 403 : <!doctype html> <html> <head> <meta charset='UTF-8'> <title>Custom Deny Page for IG Sites</title> <style> @font-face { font-family: 'Matter ",
     "[2026-12-16 13:24:10] \u274c Login IG HTTP 403 : <!doctype html> <html> <head> <meta charset='UTF-8'> <title>Custom Deny Page for IG Sites</title> <style> @font-face { font-family: 'Matter ",
-    "[2026-12-16 13:24:09] \u274c Login IG HTTP 403 : <!doctype html> <html> <head> <meta charset='UTF-8'> <title>Custom Deny Page for IG Sites</title> <style> @font-face { font-family: 'Matter ",
-    "[2026-12-16 13:24:07] \u274c Login IG HTTP 403 : <!doctype html> <html> <head> <meta charset='UTF-8'> <title>Custom Deny Page for IG Sites</title> <style> @font-face { font-family: 'Matter "
+    "[2026-12-16 13:24:09] \u274c Login IG HTTP 403 : <!doctype html> <html> <head> <meta charset='UTF-8'> <title>Custom Deny Page for IG Sites</title> <style> @font-face { font-family: 'Matter "
   ]
 }
