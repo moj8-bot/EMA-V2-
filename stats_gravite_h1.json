@@ -3,7 +3,7 @@
   "gain_total": -300.0,
   "wins": 0,
   "losses": 2,
-  "dernier_scan": "15:50:39 UTC",
+  "dernier_scan": "15:52:47 UTC",
   "positions_ouvertes": {
     "DAX": {
       "direction": "SELL",
@@ -13,7 +13,7 @@
       "dist_sl": 578.5667219404867,
       "rr": 2.0,
       "risque_eur": 150.0,
-      "pnl_latent": -52.57
+      "pnl_latent": -54.39
     },
     "OR": {
       "direction": "SELL",
@@ -23,7 +23,7 @@
       "dist_sl": 32.26698720359176,
       "rr": 3.0,
       "risque_eur": 145.5,
-      "pnl_latent": 6.31
+      "pnl_latent": 11.27
     }
   },
   "actifs": {
@@ -32,7 +32,7 @@
       "gain": 0.0,
       "w": 0,
       "l": 0,
-      "dernier_prix": 3649.4,
+      "dernier_prix": 3648.3,
       "spread": 0.8,
       "pct": 100,
       "z": -1.9,
@@ -44,7 +44,7 @@
       "gain": 0.0,
       "w": 0,
       "l": 0,
-      "dernier_prix": 25432.78,
+      "dernier_prix": 25439.78,
       "spread": 2.0,
       "pct": 0,
       "z": 2.27,
@@ -56,7 +56,7 @@
       "gain": 0.0,
       "w": 0,
       "l": 0,
-      "dernier_prix": 27594.88,
+      "dernier_prix": 27582.94,
       "spread": 1.5,
       "pct": 43,
       "z": 0.9,
@@ -68,7 +68,7 @@
       "gain": -150.0,
       "w": 0,
       "l": 1,
-      "dernier_prix": 7272.08,
+      "dernier_prix": 7270.45,
       "spread": 0.9,
       "pct": 0,
       "z": 1.09,
@@ -89,6 +89,7 @@
     }
   },
   "journal": [
+    "[2026-12-18 15:52:47] \ud83d\udee1\ufe0f Pare-feu IG (403) sur IP Render -> Relais temps r\u00e9el actif (nouvel essai IG dans 5 min).",
     "[2026-12-18 15:22:46] \ud83d\udee1\ufe0f Pare-feu IG (403) sur IP Render -> Relais temps r\u00e9el actif (nouvel essai IG dans 5 min).",
     "[2026-12-18 15:01:25] [OR] \ud83d\ude80 OUVERTURE SELL (Z=-1.9 | Rayon=20.17) | Entry=3651.20 | SL=3683.47 | TP=3554.40 | Risque=145.50 \u20ac",
     "[2026-12-18 14:50:53] \ud83d\udee1\ufe0f Pare-feu IG (403) sur IP Render -> Relais temps r\u00e9el actif (nouvel essai IG dans 5 min).",
@@ -187,7 +188,6 @@
     "[2026-12-16 15:55:06] \ud83d\udee1\ufe0f Pare-feu IG (403) sur IP Render -> Relais temps r\u00e9el actif (nouvel essai IG dans 5 min).",
     "[2026-12-16 15:23:13] \ud83d\udee1\ufe0f Pare-feu IG (403) sur IP Render -> Relais temps r\u00e9el actif (nouvel essai IG dans 5 min).",
     "[2026-12-16 14:53:12] \ud83d\udee1\ufe0f Pare-feu IG (403) sur IP Render -> Relais temps r\u00e9el actif (nouvel essai IG dans 5 min).",
-    "[2026-12-16 14:23:17] \ud83d\udcca Pr\u00e9chargement des 5 actifs termin\u00e9. Surveillance IG live active.",
-    "[2026-12-16 14:23:17] \u2705 Nikkei 225 : 250 bougies H1 pr\u00eates | Prix=58029.61 | Spread=7.00"
+    "[2026-12-16 14:23:17] \ud83d\udcca Pr\u00e9chargement des 5 actifs termin\u00e9. Surveillance IG live active."
   ]
 }
