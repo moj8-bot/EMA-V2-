@@ -3,7 +3,7 @@
   "gain_total": -300.0,
   "wins": 0,
   "losses": 2,
-  "dernier_scan": "13:55:23 UTC",
+  "dernier_scan": "13:57:31 UTC",
   "positions_ouvertes": {
     "DAX": {
       "direction": "SELL",
@@ -13,7 +13,7 @@
       "dist_sl": 578.5667219404867,
       "rr": 2.0,
       "risque_eur": 150.0,
-      "pnl_latent": -11.24
+      "pnl_latent": -8.02
     }
   },
   "actifs": {
@@ -22,7 +22,7 @@
       "gain": 0.0,
       "w": 0,
       "l": 0,
-      "dernier_prix": 3661.8,
+      "dernier_prix": 3665.3,
       "spread": 0.8,
       "pct": 44,
       "z": -0.81,
@@ -34,7 +34,7 @@
       "gain": 0.0,
       "w": 0,
       "l": 0,
-      "dernier_prix": 25273.37,
+      "dernier_prix": 25260.92,
       "spread": 2.0,
       "pct": 0,
       "z": 1.97,
