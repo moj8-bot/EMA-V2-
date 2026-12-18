@@ -3,7 +3,7 @@
   "gain_total": -300.0,
   "wins": 0,
   "losses": 2,
-  "dernier_scan": "02:57:55 UTC",
+  "dernier_scan": "03:00:03 UTC",
   "positions_ouvertes": {
     "DAX": {
       "direction": "SELL",
@@ -22,7 +22,7 @@
       "gain": 0.0,
       "w": 0,
       "l": 0,
-      "dernier_prix": 3699.7,
+      "dernier_prix": 3700.2,
       "spread": 0.8,
       "pct": 0,
       "z": 1.39,
@@ -79,6 +79,7 @@
     }
   },
   "journal": [
+    "[2026-12-18 02:59:55] \ud83d\udee1\ufe0f Pare-feu IG (403) sur IP Render -> Relais temps r\u00e9el actif (nouvel essai IG dans 5 min).",
     "[2026-12-18 02:28:02] \ud83d\udee1\ufe0f Pare-feu IG (403) sur IP Render -> Relais temps r\u00e9el actif (nouvel essai IG dans 5 min).",
     "[2026-12-18 01:58:01] \ud83d\udee1\ufe0f Pare-feu IG (403) sur IP Render -> Relais temps r\u00e9el actif (nouvel essai IG dans 5 min).",
     "[2026-12-18 01:26:08] \ud83d\udee1\ufe0f Pare-feu IG (403) sur IP Render -> Relais temps r\u00e9el actif (nouvel essai IG dans 5 min).",
@@ -177,7 +178,6 @@
     "[2026-12-16 13:34:50] \u274c Login IG HTTP 403 : <!doctype html> <html> <head> <meta charset='UTF-8'> <title>Custom Deny Page for IG Sites</title> <style> @font-face { font-family: 'Matter ",
     "[2026-12-16 13:34:50] \u26a0\ufe0f Reconnexion IG forc\u00e9e suite \u00e0 \u00e9chec lecture prix : HTTP Error 403: Forbidden",
     "[2026-12-16 13:34:50] \u274c Login IG HTTP 403 : <!doctype html> <html> <head> <meta charset='UTF-8'> <title>Custom Deny Page for IG Sites</title> <style> @font-face { font-family: 'Matter ",
-    "[2026-12-16 13:34:49] \u274c Login IG HTTP 403 : <!doctype html> <html> <head> <meta charset='UTF-8'> <title>Custom Deny Page for IG Sites</title> <style> @font-face { font-family: 'Matter ",
-    "[2026-12-16 13:34:47] \u274c Login IG HTTP 403 : <!doctype html> <html> <head> <meta charset='UTF-8'> <title>Custom Deny Page for IG Sites</title> <style> @font-face { font-family: 'Matter "
+    "[2026-12-16 13:34:49] \u274c Login IG HTTP 403 : <!doctype html> <html> <head> <meta charset='UTF-8'> <title>Custom Deny Page for IG Sites</title> <style> @font-face { font-family: 'Matter "
   ]
 }
