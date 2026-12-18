@@ -3,7 +3,7 @@
   "gain_total": -300.0,
   "wins": 0,
   "losses": 2,
-  "dernier_scan": "13:46:50 UTC",
+  "dernier_scan": "13:48:59 UTC",
   "positions_ouvertes": {
     "DAX": {
       "direction": "SELL",
@@ -13,7 +13,7 @@
       "dist_sl": 578.5667219404867,
       "rr": 2.0,
       "risque_eur": 150.0,
-      "pnl_latent": -16.68
+      "pnl_latent": -12.07
     }
   },
   "actifs": {
@@ -22,7 +22,7 @@
       "gain": 0.0,
       "w": 0,
       "l": 0,
-      "dernier_prix": 3655.5,
+      "dernier_prix": 3656.4,
       "spread": 0.8,
       "pct": 44,
       "z": -0.81,
@@ -34,7 +34,7 @@
       "gain": 0.0,
       "w": 0,
       "l": 0,
-      "dernier_prix": 25294.32,
+      "dernier_prix": 25276.56,
       "spread": 2.0,
       "pct": 0,
       "z": 1.97,
@@ -79,6 +79,7 @@
     }
   },
   "journal": [
+    "[2026-12-18 13:48:59] \ud83d\udee1\ufe0f Pare-feu IG (403) sur IP Render -> Relais temps r\u00e9el actif (nouvel essai IG dans 5 min).",
     "[2026-12-18 13:18:57] \ud83d\udee1\ufe0f Pare-feu IG (403) sur IP Render -> Relais temps r\u00e9el actif (nouvel essai IG dans 5 min).",
     "[2026-12-18 12:47:04] \ud83d\udee1\ufe0f Pare-feu IG (403) sur IP Render -> Relais temps r\u00e9el actif (nouvel essai IG dans 5 min).",
     "[2026-12-18 12:17:03] \ud83d\udee1\ufe0f Pare-feu IG (403) sur IP Render -> Relais temps r\u00e9el actif (nouvel essai IG dans 5 min).",
@@ -177,7 +178,6 @@
     "[2026-12-16 14:23:15] \u2705 S&P 500 : 250 bougies H1 pr\u00eates | Prix=6893.01 | Spread=0.90",
     "[2026-12-16 14:23:13] \u2705 Nasdaq 100 : 250 bougies H1 pr\u00eates | Prix=25727.73 | Spread=1.50",
     "[2026-12-16 14:23:11] \u2705 DAX 40 : 250 bougies H1 pr\u00eates | Prix=24968.54 | Spread=2.00",
-    "[2026-12-16 14:23:09] \u2705 Or (XAU/USD) : 250 bougies H1 pr\u00eates | Prix=3658.10 | Spread=0.80",
-    "[2026-12-16 14:23:08] \ud83d\udfe2 D\u00e9marrage Moteur Gravit\u00e9 Inertielle H1/M5 (Filtre Week-End actif)"
+    "[2026-12-16 14:23:09] \u2705 Or (XAU/USD) : 250 bougies H1 pr\u00eates | Prix=3658.10 | Spread=0.80"
   ]
 }
