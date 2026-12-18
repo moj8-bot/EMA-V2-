@@ -3,7 +3,7 @@
   "gain_total": -300.0,
   "wins": 0,
   "losses": 2,
-  "dernier_scan": "16:22:40 UTC",
+  "dernier_scan": "16:24:48 UTC",
   "positions_ouvertes": {
     "DAX": {
       "direction": "SELL",
@@ -13,7 +13,7 @@
       "dist_sl": 578.5667219404867,
       "rr": 2.0,
       "risque_eur": 150.0,
-      "pnl_latent": -59.4
+      "pnl_latent": -59.18
     },
     "OR": {
       "direction": "SELL",
@@ -44,7 +44,7 @@
       "gain": 0.0,
       "w": 0,
       "l": 0,
-      "dernier_prix": 25459.1,
+      "dernier_prix": 25458.28,
       "spread": 2.0,
       "pct": 0,
       "z": 2.41,
@@ -56,7 +56,7 @@
       "gain": 0.0,
       "w": 0,
       "l": 0,
-      "dernier_prix": 27650.39,
+      "dernier_prix": 27658.57,
       "spread": 1.5,
       "pct": 62,
       "z": 1.31,
@@ -68,7 +68,7 @@
       "gain": -150.0,
       "w": 0,
       "l": 1,
-      "dernier_prix": 7286.74,
+      "dernier_prix": 7289.05,
       "spread": 0.9,
       "pct": 0,
       "z": 1.67,
@@ -89,6 +89,7 @@
     }
   },
   "journal": [
+    "[2026-12-18 16:24:40] \ud83d\udee1\ufe0f Pare-feu IG (403) sur IP Render -> Relais temps r\u00e9el actif (nouvel essai IG dans 5 min).",
     "[2026-12-18 15:52:47] \ud83d\udee1\ufe0f Pare-feu IG (403) sur IP Render -> Relais temps r\u00e9el actif (nouvel essai IG dans 5 min).",
     "[2026-12-18 15:22:46] \ud83d\udee1\ufe0f Pare-feu IG (403) sur IP Render -> Relais temps r\u00e9el actif (nouvel essai IG dans 5 min).",
     "[2026-12-18 15:01:25] [OR] \ud83d\ude80 OUVERTURE SELL (Z=-1.9 | Rayon=20.17) | Entry=3651.20 | SL=3683.47 | TP=3554.40 | Risque=145.50 \u20ac",
@@ -187,7 +188,6 @@
     "[2026-12-16 16:25:07] \ud83d\udee1\ufe0f Pare-feu IG (403) sur IP Render -> Relais temps r\u00e9el actif (nouvel essai IG dans 5 min).",
     "[2026-12-16 15:55:06] \ud83d\udee1\ufe0f Pare-feu IG (403) sur IP Render -> Relais temps r\u00e9el actif (nouvel essai IG dans 5 min).",
     "[2026-12-16 15:23:13] \ud83d\udee1\ufe0f Pare-feu IG (403) sur IP Render -> Relais temps r\u00e9el actif (nouvel essai IG dans 5 min).",
-    "[2026-12-16 14:53:12] \ud83d\udee1\ufe0f Pare-feu IG (403) sur IP Render -> Relais temps r\u00e9el actif (nouvel essai IG dans 5 min).",
-    "[2026-12-16 14:23:17] \ud83d\udcca Pr\u00e9chargement des 5 actifs termin\u00e9. Surveillance IG live active."
+    "[2026-12-16 14:53:12] \ud83d\udee1\ufe0f Pare-feu IG (403) sur IP Render -> Relais temps r\u00e9el actif (nouvel essai IG dans 5 min)."
   ]
 }
