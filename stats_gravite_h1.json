@@ -3,7 +3,7 @@
   "gain_total": -300.0,
   "wins": 0,
   "losses": 2,
-  "dernier_scan": "14:59:25 UTC",
+  "dernier_scan": "15:01:33 UTC",
   "positions_ouvertes": {
     "DAX": {
       "direction": "SELL",
@@ -13,7 +13,17 @@
       "dist_sl": 578.5667219404867,
       "rr": 2.0,
       "risque_eur": 150.0,
-      "pnl_latent": -48.04
+      "pnl_latent": -50.89
+    },
+    "OR": {
+      "direction": "SELL",
+      "entry": 3651.20009765625,
+      "sl": 3683.4670848598416,
+      "tp": 3554.3991360454747,
+      "dist_sl": 32.26698720359176,
+      "rr": 3.0,
+      "risque_eur": 145.5,
+      "pnl_latent": 0.0
     }
   },
   "actifs": {
@@ -22,23 +32,23 @@
       "gain": 0.0,
       "w": 0,
       "l": 0,
-      "dernier_prix": 3652.4,
+      "dernier_prix": 3651.6,
       "spread": 0.8,
-      "pct": 85,
-      "z": -1.54,
-      "info": "\u23f3 EMA200 plate (-0.34)",
-      "pret": false
+      "pct": 100,
+      "z": -1.9,
+      "info": "\u2705 Pr\u00eat BAISSE (Z=-1.90/1.8)",
+      "pret": true
     },
     "DAX": {
       "nom": "DAX 40",
       "gain": 0.0,
       "w": 0,
       "l": 0,
-      "dernier_prix": 25415.28,
+      "dernier_prix": 25426.3,
       "spread": 2.0,
       "pct": 0,
-      "z": 1.46,
-      "info": "\u2705 Pr\u00eat BAISSE (Z=+1.46/1.8)",
+      "z": 2.27,
+      "info": "\u2705 Pr\u00eat BAISSE (Z=+2.27/1.8)",
       "pret": true
     },
     "NASDAQ": {
@@ -46,11 +56,11 @@
       "gain": 0.0,
       "w": 0,
       "l": 0,
-      "dernier_prix": 27348.28,
+      "dernier_prix": 27351.35,
       "spread": 1.5,
-      "pct": 49,
-      "z": 1.04,
-      "info": "\u23f3 CG d\u00e9rive (0.58>0.38)",
+      "pct": 43,
+      "z": 0.9,
+      "info": "\u23f3 CG d\u00e9rive (0.54>0.38)",
       "pret": false
     },
     "SP500": {
@@ -58,11 +68,11 @@
       "gain": -150.0,
       "w": 0,
       "l": 1,
-      "dernier_prix": 7211.98,
+      "dernier_prix": 7212.08,
       "spread": 0.9,
       "pct": 0,
-      "z": 0.98,
-      "info": "\u23f3 CG d\u00e9rive (0.57>0.38)",
+      "z": 1.09,
+      "info": "\u23f3 CG d\u00e9rive (0.53>0.38)",
       "pret": false
     },
     "NIKKEI": {
@@ -72,13 +82,14 @@
       "l": 1,
       "dernier_prix": 60482.35,
       "spread": 7.0,
-      "pct": 79,
-      "z": 1.19,
-      "info": "\u23f3 EMA200 plate (+0.15)",
+      "pct": 76,
+      "z": 1.15,
+      "info": "\u23f3 EMA200 plate (+0.16)",
       "pret": false
     }
   },
   "journal": [
+    "[2026-12-18 15:01:25] [OR] \ud83d\ude80 OUVERTURE SELL (Z=-1.9 | Rayon=20.17) | Entry=3651.20 | SL=3683.47 | TP=3554.40 | Risque=145.50 \u20ac",
     "[2026-12-18 14:50:53] \ud83d\udee1\ufe0f Pare-feu IG (403) sur IP Render -> Relais temps r\u00e9el actif (nouvel essai IG dans 5 min).",
     "[2026-12-18 14:20:52] \ud83d\udee1\ufe0f Pare-feu IG (403) sur IP Render -> Relais temps r\u00e9el actif (nouvel essai IG dans 5 min).",
     "[2026-12-18 13:48:59] \ud83d\udee1\ufe0f Pare-feu IG (403) sur IP Render -> Relais temps r\u00e9el actif (nouvel essai IG dans 5 min).",
@@ -177,7 +188,6 @@
     "[2026-12-16 14:53:12] \ud83d\udee1\ufe0f Pare-feu IG (403) sur IP Render -> Relais temps r\u00e9el actif (nouvel essai IG dans 5 min).",
     "[2026-12-16 14:23:17] \ud83d\udcca Pr\u00e9chargement des 5 actifs termin\u00e9. Surveillance IG live active.",
     "[2026-12-16 14:23:17] \u2705 Nikkei 225 : 250 bougies H1 pr\u00eates | Prix=58029.61 | Spread=7.00",
-    "[2026-12-16 14:23:15] \u2705 S&P 500 : 250 bougies H1 pr\u00eates | Prix=6893.01 | Spread=0.90",
-    "[2026-12-16 14:23:13] \u2705 Nasdaq 100 : 250 bougies H1 pr\u00eates | Prix=25727.73 | Spread=1.50"
+    "[2026-12-16 14:23:15] \u2705 S&P 500 : 250 bougies H1 pr\u00eates | Prix=6893.01 | Spread=0.90"
   ]
 }
