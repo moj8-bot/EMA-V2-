@@ -3,7 +3,7 @@
   "gain_total": -300.0,
   "wins": 0,
   "losses": 2,
-  "dernier_scan": "05:01:43 UTC",
+  "dernier_scan": "05:03:51 UTC",
   "positions_ouvertes": {
     "DAX": {
       "direction": "SELL",
@@ -22,7 +22,7 @@
       "gain": 0.0,
       "w": 0,
       "l": 0,
-      "dernier_prix": 3688.3,
+      "dernier_prix": 3689.2,
       "spread": 0.8,
       "pct": 19,
       "z": -0.34,
@@ -70,7 +70,7 @@
       "gain": -150.0,
       "w": 0,
       "l": 1,
-      "dernier_prix": 60451.18,
+      "dernier_prix": 60422.52,
       "spread": 7.0,
       "pct": 99,
       "z": 1.6,
@@ -79,6 +79,7 @@
     }
   },
   "journal": [
+    "[2026-12-18 05:03:43] \ud83d\udee1\ufe0f Pare-feu IG (403) sur IP Render -> Relais temps r\u00e9el actif (nouvel essai IG dans 5 min).",
     "[2026-12-18 04:31:50] \ud83d\udee1\ufe0f Pare-feu IG (403) sur IP Render -> Relais temps r\u00e9el actif (nouvel essai IG dans 5 min).",
     "[2026-12-18 04:01:49] \ud83d\udee1\ufe0f Pare-feu IG (403) sur IP Render -> Relais temps r\u00e9el actif (nouvel essai IG dans 5 min).",
     "[2026-12-18 03:29:56] \ud83d\udee1\ufe0f Pare-feu IG (403) sur IP Render -> Relais temps r\u00e9el actif (nouvel essai IG dans 5 min).",
@@ -177,7 +178,6 @@
     "[2026-12-16 13:35:00] \u2705 DAX 40 : 250 bougies H1 pr\u00eates | Prix=24972.91 | Spread=2.00",
     "[2026-12-16 13:34:59] \u2705 Or (XAU/USD) : 250 bougies H1 pr\u00eates | Prix=3658.20 | Spread=0.80",
     "[2026-12-16 13:34:58] \ud83d\udfe2 D\u00e9marrage Moteur Gravit\u00e9 Inertielle H1/M5 (Filtre Week-End actif)",
-    "[2026-12-16 13:34:58] \ud83d\udee1\ufe0f Pare-feu IG (403) sur IP Render -> Relais temps r\u00e9el actif (nouvel essai IG dans 5 min).",
-    "[2026-12-16 13:34:50] \u274c Login IG HTTP 403 : <!doctype html> <html> <head> <meta charset='UTF-8'> <title>Custom Deny Page for IG Sites</title> <style> @font-face { font-family: 'Matter "
+    "[2026-12-16 13:34:58] \ud83d\udee1\ufe0f Pare-feu IG (403) sur IP Render -> Relais temps r\u00e9el actif (nouvel essai IG dans 5 min)."
   ]
 }
