@@ -3,7 +3,7 @@
   "gain_total": -300.0,
   "wins": 0,
   "losses": 2,
-  "dernier_scan": "03:59:49 UTC",
+  "dernier_scan": "04:01:57 UTC",
   "positions_ouvertes": {
     "DAX": {
       "direction": "SELL",
@@ -22,11 +22,11 @@
       "gain": 0.0,
       "w": 0,
       "l": 0,
-      "dernier_prix": 3697.5,
+      "dernier_prix": 3697.7,
       "spread": 0.8,
       "pct": 0,
-      "z": 0.12,
-      "info": "\ud83d\udca4 Hors horaire (2h UTC)",
+      "z": 0.0,
+      "info": "\ud83d\udca4 Hors horaire (3h UTC)",
       "pret": false
     },
     "DAX": {
@@ -37,8 +37,8 @@
       "dernier_prix": 25175.51,
       "spread": 2.0,
       "pct": 0,
-      "z": 1.11,
-      "info": "\ud83d\udca4 Hors horaire (2h UTC)",
+      "z": 1.07,
+      "info": "\ud83d\udca4 Hors horaire (3h UTC)",
       "pret": false
     },
     "NASDAQ": {
@@ -49,8 +49,8 @@
       "dernier_prix": 27406.29,
       "spread": 1.5,
       "pct": 0,
-      "z": 1.84,
-      "info": "\ud83d\udca4 Hors horaire (2h UTC)",
+      "z": 1.69,
+      "info": "\ud83d\udca4 Hors horaire (3h UTC)",
       "pret": false
     },
     "SP500": {
@@ -61,8 +61,8 @@
       "dernier_prix": 7196.6,
       "spread": 0.9,
       "pct": 0,
-      "z": 1.72,
-      "info": "\ud83d\udca4 Hors horaire (2h UTC)",
+      "z": 1.58,
+      "info": "\ud83d\udca4 Hors horaire (3h UTC)",
       "pret": false
     },
     "NIKKEI": {
@@ -70,15 +70,16 @@
       "gain": -150.0,
       "w": 0,
       "l": 1,
-      "dernier_prix": 60517.01,
+      "dernier_prix": 60505.92,
       "spread": 7.0,
-      "pct": 97,
-      "z": 1.47,
-      "info": "\u23f3 CG d\u00e9rive (0.42>0.38)",
+      "pct": 99,
+      "z": 1.66,
+      "info": "\u23f3 EMA200 plate (+0.09)",
       "pret": false
     }
   },
   "journal": [
+    "[2026-12-18 04:01:49] \ud83d\udee1\ufe0f Pare-feu IG (403) sur IP Render -> Relais temps r\u00e9el actif (nouvel essai IG dans 5 min).",
     "[2026-12-18 03:29:56] \ud83d\udee1\ufe0f Pare-feu IG (403) sur IP Render -> Relais temps r\u00e9el actif (nouvel essai IG dans 5 min).",
     "[2026-12-18 02:59:55] \ud83d\udee1\ufe0f Pare-feu IG (403) sur IP Render -> Relais temps r\u00e9el actif (nouvel essai IG dans 5 min).",
     "[2026-12-18 02:28:02] \ud83d\udee1\ufe0f Pare-feu IG (403) sur IP Render -> Relais temps r\u00e9el actif (nouvel essai IG dans 5 min).",
@@ -177,7 +178,6 @@
     "[2026-12-16 13:34:58] \ud83d\udfe2 D\u00e9marrage Moteur Gravit\u00e9 Inertielle H1/M5 (Filtre Week-End actif)",
     "[2026-12-16 13:34:58] \ud83d\udee1\ufe0f Pare-feu IG (403) sur IP Render -> Relais temps r\u00e9el actif (nouvel essai IG dans 5 min).",
     "[2026-12-16 13:34:50] \u274c Login IG HTTP 403 : <!doctype html> <html> <head> <meta charset='UTF-8'> <title>Custom Deny Page for IG Sites</title> <style> @font-face { font-family: 'Matter ",
-    "[2026-12-16 13:34:50] \u26a0\ufe0f Reconnexion IG forc\u00e9e suite \u00e0 \u00e9chec lecture prix : HTTP Error 403: Forbidden",
-    "[2026-12-16 13:34:50] \u274c Login IG HTTP 403 : <!doctype html> <html> <head> <meta charset='UTF-8'> <title>Custom Deny Page for IG Sites</title> <style> @font-face { font-family: 'Matter "
+    "[2026-12-16 13:34:50] \u26a0\ufe0f Reconnexion IG forc\u00e9e suite \u00e0 \u00e9chec lecture prix : HTTP Error 403: Forbidden"
   ]
 }
